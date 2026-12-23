@@ -1433,6 +1433,37 @@ function mapsLink(value){
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(navPlace(v));
 }
 
+/* 下雨・強風備案（nz06）：開放時間查自各館官網，2027 年 4 月出發前再確認一次
+   t=做法；p=[名稱, 說明, 地圖搜尋字, 官網] */
+const DAY_BACKUP = {
+  2:{t:'山路起霧或大雨就慢慢開，海灣觀景點不停，直接進 Akaroa。',p:[['Akaroa Museum','鎮上的小博物館，免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
+  3:{t:'起霧、大雨或強風就不上 Summit Road，留在鎮上散步、喝咖啡。',p:[['Akaroa Museum','免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
+  4:{t:'少停平原上的點，直接開到 Geraldine 看室內展。',p:[['Geraldine 古董車與農機博物館','官網寫約 10:00–15:00，早點到比較保險。','Geraldine Vintage Car and Machinery Museum','']]},
+  5:{t:'湖邊風大或碎石路泥濘，就跳過 Lake Alexandrina，直接到 Twizel 入住休息。',p:[]},
+  6:{t:'4/9、4/10、4/11 都住 Twizel，三天行程可以互換：最晴的那天留給湖，最差的那天待在度假屋煮飯休息。',p:[]},
+  7:{t:'倒影要無風才看得到。風大就和 4/9 或 4/11 對調，或等傍晚風小再去。',p:[]},
+  8:{t:'下雨時水壩和湖邊少停，改看室內的化石展。開到 Duntroon 的話，來回總車程約 3 小時。',p:[['Vanished World Centre（Duntroon）','Waitaki 的化石小館；約 10:00–16:00。','Vanished World Centre Duntroon','https://www.vanishedworld.co.nz/visit-our-centre']]},
+  9:{t:'早上先查 NZTA 路況。Lindis Pass 封路就先不出發，等重新開放，或照 NZTA 公告的替代路線走，並通知 Clyde 住宿會晚到。不要跟導航抄山區碎石小路（例如 Danseys Pass）。',p:[]},
+  10:{t:'內陸小路遇到大雨或結冰，就不去 St Bathans，改留在 Clyde、Alexandra 附近；也可以和 4/14 對調。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
+  11:{t:'河岸散步改成室內，雨停再回 Clyde 老街走走。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
+  12:{t:'果園商店買完水果就直接到 Millbrook 入住，Gibbston 不停。',p:[]},
+  13:{t:'湖面有風就沒有倒影，可以改到 4/17 早上再看一次。下雨就看室內展，或留在莊園。',p:[['Lakes District Museum（箭鎮）','箭鎮的淘金歷史；約 10:00–16:00。','Lakes District Museum Arrowtown','https://museumqueenstown.com/']]},
+  14:{t:'市集遇雨不勉強，看室內展或整天待在莊園。',p:[['Lakes District Museum（箭鎮）','箭鎮的淘金歷史；約 10:00–16:00。','Lakes District Museum Arrowtown','https://museumqueenstown.com/']]},
+  15:{t:'皇后鎮低雲或強風時航班可能延誤。出門前先看航班狀態，提早還車，並留著航空公司的聯絡方式。',p:[]}
+};
+function dayBackupHTML(i){
+  const b=DAY_BACKUP[i];if(!b)return '';
+  const rows=b.p.map(([n,note,q,url])=>`<div class="nz-bk-item"><b>${escHtml(n)}</b><small>${escHtml(note)}</small><span><a href="${escAttr(mapsLink(q))}" target="_blank" rel="noopener">導航</a>${url?`<a href="${escAttr(url)}" target="_blank" rel="noopener">官網</a>`:''}</span></div>`).join('');
+  return `<details class="nz-backup"><summary>☔ 下雨・強風備案</summary><p>${escHtml(b.t)}</p>${rows}${rows?'<em>開放時間出發前再到官網確認。</em>':''}</details>`;
+}
+/* 每日卡片的日落時間：用當晚落腳的地點推算 */
+function daySunsetLine(i){
+  const k=(DAY_CITIES[i]||[]).slice(-1)[0],m=k&&daySunText(i,k).match(/日落\s*(\d{1,2}:\d{2})/);
+  return m?`<span class="nz-line">🌇 日落：約 ${m[1]}（${escHtml(CITIES[k].label)}）</span><br>`:'';
+}
+/* 旅途中：封面縮成一小條，打開就看到今天的行程 */
+function applyTripMode(){document.body.classList.toggle('on-trip',tripTodayIndex()>=0);}
+
 function tripTodayIndex(now=new Date()){
   const y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
   if(y!==2027)return -1;
@@ -1448,6 +1479,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;
   const nowStr=new Date().toDateString();if(nowStr===_lastSeenDate)return;
   _lastSeenDate=nowStr;
+  applyTripMode();
   const t=tripTodayIndex();if(t<0)return;
   if(typeof activeDay==='number'&&activeDay===t-1&&!document.getElementById('formModal')){setActiveDay(t);showToast(`早安！已切到今天：D${days[t].dayNum}・${days[t].date}`);}
   else renderDayChips();
@@ -1830,8 +1862,9 @@ function renderDayContent(){
       ${d.gas ? `<div class="gas-info">${d.gas}</div>` : ''}
       ${d.dayDesc ? `<h2>${phraseWrapHTML(d.dayDesc)}</h2>` : ''}
       </div>
-      <div class="weather-strip ng-route-strip"><div class="txt"><b style="font-family:'Zen Kaku Gothic New', sans-serif; font-size:14px;">${d.enRegion}</b><br><span class="nz-line">🚗 車程：${escHtml(d.drive)}</span><br><span class="nz-line">🧣 ${escHtml(d.wear)}</span></div></div>
+      <div class="weather-strip ng-route-strip"><div class="txt"><b style="font-family:'Zen Kaku Gothic New', sans-serif; font-size:14px;">${d.enRegion}</b><br><span class="nz-line">🚗 車程：${escHtml(d.drive)}</span><br>${daySunsetLine(activeDay)}<span class="nz-line">🧣 ${escHtml(d.wear)}</span></div></div>
       ${stayQuickHTML}
+      ${dayBackupHTML(activeDay)}
       <div id="daySnowSlot">${daySnowBannerHTML(activeDay)}</div>
     </div>
     <div id="day-card-${activeDay}">
@@ -2489,7 +2522,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz05').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz06').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -2537,6 +2570,7 @@ function removeUnneededUtilityUI(){
 
 /* ============ INIT ============ */
 const initialTodayIndex=tripTodayIndex();
+applyTripMode();
 if(initialTodayIndex>=0)activeDay=initialTodayIndex;
 updateSpotCount();
 
@@ -2983,7 +3017,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz05-2026-12-23';
+const APP_VERSION='nz06-2026-12-23';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
