@@ -838,7 +838,7 @@ const days = [
   ],moreSpots:[
     hotel(H_TWI,"第 3 晚，續住。",SCENE.d7,{mapQuery:'Twizel'})
   ]},
-/* 8 */ {dayNum:"9",date:"4/11",weekday:"日",region:"Waitaki 河谷",enRegion:"Lake Benmore → Lake Aviemore → Kurow",drive:"2–2.5 小時",title:"順著河谷下去",dayDesc:"一座湖接著一座湖，路跟著水慢慢轉彎。",wear:"白天比高原暖一點，仍帶外套",weatherIco:"🌊",spots:[
+/* 8 */ {dayNum:"9",date:"4/11",weekday:"日",region:"Waitaki 河谷",enRegion:"Lake Benmore → Lake Aviemore → Kurow",drive:"2–2.5 小時",title:"沿著河谷追逐秋光",dayDesc:"Waitaki 的湖泊與悠長公路",wear:"白天比高原暖一點，仍帶外套",weatherIco:"🌊",spots:[
     S("Lake Benmore","attraction","Waitaki 河上的水壩湖，從高處看湖灣。",{dur:"約1小時",mapQuery:"Benmore Dam Lookout",img:SCENE.d8}),
     S("Lake Aviemore","attraction","沿湖樹列，秋天轉黃後很上相。",{dur:"約45分鐘",mapQuery:"Lake Aviemore",img:SCENE.d8}),
     S("Kurow","attraction","河谷裡的小鎮，午餐、休息後折返。",{dur:"約1小時",mapQuery:"Kurow",img:SCENE.d8}),
@@ -846,48 +846,48 @@ const days = [
   ],moreSpots:[
     hotel(H_TWI,"第 4 晚，明天退房。",SCENE.d8,{mapQuery:'Twizel'})
   ]},
-/* 9 */ {dayNum:"10",date:"4/12",weekday:"一",region:"Omarama・Lindis Pass → Clyde",enRegion:"Twizel → Lindis Pass → Clyde",drive:"約 2 小時",title:"金色山坡翻頁",dayDesc:"越過 Lindis Pass，草坡一層一層，像秋天在翻書。",wear:"山口風大又冷，下車前先穿外套",weatherIco:"⛰️",spots:[
+/* 9 */ {dayNum:"10",date:"4/12",weekday:"一",region:"Omarama・Lindis Pass → Clyde",enRegion:"Twizel → Lindis Pass → Clyde",drive:"約 2 小時",title:"翻過金色的山丘",dayDesc:"穿越 Lindis Pass，前往 Clyde",wear:"山口風大又冷，下車前先穿外套",weatherIco:"⛰️",spots:[
     S("Omarama","attraction","出高原前的小鎮，補油、買咖啡。",{dur:"約30分鐘",fullDesc:"過 Lindis Pass 前先把油加好。",mapQuery:"Omarama",img:SCENE.d9}),
     S("Lindis Pass 觀景台","attraction","整片金黃色的草叢山坡。",{tags:["先查路況"],dur:"約20–30分鐘",fullDesc:"山路，4/12 出發前一定要先查路況；遇到雪、結冰或封路就延後出發或改道。",mapQuery:"Lindis Pass Viewpoint",img:SCENE.d9})
   ],moreSpots:[
     hotel(H_CLY,"小鎮整棟度假屋，連住 3 晚。",SCENE.d11,{tags:["連住3晚","優先預訂"],mapQuery:'Clyde Central Otago',fullDesc:'小鎮整棟選擇少，優先預訂可免費取消的房型。'})
   ]},
-/* 10 */ {dayNum:"11",date:"4/13",weekday:"二",region:"St Bathans 藍湖・Ophir",enRegion:"Clyde → St Bathans → Ophir",drive:"約 2 小時",title:"藍湖藏著往事",dayDesc:"淘金的人走了，留下石屋，和一座特別藍的湖。",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"🍂",spots:[
+/* 10 */ {dayNum:"11",date:"4/13",weekday:"二",region:"St Bathans 藍湖・Ophir",enRegion:"Clyde → St Bathans → Ophir",drive:"約 2 小時",title:"時光遺落的小鎮",dayDesc:"St Bathans 藍湖與 Ophir 淘金往事",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"🍂",spots:[
     S("St Bathans 藍湖","attraction","淘金挖出來的大坑積水成湖，湖水因礦物呈現藍色。",{dur:"約1小時",fullDesc:"1934 年停止採礦後，坑洞慢慢積水，成了今天的 Blue Lake，四周是白色的石英岩壁，湖邊有步道。村裡還留著老旅館 Vulcan Hotel。",mapQuery:"Blue Lake St Bathans",img:SCENE.d10}),
     S("Ophir 淘金小村","attraction","1863 年淘金潮留下的小村，有石造老郵局。",{dur:"約1小時",fullDesc:"郵局開放時間很短，出發前再查；老吊橋也值得走一段。",mapQuery:"Ophir Post Office",img:SCENE.d10})
   ],moreSpots:[
     hotel(H_CLY,"第 2 晚，續住。",SCENE.d11,{mapQuery:'Clyde Central Otago'})
   ]},
-/* 11 */ {dayNum:"12",date:"4/14",weekday:"三",region:"Clyde 老街・Alexandra",enRegion:"Clyde → Alexandra → Lake Dunstan",drive:"1 小時內",title:"老街落葉滿地",dayDesc:"沿著石牆走，讓落葉決定今天的速度。",wear:"白天舒服，傍晚很快變冷",weatherIco:"🍁",spots:[
+/* 11 */ {dayNum:"12",date:"4/14",weekday:"三",region:"Clyde 老街・Alexandra",enRegion:"Clyde → Alexandra → Lake Dunstan",drive:"1 小時內",title:"河畔的秋日私語",dayDesc:"Clyde 老街與 Alexandra 金色河岸",wear:"白天舒服，傍晚很快變冷",weatherIco:"🍁",spots:[
     S("Clyde 老街","attraction","石造老房子和小店，早上人少時最好走。",{dur:"約1小時",mapQuery:"Sunderland Street Clyde",img:SCENE.d11}),
     S("Alexandra 河岸秋色","activity","Clutha 河邊的楊柳與秋葉。",{dur:"約1–1.5小時",mapQuery:"Alexandra Bridge Clutha River",img:SCENE.d11}),
     S("Lake Dunstan","attraction","湖邊兜風，隨時停下來看水。",{dur:"約1小時",mapQuery:"Lake Dunstan",img:SCENE.d8})
   ],moreSpots:[
     hotel(H_CLY,"第 3 晚，明天退房。",SCENE.d11,{mapQuery:'Clyde Central Otago'})
   ]},
-/* 12 */ {dayNum:"13",date:"4/15",weekday:"四",region:"Cromwell・Gibbston → Millbrook",enRegion:"Clyde → Cromwell → Millbrook",drive:"1–1.5 小時",title:"住進秋天莊園",dayDesc:"先繞去果園和葡萄園，再把行李放下三個晚上。",wear:"白天輕便，山谷傍晚涼",weatherIco:"🍂",spots:[
+/* 12 */ {dayNum:"13",date:"4/15",weekday:"四",region:"Cromwell・Gibbston → Millbrook",enRegion:"Clyde → Cromwell → Millbrook",drive:"1–1.5 小時",title:"帶著果香去度假",dayDesc:"穿過 Cromwell 果園，入住 Millbrook",wear:"白天輕便，山谷傍晚涼",weatherIco:"🍂",spots:[
     S("Cromwell 果園區","shopping","水果之鄉，買些當季水果帶去莊園。",{dur:"約1小時",mapQuery:"Cromwell fruit orchard shop",img:SCENE.d12}),
     S("Gibbston 葡萄園谷地","attraction","峽谷裡的葡萄園，秋天葉子轉黃。",{dur:"約1小時",fullDesc:"要品酒的話，先說好誰不喝、負責開車。",mapQuery:"Gibbston Valley",img:SCENE.d12})
   ],moreSpots:[
     hotel(H_MIL,"箭鎮旁的度假莊園，連住 3 晚壓軸。",SCENE.d13,{tags:["連住3晚","最高優先"],mapQuery:'Millbrook Resort',link:'https://www.millbrook.co.nz/',linkLabel:'Millbrook 官網',fullDesc:'剛好遇上箭鎮秋季節，六處住宿裡最先訂。'})
   ]},
-/* 13 */ {dayNum:"14",date:"4/16",weekday:"五",region:"Lake Hayes・箭鎮河畔",enRegion:"Lake Hayes → Arrowtown",drive:"1 小時內",title:"河畔慢慢亮起",dayDesc:"晨光先到湖面，再到樹梢，最後才輪到我們。",wear:"清晨很冷，手套毛帽；中午可以脫外套",weatherIco:"🍁",spots:[
+/* 13 */ {dayNum:"14",date:"4/16",weekday:"五",region:"Lake Hayes・箭鎮河畔",enRegion:"Lake Hayes → Arrowtown",drive:"1 小時內",title:"莊園裡的慢時光",dayDesc:"Lake Hayes、箭鎮與秋日晨光",wear:"清晨很冷，手套毛帽；中午可以脫外套",weatherIco:"🍁",spots:[
     S("Lake Hayes","attraction","清晨無風時，山和樹會倒映在湖面。",{tags:["清晨最佳"],dur:"約1小時",mapQuery:"Lake Hayes",img:SCENE.d13}),
     S("箭鎮河畔晨光","activity","沿 Arrow River 散步，看秋葉。",{dur:"約1小時",mapQuery:"Arrow River Arrowtown",img:SCENE.d14}),
     S("莊園散步","activity","下午回 Millbrook 園區慢慢走。",{tags:["輕鬆"],mapQuery:"Millbrook Resort",img:SCENE.d13})
   ],moreSpots:[
     hotel(H_MIL,"第 2 晚，續住。",SCENE.d13,{mapQuery:'Millbrook Resort'})
   ]},
-/* 14 */ {dayNum:"15",date:"4/17",weekday:"六",region:"箭鎮秋季節市集日",enRegion:"Arrowtown",drive:"1 小時內",title:"整座小鎮過節",dayDesc:"想熱鬧就走去市集，想安靜就留在草地上。",wear:"戶外待得久，保暖外套和好走的鞋",weatherIco:"🍁",spots:[
+/* 14 */ {dayNum:"15",date:"4/17",weekday:"六",region:"箭鎮秋季節市集日",enRegion:"Arrowtown",drive:"1 小時內",title:"秋天最後的盛宴",dayDesc:"箭鎮市集與不必趕路的一天",wear:"戶外待得久，保暖外套和好走的鞋",weatherIco:"🍁",spots:[
     S("箭鎮秋季節市集日","attraction","彈性參與，逛累了就回莊園。",{tags:["彈性","日期待確認"],dur:"約2–3小時",fullDesc:"定案版行程以 4/15–4/18 為秋季節、4/17（六）為市集日。2027 年的正式日期與節目請以官網公布為準。當天鎮上停車會很滿，視情況步行前往。",mapQuery:"Buckingham Street Arrowtown",link:'https://arrowtownautumnfestival.co.nz/',linkLabel:'秋季節官網',img:SCENE.d14}),
     S("Millbrook 園區放空","activity","不想人擠人，就整天待在莊園。",{tags:["二擇一"],mapQuery:"Millbrook Resort",img:SCENE.d13})
   ],moreSpots:[
     hotel(H_MIL,"第 3 晚，晚上把行李整理好。",SCENE.d13,{mapQuery:'Millbrook Resort'})
   ]},
-/* 15 */ {dayNum:"16",date:"4/18",weekday:"日",region:"皇后鎮還車返程",enRegion:"Millbrook → Queenstown Airport",drive:"約 0.5 小時",title:"把秋天帶上機",dayDesc:"還車、報到，最後再看一眼山。",wear:"機上薄外套，厚外套收進行李",weatherIco:"✈️",spots:[
+/* 15 */ {dayNum:"16",date:"4/18",weekday:"日",region:"皇后鎮還車返程",enRegion:"Millbrook → Queenstown Airport",drive:"約 0.5 小時",title:"把秋天裝進行李箱",dayDesc:"從皇后鎮帶著回憶返程",wear:"機上薄外套，厚外套收進行李",weatherIco:"✈️",spots:[
     S("皇后鎮 → 台灣","transport","航班待訂，今晚在機上過夜。",{flight:true,tags:["航班待訂"],fullDesc:"4/18（日）離開皇后鎮，4/19（一）早上抵台。機票訂好後，在編輯模式補上航班資訊。",mapQuery:"Queenstown Airport",img:SCENE.d15})
   ],moreSpots:[]},
-/* 16 */ {dayNum:"17",date:"4/19",weekday:"一",region:"抵達台灣",enRegion:"Home, Taiwan",drive:"早上抵達",title:"回家也慢慢來",dayDesc:"行李先放著，照片今天慢慢看。",wear:"台灣比較熱，外套可以收起來了",weatherIco:"💌",spots:[
+/* 16 */ {dayNum:"17",date:"4/19",weekday:"一",region:"抵達台灣",enRegion:"Home, Taiwan",drive:"早上抵達",title:"回家，故事仍在繼續",dayDesc:"那些留在心裡的南方",wear:"台灣比較熱，外套可以收起來了",weatherIco:"💌",spots:[
     S("回家休息","activity","早上抵台，今天什麼都不排。",{tags:["到家"],img:SCENE.d16})
   ],moreSpots:[]}
 ];
@@ -2489,7 +2489,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz01').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz02').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -2983,7 +2983,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz01-2026-12-23';
+const APP_VERSION='nz02-2026-12-23';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
