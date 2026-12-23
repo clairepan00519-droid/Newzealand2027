@@ -820,7 +820,7 @@ const days = [
   ]},
 /* 5 */ {dayNum:"6",date:"4/8",weekday:"四",region:"Burkes Pass → Twizel",enRegion:"Geraldine → Lake Alexandrina → Twizel",drive:"約 2 小時",title:"山與湖的第一封情書",dayDesc:"經過 Burkes Pass，走進高原湖區",wear:"進入高原，早晚明顯變冷，加一件保暖中層",weatherIco:"🏔️",spots:[
     S("Burkes Pass","attraction","進入 Mackenzie 高原的山口小村，有老屋與小店。",{dur:"約30分鐘",mapQuery:"Burkes Pass Village",img:SCENE.d5}),
-    S("Lake Alexandrina","attraction","Tekapo 附近的安靜小湖，看湖面與白楊。",{dur:"約1小時",fullDesc:"Tekapo 熱門湖畔今天只路過，把時間留給這座人少的湖。最後一段可能是碎石路，慢慢開；租車合約如果限制碎石路，先確認。",mapQuery:"Lake Alexandrina",img:SCENE.d5})
+    S("Lake Alexandrina","attraction","Tekapo 附近的安靜小湖，看湖面與白楊。",{dur:"約1小時",fullDesc:"Tekapo 熱門湖畔今天只路過，把時間留給這座人少的湖。最後約 2 公里是碎石路，慢慢開；租車合約如果限制碎石路，先確認。",mapQuery:"Lake Alexandrina",img:SCENE.d5})
   ],moreSpots:[
     hotel(H_TWI,"接下來 4 晚的基地。",SCENE.d5,{tags:["連住4晚","優先預訂"],mapQuery:'Twizel',fullDesc:'跨到紐西蘭學校假期（4/10 起），優先鎖定可免費取消的房型；雙臥室或獨棟優先。'})
   ]},
@@ -853,8 +853,8 @@ const days = [
     hotel(H_CLY,"小鎮整棟度假屋，連住 3 晚。",SCENE.d11,{tags:["連住3晚","優先預訂"],mapQuery:'Clyde Central Otago',fullDesc:'小鎮整棟選擇少，優先預訂可免費取消的房型。'})
   ]},
 /* 10 */ {dayNum:"11",date:"4/13",weekday:"二",region:"St Bathans 藍湖・Ophir",enRegion:"Clyde → St Bathans → Ophir",drive:"約 2 小時",title:"時光遺落的小鎮",dayDesc:"St Bathans 藍湖與 Ophir 淘金往事",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"🍂",spots:[
-    S("St Bathans 藍湖","attraction","淘金挖出來的大坑積水成湖，湖水因礦物呈現藍色。",{dur:"約1小時",fullDesc:"1934 年停止採礦後，坑洞慢慢積水，成了今天的 Blue Lake，四周是白色的石英岩壁，湖邊有步道。村裡還留著老旅館 Vulcan Hotel。",mapQuery:"Blue Lake St Bathans",img:SCENE.d10}),
-    S("Ophir 淘金小村","attraction","1863 年淘金潮留下的小村，有石造老郵局。",{dur:"約1小時",fullDesc:"郵局開放時間很短，出發前再查；老吊橋也值得走一段。",mapQuery:"Ophir Post Office",img:SCENE.d10})
+    S("St Bathans 藍湖","attraction","淘金挖出來的大坑積水成湖，湖水因礦物呈現藍色。",{dur:"約1小時",fullDesc:"1934 年停止採礦後，坑洞慢慢積水，成了今天的 Blue Lake，四周是白色的石英岩壁，湖邊有步道。從 SH85 的 Becks 路口轉進來，這一側是柏油路。村裡還留著老旅館 Vulcan Hotel。",mapQuery:"Blue Lake St Bathans",img:SCENE.d10}),
+    S("Ophir 淘金小村","attraction","1863 年淘金潮留下的小村，有石造老郵局。",{dur:"約1小時",fullDesc:"老郵局只開週一到週五 9:00–12:00，想進去要在中午前到；老吊橋也值得走一段。",mapQuery:"Ophir Post Office",img:SCENE.d10})
   ],moreSpots:[
     hotel(H_CLY,"第 2 晚，續住。",SCENE.d11,{mapQuery:'Clyde Central Otago'})
   ]},
@@ -879,7 +879,7 @@ const days = [
     hotel(H_MIL,"第 2 晚，續住。",SCENE.d13,{mapQuery:'Millbrook Resort'})
   ]},
 /* 14 */ {dayNum:"15",date:"4/17",weekday:"六",region:"箭鎮秋季節市集日",enRegion:"Arrowtown",drive:"1 小時內",title:"秋天最後的盛宴",dayDesc:"箭鎮市集與不必趕路的一天",wear:"戶外待得久，保暖外套和好走的鞋",weatherIco:"🍁",spots:[
-    S("箭鎮秋季節市集日","attraction","彈性參與，逛累了就回莊園。",{tags:["彈性","日期待確認"],dur:"約2–3小時",fullDesc:"定案版行程以 4/15–4/18 為秋季節、4/17（六）為市集日。2027 年的正式日期與節目請以官網公布為準。當天鎮上停車會很滿，視情況步行前往。",mapQuery:"Buckingham Street Arrowtown",link:'https://arrowtownautumnfestival.co.nz/',linkLabel:'秋季節官網',img:SCENE.d14}),
+    S("箭鎮秋季節市集日","attraction","彈性參與，逛累了就回莊園。",{tags:["彈性","10:00–16:00"],dur:"約2–3小時",fullDesc:"官方已公布：2027 秋季節是 4/15（四）–4/18（日），市集日是 4/17（六）10:00–16:00，在 Ramshaw Lane 一帶。節目單預計 2 月初公布。當天鎮上停車會很滿，視情況步行前往。",mapQuery:"Buckingham Street Arrowtown",link:'https://arrowtownautumnfestival.co.nz/',linkLabel:'秋季節官網',img:SCENE.d14}),
     S("Millbrook 園區放空","activity","不想人擠人，就整天待在莊園。",{tags:["二擇一"],mapQuery:"Millbrook Resort",img:SCENE.d13})
   ],moreSpots:[
     hotel(H_MIL,"第 3 晚，晚上把行李整理好。",SCENE.d13,{mapQuery:'Millbrook Resort'})
@@ -1433,7 +1433,7 @@ function mapsLink(value){
   return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(navPlace(v));
 }
 
-/* 下雨・強風備案（nz06）：開放時間查自各館官網，2027 年 4 月出發前再確認一次
+/* 下雨・強風備案（nz07）：開放時間查自各館官網，2027 年 4 月出發前再確認一次
    t=做法；p=[名稱, 說明, 地圖搜尋字, 官網] */
 const DAY_BACKUP = {
   2:{t:'山路起霧或大雨就慢慢開，海灣觀景點不停，直接進 Akaroa。',p:[['Akaroa Museum','鎮上的小博物館，免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
@@ -2522,7 +2522,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz06').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz07').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3017,7 +3017,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz06-2026-12-23';
+const APP_VERSION='nz07-2026-12-23';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -4669,7 +4669,7 @@ const TODO_SEED=[
   {id:'todo-nz-license',text:'每位駕駛辦國際駕照（或認可的英文譯本）',due:'2027-03-01'},
   {id:'todo-nz-eta',text:'每個人申請 NZeTA（用官方 App 或網站）',due:'2027-03-01'},
   {id:'todo-nz-insurance',text:'保旅遊平安險＋旅遊不便險',due:'2027-03-20'},
-  {id:'todo-nz-festival',text:'查箭鎮秋季節 2027 正式日期，確認 4/17 是不是市集日',due:'2027-03-15'},
+  {id:'todo-nz-festival',text:'看箭鎮秋季節節目單（預計 2 月初公布），挑想看的活動',due:'2027-02-10'},
   {id:'todo-nz-sim',text:'買網卡／eSIM，並下載離線地圖',due:'2027-03-27'},
   {id:'todo-nz-money',text:'換少量紐幣，確認信用卡可以海外刷卡',due:'2027-03-27'},
   {id:'todo-nz-login',text:'每位家人都用自己的手機登入這個網站一次，並在 ⚙️ 下載離線圖片',due:'2027-03-28'},
