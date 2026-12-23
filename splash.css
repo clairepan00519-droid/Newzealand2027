@@ -65,3 +65,5 @@
 .splash__title strong{font-family:'ChenYuluoyan','LXGW WenKai TC',serif;font-size:clamp(40px,12vw,60px);}
 
 .splash__bird{max-height:42vh;object-fit:contain;}.splash__bird--map,.splash__bird--wakeup{opacity:0;}.splash[data-variant="map"] .splash__bird--map{opacity:1;}
+
+.splash__title strong{font-size:min(10.4vw,54px);letter-spacing:.02em;white-space:nowrap;}

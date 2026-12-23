@@ -2869,7 +2869,7 @@ html body .ng-dayhead h2 .ph{display:block;}
 .tp-spot-cards h4{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 4px 10px;font-family:var(--title);font-weight:400;font-size:19px;color:var(--forest);}
 .tp-spot-cards h4 small{font-family:inherit;font-size:12px;color:var(--ink-soft);}
 
-/* ============ nz01：南島金秋慢旅 ============ */
+/* ============ nz01：沿著金色的風旅行 ============ */
 :root{--paper:#FDFBF6;--mustard:#D8932A;--lake:#4B77A8;}
 body{background:#FBF7EE!important;}
 /* 標頭：花圈插畫完整露出，字在上方，不碰到小羊 */
@@ -2905,3 +2905,8 @@ html body .ng-dayhead .ng-route-strip{background:#F1F5F9!important;}
 .nz-ov{display:block;width:100%;}
 html body #dayScroll .day-chip .d{font-family:Georgia,"Noto Serif TC",serif!important;font-weight:600!important;font-size:18px!important;-webkit-text-stroke:0!important;}
 html body.large-text .ps-mtn{width:52px!important;}
+
+/* nz04：新標題 8 個字，維持一行 */
+html body .ng-hero2 h1{font-size:min(10.6vw,46px)!important;letter-spacing:.01em!important;white-space:nowrap;}
+html body.large-text .ng-hero2 h1{font-size:min(10.8vw,48px)!important;}
+html body .ng-hero2 .eyebrow{font-size:min(4.6vw,19px)!important;white-space:nowrap;letter-spacing:.02em!important;}

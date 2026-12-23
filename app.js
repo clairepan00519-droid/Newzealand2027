@@ -771,13 +771,13 @@ function S(name, cat, desc, opts={}){
   return Object.assign({name, cat, desc, tags:[], park:null, tip:null, dur:null, note:null, link:null, linkLabel:'查看網頁', img:null, hours:null, docMap:null, customInfo:null, recDishes:null, fullDesc:null}, opts);
 }
 
-/* ============ 紐西蘭南島金秋慢旅：2027.4.3–4.19，17 天 14 晚（家庭討論定案版 PDF） ============
+/* ============ 沿著金色的風旅行：2027.4.3–4.19，17 天 14 晚（家庭討論定案版 PDF） ============
    基督城進、皇后鎮出；4/19（一）早上抵台。機票尚未預訂，住宿日期仍需依航班微調。
    車程照定案版 PDF，為不含停留的估計值，出發前以導航確認。
    PLANS 只留一版（沿用原本多版切換的程式，切換鈕不顯示）。 */
 const PLAN_KEY='nzautumn_plan_v1';
 const PLANS={
-  autumn:{label:'2027 紐西蘭南島',short:'17 天',theme:'海港・湖泊・高原・河谷・莊園',note:'基督城進、皇后鎮出，全程自駕。',overview:'images/overview.webp',days:Array.from({length:17},(_,i)=>i)}
+  autumn:{label:'2027 紐西蘭南島',short:'17 天',theme:'海港・湖泊・高原・河谷・莊園',note:'基督城進、皇后鎮出，全程自駕。',overview:'images/overview-2.webp',days:Array.from({length:17},(_,i)=>i)}
 };
 let PLAN='autumn';
 function planDays(){return PLANS[PLAN].days;}
@@ -791,47 +791,47 @@ const SCENE=Object.fromEntries(SCENE_FILE.map((n,i)=>['d'+i,`images/scene-day${S
 const H_CHC='基督城住宿（待訂）', H_AKA='Akaroa 海灣景觀住宿（待訂）', H_GER='Geraldine 住宿（待訂）', H_TWI='Twizel 度假屋（待訂）', H_CLY='Clyde 住宿（待訂）', H_MIL='Millbrook Resort（待訂）';
 const hotel=(name,desc,img,opts={})=>S(name,'hotel',desc,Object.assign({img},opts));
 const days = [
-/* 0 */ {dayNum:"1",date:"4/3",weekday:"六",region:"台灣出發",enRegion:"Taiwan → Christchurch",drive:"夜宿機上",title:"往南，去追秋天",dayDesc:"三隻小羊收好行李，等一班往南的飛機。",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
+/* 0 */ {dayNum:"1",date:"4/3",weekday:"六",region:"台灣出發",enRegion:"Taiwan → Christchurch",drive:"夜宿機上",title:"啟程，去南方找秋天",dayDesc:"四隻小羊的遠方約定",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
     S("台灣 → 基督城","transport","航班待訂，今晚在機上過夜。",{flight:true,tags:["航班待訂"],fullDesc:"4/3（六）台灣出發。機票訂好後，在編輯模式補上航班號碼、起降時間與航廈；如果到達日期不同，後面的住宿也要跟著微調。",img:SCENE.d0})
   ],moreSpots:[]},
-/* 1 */ {dayNum:"2",date:"4/4",weekday:"日",region:"抵達基督城",enRegion:"Christchurch",drive:"短程",title:"落地先備糧",dayDesc:"取車、買菜，早點休息，把時差慢慢還給路上。",wear:"早晚涼，薄外套加長袖",weatherIco:"🚗",spots:[
+/* 1 */ {dayNum:"2",date:"4/4",weekday:"日",region:"抵達基督城",enRegion:"Christchurch",drive:"短程",title:"初見南方的天空",dayDesc:"在基督城安頓旅行的第一個家",wear:"早晚涼，薄外套加長袖",weatherIco:"🚗",spots:[
     S("超市採買","shopping","取車後先補齊早餐、水果、飲水與常溫食材。",{tags:["採買"],dur:"約1小時",fullDesc:"之後住的多半有廚房，第一天買乾糧、早餐和飲水就好，生鮮到 Akaroa 前再補。冷藏品最後拿，車上備一個保冷袋。",mapQuery:"supermarket near Christchurch Airport",img:SCENE.d1}),
     S("早點休息","activity","長途飛行後第一晚，不排景點。",{tags:["輕鬆"],fullDesc:"紐西蘭夏令時間在 4 月第一個星期日結束，2027 年就是抵達當天 4/4 凌晨：時鐘撥慢 1 小時，之後比台灣快 4 小時。手機會自動調整，手錶記得改。",img:SCENE.d1})
   ],moreSpots:[
     hotel(H_CHC,"靠近機場或超市的便利區，住 1 晚。",SCENE.d1,{tags:["1晚"],mapQuery:'Christchurch Airport'})
   ]},
-/* 2 */ {dayNum:"3",date:"4/5",weekday:"一",region:"基督城 → Akaroa",enRegion:"Christchurch → Akaroa",drive:"約 1.5 小時",title:"轉個彎就是海",dayDesc:"山路繞過最後一個彎，整片海灣就在眼前。",wear:"山頂與海邊風大，帶防風外套",weatherIco:"🌊",spots:[
+/* 2 */ {dayNum:"3",date:"4/5",weekday:"一",region:"基督城 → Akaroa",enRegion:"Christchurch → Akaroa",drive:"約 1.5 小時",title:"海灣寄來的明信片",dayDesc:"沿著蜿蜒山路走向 Akaroa",wear:"山頂與海邊風大，帶防風外套",weatherIco:"🌊",spots:[
     S("沿途海灣觀景點","attraction","往 Akaroa 的山路上，找安全的停車處慢慢看海灣。",{tags:["沿途停留"],dur:"每站約15–20分鐘",fullDesc:"Banks Peninsula 是古老火山形成的半島，路會先爬上山頂再下到海灣。只停在標示的觀景點或停車區，不要停在彎道旁。",mapQuery:"Hilltop Akaroa Harbour lookout",img:SCENE.d2})
   ],moreSpots:[
     hotel(H_AKA,"海灣景觀公寓或度假屋，連住 2 晚。",SCENE.d3,{tags:["連住2晚"],mapQuery:'Akaroa'})
   ]},
-/* 3 */ {dayNum:"4",date:"4/6",weekday:"二",region:"Akaroa 海港",enRegion:"Akaroa",drive:"1 小時內",title:"海港配一壺茶",dayDesc:"在法式小鎮散步，坐下來，聽船輕輕靠岸。",wear:"白天舒服，海風涼，圍巾派得上用場",weatherIco:"⚓",spots:[
+/* 3 */ {dayNum:"4",date:"4/6",weekday:"二",region:"Akaroa 海港",enRegion:"Akaroa",drive:"1 小時內",title:"海風裡的法式小日子",dayDesc:"港灣、石板小路與午後茶香",wear:"白天舒服，海風涼，圍巾派得上用場",weatherIco:"⚓",spots:[
     S("Akaroa 海港","attraction","沿著海邊與碼頭慢慢走。",{dur:"約1–2小時",mapQuery:"Akaroa Main Wharf",img:SCENE.d3}),
     S("法式小鎮散步","activity","19 世紀法國移民落腳的小鎮，街名到現在還看得到法文。",{dur:"約1–2小時",fullDesc:"鎮很小，走路就能逛完。找一間看得到海的店坐下來喝茶，就是今天的行程。",mapQuery:"Rue Lavaud Akaroa",img:SCENE.d3}),
     S("山頂海灣公路","attraction","開車上山頂公路，從高處看海灣。",{tags:["天氣好再去"],fullDesc:"路窄彎多，起霧或風大就不去，留在鎮上散步。",mapQuery:"Summit Road Akaroa",img:SCENE.d2})
   ],moreSpots:[
     hotel(H_AKA,"第 2 晚，續住。",SCENE.d3,{mapQuery:'Akaroa'})
   ]},
-/* 4 */ {dayNum:"5",date:"4/7",weekday:"三",region:"坎特伯里平原 → Geraldine",enRegion:"Akaroa → Canterbury Plains → Geraldine",drive:"2.5–3 小時",title:"平原上數綿羊",dayDesc:"離開海邊，一路是牧場、籬笆，還有很多親戚。",wear:"車上洋蔥式穿搭，平原早晚溫差大",weatherIco:"🚗",spots:[
+/* 4 */ {dayNum:"5",date:"4/7",weekday:"三",region:"坎特伯里平原 → Geraldine",enRegion:"Akaroa → Canterbury Plains → Geraldine",drive:"2.5–3 小時",title:"穿過一望無際的田野",dayDesc:"從坎特伯里平原到 Geraldine",wear:"車上洋蔥式穿搭，平原早晚溫差大",weatherIco:"🚗",spots:[
     S("坎特伯里平原田園風光","attraction","沿途的牧場與田園，累了就停下來休息。",{tags:["沿途停留"],fullDesc:"今天是前半段車程最長的一天，中途至少休息一次、換手開車。",mapQuery:"Canterbury Plains",img:SCENE.d4}),
     S("Geraldine 小鎮","attraction","往湖區路上的鄉村小鎮，傍晚走一圈。",{dur:"約1小時",mapQuery:"Geraldine",img:SCENE.d4})
   ],moreSpots:[
     hotel(H_GER,"住 1 晚。",SCENE.d4,{tags:["1晚","備案 Tekapo"],mapQuery:'Geraldine',fullDesc:'Geraldine 選擇較少，訂不到合適的就改住 Tekapo。'})
   ]},
-/* 5 */ {dayNum:"6",date:"4/8",weekday:"四",region:"Burkes Pass → Twizel",enRegion:"Geraldine → Lake Alexandrina → Twizel",drive:"約 2 小時",title:"湖邊有間老店",dayDesc:"翻過 Burkes Pass，高原和雪山一起打開。",wear:"進入高原，早晚明顯變冷，加一件保暖中層",weatherIco:"🏔️",spots:[
+/* 5 */ {dayNum:"6",date:"4/8",weekday:"四",region:"Burkes Pass → Twizel",enRegion:"Geraldine → Lake Alexandrina → Twizel",drive:"約 2 小時",title:"山與湖的第一封情書",dayDesc:"經過 Burkes Pass，走進高原湖區",wear:"進入高原，早晚明顯變冷，加一件保暖中層",weatherIco:"🏔️",spots:[
     S("Burkes Pass","attraction","進入 Mackenzie 高原的山口小村，有老屋與小店。",{dur:"約30分鐘",mapQuery:"Burkes Pass Village",img:SCENE.d5}),
     S("Lake Alexandrina","attraction","Tekapo 附近的安靜小湖，看湖面與白楊。",{dur:"約1小時",fullDesc:"Tekapo 熱門湖畔今天只路過，把時間留給這座人少的湖。最後一段可能是碎石路，慢慢開；租車合約如果限制碎石路，先確認。",mapQuery:"Lake Alexandrina",img:SCENE.d5})
   ],moreSpots:[
     hotel(H_TWI,"接下來 4 晚的基地。",SCENE.d5,{tags:["連住4晚","優先預訂"],mapQuery:'Twizel',fullDesc:'跨到紐西蘭學校假期（4/10 起），優先鎖定可免費取消的房型；雙臥室或獨棟優先。'})
   ]},
-/* 6 */ {dayNum:"7",date:"4/9",weekday:"五",region:"Lake Ohau・Lake Middleton",enRegion:"Twizel → Lake Ohau",drive:"約 1 小時",title:"風停在湖面上",dayDesc:"兩座湖，一整天，沒有非去不可的地方。",wear:"湖邊風冷，外套、毛帽",weatherIco:"🍂",spots:[
+/* 6 */ {dayNum:"7",date:"4/9",weekday:"五",region:"Lake Ohau・Lake Middleton",enRegion:"Twizel → Lake Ohau",drive:"約 1 小時",title:"把時間留在湖邊",dayDesc:"Lake Ohau 與 Lake Middleton 的靜謐",wear:"湖邊風冷，外套、毛帽",weatherIco:"🍂",spots:[
     S("Lake Ohau","attraction","群山環繞的高山湖泊，沿湖慢慢停、慢慢看。",{dur:"約2小時",mapQuery:"Lake Ohau",img:SCENE.d6}),
     S("Lake Middleton","attraction","緊鄰 Lake Ohau 的小湖，水面更平靜。",{dur:"約30–60分鐘",mapQuery:"Lake Middleton Ohau",img:SCENE.d6}),
     S("庫克山（晴天備選）","activity","想再去一次的話，4/9–4/11 挑最晴朗的一天。",{tags:["備選","看天氣"],dur:"Twizel 來回約2小時車程",fullDesc:"不是必排行程。4/9–4/11 看預報挑晴天前往，原本當天的行程就往後挪或刪掉。",mapQuery:"Aoraki Mount Cook Village",img:SCENE.d6})
   ],moreSpots:[
     hotel(H_TWI,"第 2 晚，續住。",SCENE.d6,{mapQuery:'Twizel'})
   ]},
-/* 7 */ {dayNum:"8",date:"4/10",weekday:"六",region:"Kellands Pond・Wairepo Arm",enRegion:"Kellands Pond → Lake Ruataniwha",drive:"1 小時內",title:"白楊照鏡子",dayDesc:"早一點出門，趁風還沒醒，看樹和天空對望。",wear:"清晨可能接近 0°C，手套、毛帽帶著",weatherIco:"🍁",spots:[
+/* 7 */ {dayNum:"8",date:"4/10",weekday:"六",region:"Kellands Pond・Wairepo Arm",enRegion:"Kellands Pond → Lake Ruataniwha",drive:"1 小時內",title:"金色樹影落進水裡",dayDesc:"尋找 Twizel 最美的秋日倒影",wear:"清晨可能接近 0°C，手套、毛帽帶著",weatherIco:"🍁",spots:[
     S("Kellands Pond","attraction","金黃白楊倒映在水面，清晨風小時最美。",{tags:["清晨最佳"],dur:"約1小時",mapQuery:"Kellands Pond",img:SCENE.d7}),
     S("Wairepo Arm","attraction","就在 Kellands Pond 附近，水岸與樹列。",{dur:"約1小時",mapQuery:"Wairepo Arm",img:SCENE.d7}),
     S("Lake Ruataniwha","attraction","Twizel 旁的湖，傍晚散步很剛好。",{dur:"約1小時",mapQuery:"Lake Ruataniwha",img:SCENE.d7})
@@ -2489,7 +2489,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz03').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz04').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -2983,7 +2983,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz03-2026-12-23';
+const APP_VERSION='nz04-2026-12-23';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();

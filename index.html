@@ -17,27 +17,27 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>⚠️ 網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#824120;color:#fff;font:inherit;font-weight:800">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz03">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz03">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz04">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz04">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="南島金秋">
+<meta name="apple-mobile-web-app-title" content="金色的風">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<title>紐西蘭南島金秋慢旅｜2027</title>
+<title>沿著金色的風旅行｜2027 紐西蘭南島</title>
 <meta name="claude:search" content="2027 年 4 月紐西蘭南島 17 天家庭自駕行程網站，手機版旅遊手冊。可看每日行程、車程、住宿、天氣、路線總覽，也能勾選待辦與行李清單。水彩風格的三隻小羊、秋葉與湖泊插畫。">
 <meta name="description" content="2027.4.3–4.19 紐西蘭南島 17 天：基督城、Akaroa、Geraldine、Twizel、Clyde、箭鎮，含每日行程、天氣、行李與家人共享。">
-<meta property="og:title" content="紐西蘭南島金秋慢旅｜2027">
-<meta property="og:description" content="三隻小羊，慢慢走進南島的秋天">
+<meta property="og:title" content="沿著金色的風旅行｜2027 紐西蘭南島">
+<meta property="og:description" content="三隻小羊的南島秋日漫遊">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Caveat:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ChenYuluoyan-Thin-sub.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz03">
-<link rel="stylesheet" href="splash.css?v=nz03">
+<link rel="stylesheet" href="style.css?v=nz04">
+<link rel="stylesheet" href="splash.css?v=nz04">
 </head>
 <body class="family-locked">
-<div id="nzSplash" class="splash" hidden aria-label="南島金秋慢旅 載入中">
+<div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
   <button class="splash__skip" type="button">略過</button>
   <div class="splash__stage">
     <div class="splash__sun"></div>
@@ -47,14 +47,14 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     </div>
     <img class="splash__bird splash__bird--wakeup" src="images/sheep-yellow.webp" alt="小羊微笑">
     <i class="flake flake--1"></i><i class="flake flake--2"></i><i class="flake flake--3"></i><i class="flake flake--4"></i><i class="flake flake--5"></i>
-    <div class="splash__title"><strong>南島金秋慢旅</strong><span>三隻小羊，慢慢走進南島的秋天</span></div>
+    <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz03"></script>
+<script src="splash.js?v=nz04"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
-    <img class="family-gate-img" src="images/logo.webp" alt="南島金秋慢旅" width="84" height="84">
+    <img class="family-gate-img" src="images/logo.webp" alt="沿著金色的風旅行" width="84" height="84">
     <h2>紐西蘭南島 家庭行程</h2>
     <p>請輸入家人帳號的 Email 和密碼。<br>只要登入一次，這支手機之後打開就會自動進入，全家看到的是同一份行程。</p>
     <input id="familyGateEmail" type="email" inputmode="email" autocomplete="username" placeholder="Email（例：name@gmail.com）" aria-label="Email">
@@ -106,9 +106,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       </div>
     </div>
     <div class="header-title">
-      <div class="eyebrow">New Zealand South Island</div>
-      <h1>南島金秋慢旅</h1>
-      <p class="ng2-sub">三隻小羊，慢慢走進南島的秋天</p>
+      <div class="eyebrow">Where the Golden Wind Takes Us</div>
+      <h1>沿著金色的風旅行</h1>
+      <p class="ng2-sub">三隻小羊的南島秋日漫遊</p>
     </div>
     <div class="ng2-dates"><span class="hd-range">04.03 <i></i> 04.19</span><small>2027・17 天 14 晚</small></div>
     <div class="preview-note">單機預覽：資料只存在這台裝置</div>
@@ -133,7 +133,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="map-wrap" style="margin-top:0; padding-bottom:24px;">
       <h3 class="page-title"><img src="images/nav-route.webp" alt="" width="34" height="34"> 南島 17 天移動路線<img class="ng-deco-inline" src="images/deco/sprig.webp" alt="" aria-hidden="true"></h3>
       <div class="plan-note" id="planNoteRoute"></div>
-      <div class="svg-map-container" style="position:relative;"><img id="handDrawnMapImg" src="images/overview.webp" alt="南島金秋慢旅 17 天行程總覽插畫" loading="lazy" class="route-main-image" onclick="openAttachModal(this.getAttribute('src'))"></div>
+      <div class="svg-map-container" style="position:relative;"><img id="handDrawnMapImg" src="images/overview-2.webp" alt="沿著金色的風旅行 17 天行程總覽插畫" loading="lazy" class="route-main-image" onclick="openAttachModal(this.getAttribute('src'))"></div>
       <div class="map-zoom-hint">點擊總覽插畫可全螢幕放大</div>
       
       <a id="routeGmapLink" href="#" target="_blank" rel="noopener" class="btn btn-map" style="display:flex; margin-top:12px; text-decoration:none;">🗺️ 在 Google 地圖開啟主要路線</a>
@@ -338,8 +338,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz03"></script>
-<script src="app.js?v=nz03"></script>
+<script src="config.js?v=nz04"></script>
+<script src="app.js?v=nz04"></script>
 
 
 
