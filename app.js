@@ -791,7 +791,7 @@ const SCENE=Object.fromEntries(SCENE_FILE.map((n,i)=>['d'+i,`images/scene-day${S
 const H_CHC='基督城住宿（待訂）', H_AKA='Akaroa 海灣景觀住宿（待訂）', H_GER='Geraldine 住宿（待訂）', H_TWI='Twizel 度假屋（待訂）', H_CLY='Clyde 住宿（待訂）', H_MIL='Millbrook Resort（待訂）';
 const hotel=(name,desc,img,opts={})=>S(name,'hotel',desc,Object.assign({img},opts));
 const days = [
-/* 0 */ {dayNum:"1",date:"4/3",weekday:"六",region:"台灣出發",enRegion:"Taiwan → Christchurch",drive:"夜宿機上",title:"啟程，去南方找秋天",dayDesc:"四隻小羊的遠方約定",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
+/* 0 */ {dayNum:"1",date:"4/3",weekday:"六",region:"台灣出發",enRegion:"Taiwan → Christchurch",drive:"夜宿機上",title:"啟程，去南方找秋天",dayDesc:"三隻小羊的遠方約定",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
     S("台灣 → 基督城","transport","航班待訂，今晚在機上過夜。",{flight:true,tags:["航班待訂"],fullDesc:"4/3（六）台灣出發。機票訂好後，在編輯模式補上航班號碼、起降時間與航廈；如果到達日期不同，後面的住宿也要跟著微調。",img:SCENE.d0})
   ],moreSpots:[]},
 /* 1 */ {dayNum:"2",date:"4/4",weekday:"日",region:"抵達基督城",enRegion:"Christchurch",drive:"短程",title:"初見南方的天空",dayDesc:"在基督城安頓旅行的第一個家",wear:"早晚涼，薄外套加長袖",weatherIco:"🚗",spots:[
@@ -2489,7 +2489,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz04').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz05').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -2983,7 +2983,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz04-2026-12-23';
+const APP_VERSION='nz05-2026-12-23';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
