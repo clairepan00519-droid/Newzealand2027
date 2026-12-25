@@ -1,14 +1,14 @@
 /* 開場動畫：三款小雪雀（拖行李出發／搭纜車／停在紅果枝上），隨機或指定播放。
    色彩只在 .splash 內生效，不影響網站其他地方。 */
 .splash{
-  --sp-paper:#F8F4EC; --sp-paper-2:#F0EADB; --sp-ink:#542E1B; --sp-blue:#824120; --sp-mist:#E5AE92; --sp-mustard:#A9712D;
+  --sp-paper:#FCF8F3; --sp-paper-2:#F0EADB; --sp-ink:#542E1B; --sp-blue:#2F5573; --sp-mist:#E5AE92; --sp-mustard:#A9712D;
   position:fixed;inset:0;z-index:2147483000;overflow:hidden;
   background:radial-gradient(circle at 50% 40%,#fffdf8 0,var(--sp-paper) 55%,var(--sp-paper-2) 100%);
   opacity:1;transition:opacity .32s ease;
 }
 .splash[hidden]{display:none!important;}
 .splash.is-leaving{opacity:0;pointer-events:none;}
-.splash__skip{position:absolute;z-index:5;top:max(18px,env(safe-area-inset-top,0px));right:18px;padding:8px 16px;border:1px solid #82412033;border-radius:999px;background:#ffffffb3;color:var(--sp-blue);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.splash__skip{position:absolute;z-index:5;top:max(18px,env(safe-area-inset-top,0px));right:18px;padding:8px 16px;border:1px solid #2F557333;border-radius:999px;background:#ffffffb3;color:var(--sp-blue);font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
 .splash__stage{position:absolute;inset:0;display:grid;place-items:center;}
 .splash__sun{position:absolute;width:min(60vw,280px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#E5AE9255,#E5AE9200 70%);transform:scale(.5);opacity:0;}
 .splash__bird{position:absolute;width:min(78vw,400px);height:auto;object-fit:contain;will-change:transform,opacity;top:22%;}
