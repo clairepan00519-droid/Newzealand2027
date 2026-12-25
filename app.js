@@ -1514,6 +1514,7 @@ function renderDayChips(){
     +days.map((d,i)=>!inPlan(i)?'':`<button type="button" class="day-chip ${i===activeDay?'active':''} ${i===today?'is-today':''}" data-i="${i}" onclick="setActiveDay(${i})" aria-pressed="${i===activeDay}"><span class="d">${d.date}</span><span class="m">週${d.weekday}</span><i>${i===activeDay?`<img src="${G('drive')}" alt="">`:''}</i></button>`).join('');
   const act=dayScroll.querySelector('.day-chip.active');
   if(act)requestAnimationFrame(()=>{const r=act.offsetLeft-(dayScroll.clientWidth-act.offsetWidth)/2;dayScroll.scrollTo({left:Math.max(0,r),behavior:'auto'});});
+  if(window.Story)Story.chips(activeDay);
   if(typeof renderMarksBar==='function'&&typeof marksStore!=='undefined')renderMarksBar();
   if(typeof renderDayTools==='function')renderDayTools();
 }
@@ -2555,7 +2556,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz10').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz11').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3115,7 +3116,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz10-2026-12-25';
+const APP_VERSION='nz11-2026-12-25';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -4990,7 +4991,7 @@ function renderRouteTimeline(){
   el.innerHTML=list.map((i,n)=>{
     const d=days[i],s=ROAD_SIGN[i];
     return `<button type="button" class="road-stop${n%2?' r':''}${i===today?' now':''}" onclick="openDay(${i})">
-      ${n<list.length-1?'<svg class="road-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C24 58 76 42 76 100"/><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg><svg class="road-line gone" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg>':''}
+      ${n<list.length-1?'<svg class="road-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C24 58 76 42 76 100"/><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg>':''}
       <img src="${DAY_ICON_IMG[i]}" alt="" loading="lazy">
       <span class="road-txt"><span class="road-date">${d.date}<small>（${d.weekday}）${i===today?'今天':''}</small></span>
       <strong>${phraseWrapHTML(d.title)}</strong>

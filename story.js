@@ -1,4 +1,4 @@
-/* 捲動時的小動畫（nz10）：小車沿路開、頁面內容一段一段翻出來、葉子跟著風飄。
+/* 捲動時的小動畫：日期列的小車沿路開、頁面內容一段一段翻出來、封面的葉子跟著風飄。
    只用 element.animate()，沒有把任何內容預先藏起來：動畫不支援或出錯時，網頁照常可讀。 */
 (function(){
   const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -27,32 +27,35 @@
     [...list].forEach((el,n)=>{const key=`${scope}${kind}${n}`;if(seen.has(key))return;el._story={key,kind,n};io.observe(el);});
   }
 
-  /* ---------- 封面：小車沿著路開 ---------- */
-  const X=t=>{const u=1-t;return 24*u*u*u+72*u*u*t+228*u*t*t+76*t*t*t;},Y=t=>{const u=1-t;return 174*u*u*t+126*u*t*t+100*t*t*t;};
-  const tAt=y=>{let a=0,b=1;for(let i=0;i<14;i++){const m=(a+b)/2;if(Y(m)<y)a=m;else b=m;}return (a+b)/2;};
-  let car=null;
-  function drive(){
-    const road=document.getElementById('routeTimeline');if(!road||!car||!road.offsetHeight)return;
-    const stops=road.querySelectorAll('.road-stop'),r=road.getBoundingClientRect(),aim=innerHeight*.56-r.top;
-    let hit=null;
-    stops.forEach((s,i)=>{
-      const line=s.querySelector('.gone');if(!line)return;
-      const top=s.offsetTop+s.offsetHeight/2,q=Math.max(0,Math.min(1,(aim-top)/s.offsetHeight)),p=.5+4*(q-.5)**3; /* 在圖與圖之間開慢一點，看得到車 */
-      line.style.clipPath=`inset(-20px -20px ${100-p*100}% -20px)`;
-      if(!hit||q>0)hit={s,i,p,top};
-    });
-    if(!hit)return;
-    const t=tAt(hit.p*100),flip=hit.s.classList.contains('r'),x=flip?100-X(t):X(t);
-    /* 車頭原圖朝左；往右開時翻面 */
-    car.style.opacity=Math.max(0,Math.min(1,(.4-Math.abs(hit.p-.5))/.14)); /* 靠近圖中央就淡掉，像開進畫裡 */
-    car.style.transform=`translate(${x/100*r.width}px,${hit.top+hit.p*hit.s.offsetHeight}px) rotate(${Math.sin(aim/16)*1.6}deg) scaleX(${flip?1:-1})`;
+  function cover(){const r=document.getElementById('routeTimeline');if(r)watch(r.querySelectorAll('.road-stop'),'road');}
+
+  /* ---------- 日期列的小車：往下看今天的行程，車就沿路開向明天 ---------- */
+  let face=1,carDay=null,carX=0;
+  const strip=()=>document.querySelector('#dayScroll .day-chip.active i img');
+  /* 路面高度：日期列每一格是半個波浪，單數格往下、雙數格往上 */
+  function roadAt(chip,x){
+    const w=chip.offsetWidth,n=[...chip.parentElement.children].indexOf(chip)+1,g=.5+x/w,k=Math.floor(g),t=g-k,e=t*t*(3-2*t),down=(n+k)%2===1;
+    return {y:(down?-6+12*e:6-12*e),r:Math.cos((t-.5)*Math.PI)*(down?9:-9)};
   }
-  function cover(){
-    const road=document.getElementById('routeTimeline');if(!road)return;
-    watch(road.querySelectorAll('.road-stop'),'road');
-    if(!ok())return;
-    car=document.createElement('span');car.className='road-car';car.setAttribute('aria-hidden','true');car.innerHTML='<img src="images/gw/drive.webp" alt="">';
-    road.classList.add('driving');road.prepend(car);drive();
+  const pose=(chip,x,f=face)=>{const p=roadAt(chip,x);return `translate(calc(-50% + ${x.toFixed(1)}px),${p.y.toFixed(1)}px) rotate(${p.r.toFixed(1)}deg) scaleX(${-f})`;};
+  function drive(){
+    const img=strip();if(!img||!ok()||!img.offsetParent)return;
+    const chip=img.closest('.day-chip'),max=document.documentElement.scrollHeight-innerHeight;
+    carX=chip.nextElementSibling&&max>0?Math.max(0,Math.min(1,scrollY/max))*chip.offsetWidth*.8:0;
+    img.style.transform=pose(chip,carX);
+  }
+  /* 日期列重畫後：換了一天，就從原來那天一路開過來 */
+  function chips(i){
+    const img=strip();if(!img)return;
+    const from=carDay,old=carX;carDay=i;
+    if(!ok()||!img.offsetParent)return;
+    if(from==null||from===i){drive();return;}
+    const chip=img.closest('.day-chip'),prev=chip.parentElement.querySelector(`[data-i="${from}"]`);
+    face=i>from?1:-1;carX=0;img.style.transform=pose(chip,0,1);
+    if(!prev)return;
+    const gap=Math.max(-3*chip.offsetWidth,Math.min(3*chip.offsetWidth,prev.offsetLeft+old-chip.offsetLeft)),N=16;
+    img.animate(Array.from({length:N+1},(_,k)=>({transform:pose(chip,gap*(1-k/N))})),{duration:Math.min(1500,700+Math.abs(gap)*4),easing:'cubic-bezier(.35,0,.25,1)'});
+    face=1;
   }
 
   /* ---------- 每日一頁 ---------- */
@@ -73,7 +76,7 @@
     watch(box.querySelectorAll('.end-note'),'walk',sc);
   }
 
-  /* ---------- 風：捲動時葉子飄過，停下來就淡掉 ---------- */
+  /* ---------- 風（只有封面）：捲動時葉子飄過，停下來就淡掉 ---------- */
   let leaves=null,wind=0,lastY=0,hide=0;
   function blow(dy){
     if(!leaves){
@@ -94,11 +97,12 @@
     if(queued||!ok())return;queued=true;
     requestAnimationFrame(()=>{queued=false;
       const dy=scrollY-lastY;lastY=scrollY;
-      if(document.body.classList.contains('at-cover'))drive();
+      const cover=document.body.classList.contains('at-cover');
+      if(!cover){if(Math.abs(dy)>1&&Math.abs(dy)<900)face=dy>0?1:-1;drive();}
       const typing=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if(!typing&&Math.abs(dy)>2&&Math.abs(dy)<900&&!document.body.classList.contains('mode-edit')&&!document.body.classList.contains('family-locked'))blow(dy);
+      if(cover&&!typing&&Math.abs(dy)>2&&Math.abs(dy)<900&&!document.body.classList.contains('mode-edit')&&!document.body.classList.contains('family-locked'))blow(dy);
     });
   },{passive:true});
   addEventListener('resize',drive);
-  window.Story={cover,day,watch};
+  window.Story={cover,day,watch,chips};
 })();

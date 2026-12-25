@@ -256,16 +256,14 @@ html body.large-text .pg-facts small,html body.large-text .pg .stay-quick-copy s
 .st-when{display:block;margin:3px 0;font-size:17px;color:var(--lake);}
 .st-when i{margin-left:10px;font-style:normal;color:var(--ink);}
 .st-what{display:block;font-size:16px;line-height:1.5;color:var(--ink-soft);}
-/* 封面小路：走過的路是金色，還沒走的淡一點；小車在圖與圖之間現身 */
-.road.driving .road-line:not(.gone) .dash{stroke:#EBCF95;}
-.road-line.gone{clip-path:none;}
-.road-car{position:absolute;z-index:2;left:0;top:0;width:78px;height:52px;margin:-34px 0 0 -39px;pointer-events:none;will-change:transform;}
-.road-car img{display:block;width:100%;height:100%;object-fit:contain;}
+/* 日期列的小車：車頭朝右，開向明天（移動由 story.js 控制） */
+#dayScroll .day-chip.active{z-index:2;}
+#dayScroll .day-chip i img{transform:translateX(-50%) scaleX(-1);}
 /* 捲動時飄過的葉子 */
 #windLeaves{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .9s;}
 #windLeaves.on{opacity:.85;transition-duration:.25s;}
 #windLeaves img{position:absolute;left:0;top:0;width:26px;height:auto;will-change:transform;}
-@media(prefers-reduced-motion:reduce){#windLeaves,.road-car{display:none;}}
+@media(prefers-reduced-motion:reduce){#windLeaves{display:none;}}
 html body .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:40px 34px minmax(0,1fr) auto;}
 html body.large-text .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:40px 42px minmax(0,1fr) auto;}
 /* 還沒確認的設備只在編輯模式列出，平常看已確認的就好 */
