@@ -1437,7 +1437,7 @@ const dayScroll = document.getElementById('dayScroll');
 const dayContent = document.getElementById('dayContent');
 let activeDay = 0;
 
-const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDE5D3"/><stop offset="1" stop-color="#B7CBD8"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M0 520 L260 330 L430 450 L640 260 L900 480 L1200 360 V700 H0Z" fill="#7D9DB4" opacity=".55"/><path d="M0 600 Q300 520 600 590 T1200 580 V700 H0Z" fill="#F7F3EA"/><text x="600" y="315" text-anchor="middle" font-size="58" font-family="sans-serif" fill="#41708F">紐西蘭南島</text><text x="600" y="380" text-anchor="middle" font-size="26" font-family="sans-serif" fill="#41708F">圖片暫時無法載入</text></svg>`);
+const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDE5D3"/><stop offset="1" stop-color="#C4D4F1"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M0 520 L260 330 L430 450 L640 260 L900 480 L1200 360 V700 H0Z" fill="#8FAEE4" opacity=".55"/><path d="M0 600 Q300 520 600 590 T1200 580 V700 H0Z" fill="#F7F3EA"/><text x="600" y="315" text-anchor="middle" font-size="58" font-family="sans-serif" fill="#3D69B5">紐西蘭南島</text><text x="600" y="380" text-anchor="middle" font-size="26" font-family="sans-serif" fill="#3D69B5">圖片暫時無法載入</text></svg>`);
 function imageErrorFallback(img){if(!img||img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='1';img.src=FALLBACK_IMAGE;}
 /* 還沒訂的住宿、中文地名：查地圖時換成找得到的地名 */
 function navPlace(v){
@@ -1713,10 +1713,10 @@ function spotCardHTML(spot, key, isMainSpot, customMeta, orderInfo, fixedMeta){
 
   const genLabel = spot.genSource === 'edited' ? '✏️ 簡介已由您編輯' : (spot.genSource === 'online' ? '🔍 簡介已透過網路搜尋生成' : (spot.genSource === 'offline' ? '📝 簡介為簡易生成（未連上網路）' : '🆕 自訂景點'));
   const orderBtns = orderInfo ? `<button onclick="event.stopPropagation(); moveSpot(${orderInfo.dayIdx}, '${orderInfo.listType}', '${idx}', -1)" style="background:#F1EEE6; color:var(--ink-soft); border:none; padding:4px 9px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">⬆ 上移</button><button onclick="event.stopPropagation(); moveSpot(${orderInfo.dayIdx}, '${orderInfo.listType}', '${idx}', 1)" style="background:#F1EEE6; color:var(--ink-soft); border:none; padding:4px 9px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">⬇ 下移</button>` : '';
-  const fixedDelBtn = (fixedMeta&&fixedMeta.planned) ? `<button onclick="event.stopPropagation(); unplanItem('${idx}')" style="background:#FAF7F1; color:#3A6788; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">移出當天</button>` : fixedMeta ? `<button onclick="event.stopPropagation(); hideFixedSpot(${fixedMeta.dayIdx}, '${idx}')" style="background:#FAF7F1; color:#3A6788; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">➖ 刪減此項</button>` : '';
-  const delBtn = customMeta ? `<button onclick="event.stopPropagation(); delCustomSpot(${customMeta.dayIdx}, ${customMeta.i})" style="background:#FAF7F1; color:#41708F; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">🗑️ 刪除此景點</button>` : '';
+  const fixedDelBtn = (fixedMeta&&fixedMeta.planned) ? `<button onclick="event.stopPropagation(); unplanItem('${idx}')" style="background:#FAF7F1; color:#3969BD; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">移出當天</button>` : fixedMeta ? `<button onclick="event.stopPropagation(); hideFixedSpot(${fixedMeta.dayIdx}, '${idx}')" style="background:#FAF7F1; color:#3969BD; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">➖ 刪減此項</button>` : '';
+  const delBtn = customMeta ? `<button onclick="event.stopPropagation(); delCustomSpot(${customMeta.dayIdx}, ${customMeta.i})" style="background:#FAF7F1; color:#3D69B5; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">🗑️ 刪除此景點</button>` : '';
   const editBtn = customMeta ? `<button onclick="event.stopPropagation(); toggleEditSpot('${idx}')" style="background:#F9F6F0; color:var(--blue); border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">✏️ 編輯簡介</button>` : '';
-  const editInfoBtn = `<button onclick="event.stopPropagation(); openSpotEditModal(event,'${idx}')" style="background:#F9F6F9; color:#41708F; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">✎ 編輯景點資訊</button>`;
+  const editInfoBtn = `<button onclick="event.stopPropagation(); openSpotEditModal(event,'${idx}')" style="background:#F9F6F9; color:#3D69B5; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">✎ 編輯景點資訊</button>`;
   const canMoveDay = !(fixedMeta&&fixedMeta.planned) && spot.cat!=='hotel' && typeof naturalDayOf==='function' && naturalDayOf(idx)!=null && !(typeof isMasterKey==='function'&&isMasterKey(idx));
   const moveDayBtn = canMoveDay ? `<button class="move-day-btn" onclick="event.stopPropagation(); openSpotDayModal('${idx}')">📅 改日期</button>` : '';
   const movedBadge = (canMoveDay && isSpotMoved(idx)) ? `<span class="badge moved-badge">原本 D${days[naturalDayOf(idx)].dayNum}・${days[naturalDayOf(idx)].date}</span>` : '';
@@ -1862,7 +1862,7 @@ function renderDayContent(){
         </select>
         <input type="text" id="newSpotKw-${activeDay}" placeholder="關鍵字，如：湖泊、秋葉、咖啡店（可留空）" style="padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px;">
         <input type="text" id="newSpotDur-${activeDay}" placeholder="建議停留時間，如：約1小時（可留空）" style="padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px;">
-        <button id="addSpotBtn-${activeDay}" onclick="addCustomSpot(${activeDay})" style="background:linear-gradient(135deg, var(--blue), #41708F); color:#fff; border:none; padding:11px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;">＋ 新增並自動生成簡介</button>
+        <button id="addSpotBtn-${activeDay}" onclick="addCustomSpot(${activeDay})" style="background:linear-gradient(135deg, var(--blue), #3D69B5); color:#fff; border:none; padding:11px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;">＋ 新增並自動生成簡介</button>
       </div>
       <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; line-height:1.5;" id="addSpotStatus-${activeDay}">新增後會依景點名稱與關鍵字在裝置上組出簡介，不需要傳送內容給外部 AI；之後可在景點卡片中繼續編輯完整介紹與導航位置。</div>
     </div>`;
@@ -1873,7 +1873,7 @@ function renderDayContent(){
     <div class="section-card" style="margin-top:4px;">
       <h3 style="margin:0 0 10px;">🗺️ 我的當日行動路線圖</h3>
       ${routeMapGalleryHTML}
-      <div class="edit-only"><button onclick="document.getElementById('routeMapFile-${activeDay}').click()" style="background:linear-gradient(135deg, var(--blue), #41708F); color:#fff; border:none; padding:11px 16px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;">📷 上傳路線圖</button>
+      <div class="edit-only"><button onclick="document.getElementById('routeMapFile-${activeDay}').click()" style="background:linear-gradient(135deg, var(--blue), #3D69B5); color:#fff; border:none; padding:11px 16px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;">📷 上傳路線圖</button>
       <input type="file" accept="image/*" id="routeMapFile-${activeDay}" style="display:none" multiple onchange="handleRouteMapUpload(event, ${activeDay})">
       <div style="font-size:11px; color:var(--ink-soft); margin-top:8px; line-height:1.5;">可上傳自己規劃或手繪的當日路線圖／導航截圖，並同步給家人。</div></div>
     </div>`;
@@ -2258,7 +2258,7 @@ function persistPack(){ safeSetItem('nzautumn_pack', packData); }
 const defaultShopData = [{name:'麥蘆卡蜂蜜',qty:1,checked:false,img:null,cat:'souvenir',location:'超市'},{name:'羊毛襪／羊毛圍巾',qty:1,checked:false,img:null,cat:'souvenir',location:'Geraldine・箭鎮'},{name:'Whittaker\'s 巧克力',qty:1,checked:false,img:null,cat:'snack',location:'超市'},{name:'當季水果（在紐西蘭吃完）',qty:1,checked:false,img:null,cat:'supermarket',location:'Cromwell'}];
 let shopData = normalizeStructuredList('nzautumn_shop', JSON.parse(localStorage.getItem('nzautumn_shop')) || defaultShopData);
 function persistShop(){ safeSetItem('nzautumn_shop', shopData); }
-const SHOP_CATS = {supermarket:{label:'🛒 超市', color:'#804426'}, drugstore:{label:'💊 藥妝', color:'#B55D31'}, snack:{label:'🍬 零食飲料', color:'#41708F'}, icecream:{label:'🍦 冰品', color:'#C97043'}, souvenir:{label:'🎁 紀念品', color:'#41708F'}};
+const SHOP_CATS = {supermarket:{label:'🛒 超市', color:'#804426'}, drugstore:{label:'💊 藥妝', color:'#B55D31'}, snack:{label:'🍬 零食飲料', color:'#3D69B5'}, icecream:{label:'🍦 冰品', color:'#C97043'}, souvenir:{label:'🎁 紀念品', color:'#3D69B5'}};
 
 const listSectionOpen = { pack:{}, shop:{supermarket:false, souvenir:false} };
 function toggleListSection(type, key){
@@ -2556,7 +2556,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz11').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz12').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3116,7 +3116,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz11-2026-12-25';
+const APP_VERSION='nz12-2026-12-25';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3778,7 +3778,7 @@ function leafBurst(x,y){
     const p=document.createElement('i');p.className='leaf-bit';
     p.style.left=x+'px';p.style.top=y+'px';
     p.style.setProperty('--dx',(Math.random()*120-60)+'px');p.style.setProperty('--dr',(Math.random()*540-270)+'deg');
-    p.style.background=['#41708F','#A37133','#41708F'][i%3];
+    p.style.background=['#3D69B5','#A37133','#3D69B5'][i%3];
     l.appendChild(p);setTimeout(()=>p.remove(),1700);
   }
 }
@@ -4861,12 +4861,12 @@ const MOOD_IMG={happy:'mood-happy',relaxed:'mood-relaxed',amazed:'mood-surprised
 const REVIEW_MOODS=[
   ['happy','開心','捲毛都在笑','今天真開心','#D9772B'],
   ['relaxed','放鬆','慢慢吃草就好','慢慢走也很好','#A24F26'],
-  ['amazed','驚喜','耳朵豎起來','撿到意外的風景','#2E86B5'],
+  ['amazed','驚喜','耳朵豎起來','撿到意外的風景','#1461E4'],
   ['satisfied','滿足','肚子圓滾滾','吃飽喝足，剛剛好','#B5651D'],
   ['accomplished','心滿意足','圍巾繫緊緊','今天的路都走完了','#4F7A3A'],
   ['tired','走累了','蹄子走不動了','有點累，但很值得','#8A6E55'],
   ['sleepy','想睡了','窩著打個盹','先讓我睡一下','#B07226'],
-  ['rainy','雨中慢走','羊毛沾到雨','下雨也慢慢走','#5D7FB5']];
+  ['rainy','雨中慢走','羊毛沾到雨','下雨也慢慢走','#5D8EE4']];
 /* hk26：拿掉「低落」「不順心」，改成「有點可惜」；更早期的心情代碼自動對應 */
 const OLD_MOOD_MAP={great:'happy',good:'relaxed',ok:'relaxed',excited:'happy',moved:'amazed',content:'satisfied',touched:'amazed',surprised:'amazed',snowtired:'tired',sad:'rainy',frustrated:'rainy',disappointed:'rainy'};
 function moodInfo(m){m=OLD_MOOD_MAP[m]||m;const x=REVIEW_MOODS.find(z=>z[0]===m);return x?{key:x[0],label:x[1],title:x[2],sub:x[3],color:x[4],img:`images/mood-${x[0]}.webp`}:null;}

@@ -3,7 +3,7 @@
    插畫的紙底就是網頁的底色，所以圖直接畫在頁面上，不裝框。
    封面＝一條串起 17 天的小路；每天＝一頁；景點沿著小路左右交錯。
    ===================================================================== */
-:root{--paper:#FCF8F3;--ink:#432C1E;--ink-soft:#67554A;--lake:#2F5573;--lake-soft:#E4EDF4;--gold:#D79A2B;--gold-soft:#FBEBC8;--sage:#66764A;--rule:#DDCFB9;}
+:root{--paper:#FCF8F3;--ink:#432C1E;--ink-soft:#67554A;--lake:#3568BF;--lake-soft:#E7EEFB;--gold:#D79A2B;--gold-soft:#FBEBC8;--sage:#66764A;--rule:#DDCFB9;}
 html{background:var(--paper);}
 body{background:var(--paper)!important;color:var(--ink);}
 html body .view{padding:0 18px 20px;}
@@ -91,7 +91,7 @@ html body .pg-title{margin:4px 0 2px!important;font:400 min(9.6vw,42px)/1.25 var
 html body .stay-quick-nav{min-height:44px;display:inline-flex!important;align-items:center;padding:0 22px!important;font-size:16px!important;background:var(--lake)!important;color:#fff!important;}
 html body .amen-chip{padding:5px 4px!important;font-size:15px!important;background:none!important;color:var(--ink-soft)!important;}
 /* 備案 */
-html body .nz-backup{margin-top:16px;background:var(--lake-soft);border:0;border-radius:18px 10px 20px 12px;color:#2B4355;}
+html body .nz-backup{margin-top:16px;background:var(--lake-soft);border:0;border-radius:18px 10px 20px 12px;color:#3C5D97;}
 html body .nz-backup summary{display:flex;align-items:center;gap:10px;padding:8px 16px;font-weight:400;font-size:17px;list-style:none;}
 .nz-backup summary::-webkit-details-marker{display:none;}
 .nz-backup summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--lake);border-width:0 2px 2px 0;transform:rotate(45deg);}
