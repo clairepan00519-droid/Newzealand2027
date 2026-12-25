@@ -241,3 +241,10 @@ html body #view-itinerary{overflow:visible!important;animation:none;}
 html,body{overflow-x:clip!important;overflow-y:visible!important;}
 html body.mode-edit #dayScroll{top:62px;}
 html body.mode-edit .guide-card.open>.guide-header,html body.mode-edit .sub-spot-card.open>.sub-spot-header{top:140px!important;}
+/* 儲存空間 */
+.st-total{margin:0 0 8px;font-size:17px;}.st-bar{height:12px;margin-bottom:14px;background:var(--rule);border-radius:6px;overflow:hidden;}.st-bar i{display:block;height:100%;background:var(--lake);}
+.st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);}
+.st-row b,.st-row small{display:block;}.st-row b{font-size:17px;font-weight:400;}.st-row small{font-size:14.5px;color:var(--ink-soft);}
+.st-row button{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--lake);border-radius:10px;background:none;color:var(--lake);font:inherit;font-size:15px;}
+#storagePanel [data-tidy]{min-height:52px;background:var(--lake)!important;color:#fff!important;font-size:17px!important;}
+#storagePanel .sheet-note{font-size:14.5px;margin-top:10px;}
