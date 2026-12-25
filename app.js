@@ -512,6 +512,7 @@ function reportUploadError(err){
   }
   alert('⚠️ '+msg+'\n'+String((err&&err.message)||err||''));
 }
+const SYNC_NOT_SET='同步還沒開通';
 function friendlySyncError(e){
   let msg=String(e&&e.message||e||'未知錯誤');
   /* hk12：Supabase 回傳的 JSON 錯誤（{"statusCode":...,"error":...,"message":...}）轉成看得懂的中文，不再直接顯示原始碼 */
@@ -521,10 +522,10 @@ function friendlySyncError(e){
     if(/bucket not found/i.test(t))return '圖片雲端空間尚未設定（請在 Supabase 執行 SUPABASE_SETUP.sql）';
     if(/row-level security|unauthorized|permission/i.test(t)||code==='403'||code==='42501')return '雲端權限尚未設定（請在 Supabase 執行 SUPABASE_SETUP.sql）';
     if(/jwt|token|expired/i.test(t)||code==='401')return '登入已過期，請重新登入';
-    if(/does not exist|PGRST205|42P01/i.test(t+code))return '尚未建立 nzautumn_sync 資料表（請在 Supabase 執行 SUPABASE_SETUP.sql）';
+    if(/does not exist|PGRST205|42P01/i.test(t+code))return SYNC_NOT_SET;
     msg=(t||('錯誤代碼 '+code)).slice(0,60);}}catch(_){}
   if(/Failed to fetch|NetworkError/i.test(msg)) return '無法連上雲端資料庫';
-  if(/relation.*nzautumn_sync.*does not exist|PGRST205/i.test(msg)) return '尚未建立 nzautumn_sync 資料表';
+  if(/relation.*nzautumn_sync.*does not exist|PGRST205/i.test(msg)) return SYNC_NOT_SET;
   if(/row-level security|permission denied|42501/i.test(msg)) return 'Supabase 權限尚未設定';
   if(/Storage 尚未設定|Bucket not found/i.test(msg)) return '圖片雲端空間尚未設定';
   if(/Storage 上傳權限/i.test(msg)) return '圖片雲端上傳權限尚未設定';
@@ -760,22 +761,13 @@ window.addEventListener('pagehide',()=>{if(cloudSync.enabled&&hasPendingCloudPus
 window.addEventListener('online',()=>{if(cloudSync.enabled&&hasPendingCloudPush()){cloudSync.retryDelay=0;clearTimeout(cloudSync.timer);cloudSync.timer=setTimeout(flushCloudPush,800);}});
 function updateSyncStatus(err,state){
   const el=document.getElementById('cloudSyncStatus');if(!el)return;el.style.display='inline-flex';document.body.classList.add('has-sync');el.classList.toggle('sync-error',!!err);el.classList.toggle('sync-saving',state==='saving'||state==='connecting');
-  if(err){el.textContent='⚠️ '+friendlySyncError(err);el.title=String(err&&err.message||err);el.onclick=()=>{if(confirm('⚠️ 同步遇到問題：\n'+friendlySyncError(err)+'\n\n你的資料都還存在這支手機上，不會遺失。\n要現在重新連線嗎？')){cloudSync.ready=false;cloudSync.enabled=false;startFamilyCloud();}};}
+  if(err){el.textContent='⚠️ '+friendlySyncError(err);el.title=String(err&&err.message||err);el.onclick=()=>{if(confirm('⚠️ 同步遇到問題：\n'+(friendlySyncError(err)===SYNC_NOT_SET?'家人同步還差最後一步：到 Supabase 的 SQL Editor，貼上並執行 SUPABASE_SETUP.sql 的內容（只要做一次）。':friendlySyncError(err))+'\n\n你的資料都還存在這支手機上，不會遺失。\n要現在重新連線嗎？')){cloudSync.ready=false;cloudSync.enabled=false;startFamilyCloud();}};}
   else if(state==='connecting')el.textContent='☁️ 連線中';else if(state==='saving')el.textContent='☁️ 同步中';else el.textContent='☁️ 已同步';
   if(!err)el.onclick=null;
 }
 /* ============ HEADER IMAGES ============ */
 const headerBgs = [];
 /* 標頭改用專屬插畫（images/gw/cover.webp），不再隨機載入外部圖片 */
-
-function loadLocalMap(e){
-  const f = e.target.files[0];
-  if(f){
-    document.getElementById('handDrawnMapImg').src = URL.createObjectURL(f);
-    document.getElementById('handDrawnMapImg').style.display = 'block';
-    document.getElementById('mapFallback').style.display = 'none';
-  }
-}
 
 /* ============ DATA ============ */
 const CAT_SCRIM={food:'37,31,49',attraction:'31,53,46',shopping:'52,44,70',hotel:'46,63,57',activity:'33,61,52',transport:'35,57,50'};
@@ -798,7 +790,7 @@ function S(name, cat, desc, opts={}){
    PLANS 只留一版（沿用原本多版切換的程式，切換鈕不顯示）。 */
 const PLAN_KEY='nzautumn_plan_v1';
 const PLANS={
-  autumn:{label:'2027 紐西蘭南島',short:'17 天',theme:'海港・湖泊・高原・河谷・莊園',note:'基督城進、皇后鎮出，全程自駕。',overview:'images/gw/route.webp',days:Array.from({length:17},(_,i)=>i)}
+  autumn:{label:'2027 紐西蘭南島',short:'17 天',theme:'海港・湖泊・高原・河谷・莊園',note:'基督城進、皇后鎮出，全程自駕。',days:Array.from({length:17},(_,i)=>i)}
 };
 let PLAN='autumn';
 function planDays(){return PLANS[PLAN].days;}
@@ -1490,7 +1482,7 @@ function dayBackupHTML(i){
 /* 每日卡片的日落時間：用當晚落腳的地點推算 */
 function daySunsetLine(i){
   const k=(DAY_CITIES[i]||[]).slice(-1)[0],m=k&&daySunText(i,k).match(/日落\s*(\d{1,2}:\d{2})/);
-  return m?`<div><img src="${G('wx-sunset')}" alt=""><span><small>${escHtml(CITIES[k].label)} 日落</small><b>約 ${m[1]}</b></span></div>`:'';
+  return m?`<div><img src="${G('wx-sunset')}" alt=""><small>日落</small><b>${m[1]}</b></div>`:'';
 }
 /* 旅途中：封面縮成一小條，打開就看到今天的行程 */
 function applyTripMode(){document.body.classList.toggle('on-trip',tripTodayIndex()>=0);}
@@ -1839,11 +1831,6 @@ function fuelPricePanel(day){
 
 /* 今晚住宿卡的插圖 */
 const STAY_ART={1:'wooden-cottage',2:'harbour-apartment',3:'harbour-apartment',4:'wooden-cottage',5:'wooden-cottage',6:'fireplace',7:'wooden-cottage',8:'fireplace',9:'stone-cottage',10:'stone-cottage',11:'fireplace',12:'millbrook-manor',13:'millbrook-manor',14:'millbrook-manor'};
-/* 頁尾翻頁：上一天、下一天 */
-function pageTurnHTML(i){
-  const a=planDays(),k=a.indexOf(i),b=(j,l,c)=>j==null?'<span></span>':`<button type="button" class="pt ${c}" onclick="setActiveDay(${j})"><img src="${DAY_ICON_IMG[j]}" alt="" loading="lazy"><span><small>${l}・${days[j].date}</small><b>${phraseWrapHTML(days[j].title)}</b></span></button>`;
-  return `<nav class="page-turn" aria-label="翻頁">${b(a[k-1],'上一天','prev')}${b(a[k+1],'下一天','next')}</nav>`;
-}
 function renderDayContent(){
   if(window._detailKey)setTimeout(()=>{if(document.getElementById('spotDetailSheet'))renderSpotDetail(false);},0);
   if(typeof activeDay==='string'){renderEatShopView(activeDay);renderDayTools();return;}
@@ -1853,7 +1840,7 @@ function renderDayContent(){
   const curSubTab = activeSubTabStore[activeDay] || 'main';
   const stayList=dayStays(activeDay);
   const stayBtns=stayList.length?`<span class="stay-quick-btns"><a class="stay-quick-nav" href="${escAttr(mapsLink(stayList[0].nav))}" target="_blank" rel="noopener">導航</a><button class="stay-quick-fix edit-only" type="button" onclick="editSpotField(event,'${stayList[0].key}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字）')">修正</button></span>`:'';
-  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon"><img src="${G(STAY_ART[activeDay]||'wooden-cottage')}" alt=""></div><div class="stay-quick-copy"><small>今晚住宿</small><strong>${stayList.map(x=>escHtml(x.name)).join('、')}</strong></div></div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(x.name)}</em>`:''}${hotelAmenityChips(x.key)}${i===stayList.length-1?stayBtns:''}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
+  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon"><img src="${G(STAY_ART[activeDay]||'wooden-cottage')}" alt=""></div><div class="stay-quick-copy"><small>今晚</small><strong>${stayList.map(x=>escHtml(x.name)).join('、')}</strong></div>${stayBtns}</div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(x.name)}</em>`:''}${hotelAmenityChips(x.key)}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
 
   const mainList = applyOrder(activeDay, 'main', getNaturalList(activeDay, 'main'));
   const lifeList = applyOrder(activeDay, 'life', getNaturalList(activeDay, 'life'));
@@ -1902,9 +1889,9 @@ function renderDayContent(){
       <ol class="pg-route" aria-label="今天的路線">${String(d.enRegion).split(/\s*→\s*/).map(x=>`<li>${escHtml(x)}</li>`).join('')}</ol>
       ${d.gas?`<p class="pg-gas">${d.gas}</p>`:''}
       <div class="pg-facts">
-        <div><img src="${G('drive')}" alt=""><span><small>車程</small><b>${escHtml(d.drive)}</b></span></div>
+        <div><img src="${G('drive')}" alt=""><small>車程</small><b>${escHtml(d.drive)}</b></div>
         ${daySunsetLine(activeDay)}
-        <div class="wide"><img src="${G('wx-windy')}" alt=""><span><small>穿搭</small><b>${escHtml(d.wear)}</b></span></div>
+        <div class="wide"><img src="${G('wx-windy')}" alt=""><small>穿搭</small><b>${phraseWrapHTML(d.wear)}</b></div>
       </div>
       ${stayQuickHTML}
       ${dayBackupHTML(activeDay)}
@@ -1929,7 +1916,7 @@ function renderDayContent(){
     const _ei=Math.floor(Math.random()*CRITTER_IMGS.length);
     dayContent.insertAdjacentHTML('beforeend','<div class="end-note"><img class="bob" src="'+CRITTER_IMGS[_ei]+'" alt="" loading="lazy"><span>'+escHtml(END_NOTE_QUOTES[_ei%END_NOTE_QUOTES.length])+'</span></div>');
   }
-  dayContent.insertAdjacentHTML('beforeend',pageTurnHTML(activeDay));
+  if(window.Story)Story.day(activeDay);
   renderDayTools();
   restoreOpenSpotCards();
   /* 背景同步重繪時維持目前閱讀位置，避免畫面突然跳到其他地方。 */
@@ -2568,7 +2555,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz09').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz10').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3128,7 +3115,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz09-2026-12-23';
+const APP_VERSION='nz10-2026-12-25';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -4211,7 +4198,7 @@ function copyPrevStay(dayIdx){
 function emptyStayCardHTML(dayIdx){
   const last=isLastPlanDay(dayIdx);
   const prev=dayStays(prevPlanDay(dayIdx));
-  return `<div class="stay-quick-card empty"><div class="stay-quick-top"><div class="stay-quick-icon art"><img src="images/gw/bed.webp" alt="" width="56" height="56"></div><div class="stay-quick-copy"><small>今晚住宿</small><strong>${last?'到家了':(dayIdx===0||dayIdx===15)?'機上過夜':'尚未新增住宿'}</strong></div></div><div class="stay-quick-amen edit-only"${last||dayIdx===0||dayIdx===15?' hidden style="display:none"':''}><button type="button" class="stay-add" onclick="addStayForDay(${dayIdx})">＋ 新增住宿</button>${prev.length?`<button type="button" class="stay-add ghost" onclick="copyPrevStay(${dayIdx})">沿用前一晚：${escHtml(prev.map(x=>x.name).join('、'))}</button>`:''}</div></div>`;
+  return `<div class="stay-quick-card empty"><div class="stay-quick-top"><div class="stay-quick-icon art"><img src="images/gw/bed.webp" alt="" width="56" height="56"></div><div class="stay-quick-copy"><small>今晚</small><strong>${last?'到家了':(dayIdx===0||dayIdx===15)?'機上過夜':'尚未新增住宿'}</strong></div></div><div class="stay-quick-amen edit-only"${last||dayIdx===0||dayIdx===15?' hidden style="display:none"':''}><button type="button" class="stay-add" onclick="addStayForDay(${dayIdx})">＋ 新增住宿</button>${prev.length?`<button type="button" class="stay-add ghost" onclick="copyPrevStay(${dayIdx})">沿用前一晚：${escHtml(prev.map(x=>x.name).join('、'))}</button>`:''}</div></div>`;
 }
 
 /* ---------- 天氣列：整齊的欄位 ---------- */
@@ -5003,20 +4990,23 @@ function renderRouteTimeline(){
   el.innerHTML=list.map((i,n)=>{
     const d=days[i],s=ROAD_SIGN[i];
     return `<button type="button" class="road-stop${n%2?' r':''}${i===today?' now':''}" onclick="openDay(${i})">
-      ${n<list.length-1?'<svg class="road-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C24 58 76 42 76 100"/><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg>':''}
+      ${n<list.length-1?'<svg class="road-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 0C24 58 76 42 76 100"/><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg><svg class="road-line gone" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="dash" d="M24 0C24 58 76 42 76 100"/></svg>':''}
       <img src="${DAY_ICON_IMG[i]}" alt="" loading="lazy">
       <span class="road-txt"><span class="road-date">${d.date}<small>（${d.weekday}）${i===today?'今天':''}</small></span>
       <strong>${phraseWrapHTML(d.title)}</strong>
       <span class="road-place">${escHtml(d.region)}</span>${s?`<em>${s[0]} 住 ${s[1]}</em>`:''}</span></button>`;}).join('');
-  const go=document.getElementById('coverGo');
-  if(go){
-    const now=new Date(),left=Math.round((new Date(2027,3,3)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-    const t=today>=0?today:0;
-    document.getElementById('coverCount').textContent=left>0?`再 ${left} 天出發`:today>=0?`旅程第 ${days[today].dayNum} 天`:'旅程回憶';
-    go.innerHTML=today>=0?`看今天的行程<small>${days[t].date}（${days[t].weekday}）</small>`:`翻開第 1 天<small>${days[0].date}（${days[0].weekday}）</small>`;
-    go.onclick=()=>openDay(t);
-  }
+  const now=new Date(),left=Math.round((new Date(2027,3,3)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  document.getElementById('coverCount').textContent=left>0?`再 ${left} 天出發`:today>=0?`旅程第 ${days[today].dayNum} 天`:'旅程回憶';
+  if(window.Story)Story.cover();
 }
+/* 環線頁：六個落腳處，圖一律同樣大小 */
+const STOPS=[['Christchurch','基督城','4/4','1 晚','初見南方的天空',1,2],['Akaroa','','4/5–4/6','2 晚','海灣與法式小鎮',2,3],['Geraldine','','4/7','1 晚','坎特伯里田野',4,5],['Twizel','','4/8–4/11','4 晚','高山湖泊與 Waitaki 河谷',5,6],['Clyde','','4/12–4/14','3 晚','內陸高原與果園河岸',9,12],['Millbrook','箭鎮','4/15–4/17','3 晚','箭鎮市集與秋日莊園',12,14],['Queenstown','皇后鎮機場','4/18','返程','4/19 早上抵達台灣',15,16]];
+function renderStops(){
+  const el=document.getElementById('routeStops');if(!el)return;
+  el.innerHTML=STOPS.map(([en,zh,dt,n,t,day,art])=>`<li><button type="button" onclick="openDay(${day})"><img src="images/gw/day${String(art).padStart(2,'0')}-s.webp" alt="" loading="lazy"><span><b>${en}${zh?`<small>${zh}</small>`:''}</b><span class="st-when">${dt}<i>${n}</i></span><span class="st-what">${t}</span></span></button></li>`).join('');
+  if(window.Story)Story.watch(el.children,'stop');
+}
+renderStops();
 /* 頂端的搜尋鈕：回封面並把游標放進搜尋欄 */
 function openSearch(){setTab('cover');const i=document.getElementById('globalSearchMobile');if(i)i.focus();}
 renderRouteTimeline();
