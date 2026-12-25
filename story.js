@@ -66,7 +66,7 @@
     if(turned){[...seen].forEach(k=>{if(/^d\d+-/.test(k))seen.delete(k);});}
     if(turned&&ok()&&box.offsetParent){
       const back=lastDay!=null&&i<lastDay,s=back?-1:1;
-      play(box.querySelector('.pg-art'),{transform:`perspective(900px) translateX(${s*60}px) rotateY(${s*-24}deg)`,transformOrigin:back?'100% 50%':'0 50%'},700);
+      play(box.querySelector('.pg-art'),{transform:`perspective(900px) translateX(${s*34}px) rotateY(${s*-24}deg)`,transformOrigin:back?'100% 50%':'0 50%'},700);
       play(box.querySelector('.pg-head'),{transform:'translateY(18px)'},650,180);
     }
     lastDay=i;

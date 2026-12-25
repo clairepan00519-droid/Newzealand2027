@@ -759,9 +759,50 @@ function hasPendingCloudPush(){return Object.keys(cloudSync.pending||{}).length>
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cloudSync.enabled&&hasPendingCloudPush()){clearTimeout(cloudSync.timer);flushCloudPush();}});
 window.addEventListener('pagehide',()=>{if(cloudSync.enabled&&hasPendingCloudPush()){clearTimeout(cloudSync.timer);flushCloudPush();}});
 window.addEventListener('online',()=>{if(cloudSync.enabled&&hasPendingCloudPush()){cloudSync.retryDelay=0;clearTimeout(cloudSync.timer);cloudSync.timer=setTimeout(flushCloudPush,800);}});
+/* 資料表還沒建立：在網站裡一步一步帶著開通 */
+function syncSetupBanner(show){
+  const old=document.getElementById('syncSetupBanner');
+  if(!show){old?.remove();document.getElementById('syncSetup')?.remove();return;}
+  if(old||!document.querySelector('.app'))return;
+  const el=document.createElement('div');el.id='syncSetupBanner';el.className='relogin-banner';
+  el.innerHTML='<span>家人同步還沒開通，現在的修改只存在這台裝置。</span><button type="button">開通同步</button>';
+  el.querySelector('button').onclick=openSyncSetup;document.querySelector('.app').prepend(el);
+}
+async function openSyncSetup(){
+  document.getElementById('syncSetup')?.remove();
+  const ref=(SUPABASE_URL.match(/https:\/\/([^.]+)/)||[])[1]||'_';
+  const w=document.createElement('div');w.id='syncSetup';w.className='sheet-wrap';
+  w.innerHTML=`<div class="sheet" role="dialog" aria-label="開通家人同步"><div class="sheet-grab"></div><div class="sheet-head"><b>開通家人同步</b><button type="button" data-close aria-label="關閉">✕</button></div><div class="sheet-body">
+    <p class="ss-lead">雲端還沒有紐西蘭這個網站的資料表，建立一次就好，不會動到其他旅遊網站的資料。</p>
+    <ol class="ss-steps">
+      <li><b>複製設定內容</b><button type="button" data-copy disabled>讀取中…</button><textarea readonly hidden></textarea></li>
+      <li><b>到 Supabase 貼上，按 Run</b><a href="https://supabase.com/dashboard/project/${escAttr(ref)}/sql/new" target="_blank" rel="noopener">打開 Supabase</a><small>要用建立專案的帳號登入。跳出警告視窗時，按確認繼續。最下面出現「開通成功」就好了。</small></li>
+      <li><b>回來檢查</b><button type="button" data-check>檢查同步</button><small data-msg></small></li>
+    </ol></div></div>`;
+  document.body.appendChild(w);
+  w.onclick=e=>{if(e.target===w)w.remove();};w.querySelector('[data-close]').onclick=()=>w.remove();
+  const cb=w.querySelector('[data-copy]'),ta=w.querySelector('textarea'),msg=w.querySelector('[data-msg]');
+  cb.onclick=async()=>{
+    try{await navigator.clipboard.writeText(ta.value);cb.textContent='已複製';}
+    catch(e){ta.hidden=false;ta.focus();ta.select();cb.textContent='請長按下面的文字，全選後複製';}
+  };
+  w.querySelector('[data-check]').onclick=async e=>{
+    const b=e.target;b.disabled=true;b.textContent='檢查中…';msg.textContent='';
+    cloudSync.ready=false;await startFamilyCloud();
+    if(cloudSync.ready){w.remove();showToast('家人同步開通了');return;}
+    b.disabled=false;b.textContent='再檢查一次';
+    const t=friendlySyncError(cloudSync.lastError);
+    msg.textContent=t===SYNC_NOT_SET?'還是找不到資料表。請確認第 2 步有按 Run，而且最下面出現「開通成功」。':t;
+  };
+  try{const r=await fetch('SUPABASE_SETUP.sql',{cache:'no-store'});if(!r.ok)throw 0;ta.value=await r.text();cb.disabled=false;cb.textContent='複製';}
+  catch(e){cb.textContent='讀不到，請確認網路後重開這個畫面';}
+}
+/* 去 Supabase 做完切回來時，自動再試一次 */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!cloudSync.ready&&cloudSync.lastError&&friendlySyncError(cloudSync.lastError)===SYNC_NOT_SET)startFamilyCloud();});
 function updateSyncStatus(err,state){
+  if(err)syncSetupBanner(friendlySyncError(err)===SYNC_NOT_SET);else if(!state)syncSetupBanner(false);
   const el=document.getElementById('cloudSyncStatus');if(!el)return;el.style.display='inline-flex';document.body.classList.add('has-sync');el.classList.toggle('sync-error',!!err);el.classList.toggle('sync-saving',state==='saving'||state==='connecting');
-  if(err){el.textContent='⚠️ '+friendlySyncError(err);el.title=String(err&&err.message||err);el.onclick=()=>{if(confirm('⚠️ 同步遇到問題：\n'+(friendlySyncError(err)===SYNC_NOT_SET?'家人同步還差最後一步：到 Supabase 的 SQL Editor，貼上並執行 SUPABASE_SETUP.sql 的內容（只要做一次）。':friendlySyncError(err))+'\n\n你的資料都還存在這支手機上，不會遺失。\n要現在重新連線嗎？')){cloudSync.ready=false;cloudSync.enabled=false;startFamilyCloud();}};}
+  if(err){el.textContent='⚠️ '+friendlySyncError(err);el.title=String(err&&err.message||err);el.onclick=()=>{if(friendlySyncError(err)===SYNC_NOT_SET){openSyncSetup();return;}if(confirm('⚠️ 同步遇到問題：\n'+friendlySyncError(err)+'\n\n你的資料都還存在這支手機上，不會遺失。\n要現在重新連線嗎？')){cloudSync.ready=false;cloudSync.enabled=false;startFamilyCloud();}};}
   else if(state==='connecting')el.textContent='☁️ 連線中';else if(state==='saving')el.textContent='☁️ 同步中';else el.textContent='☁️ 已同步';
   if(!err)el.onclick=null;
 }
@@ -1881,12 +1922,14 @@ function renderDayContent(){
 
   dayContent.innerHTML = `${todayRemindHTML()}
     <article class="pg">
-      <img class="pg-art" src="${SCENE['d'+activeDay]||''}" alt="${escAttr(d.region)}的小羊插畫" decoding="async" onclick="openAttachModal(this.getAttribute('src'))">
-      <header class="pg-head">
-        <p class="pg-no"><b>第 ${d.dayNum} 天</b><span>${d.date}（${d.weekday}）</span></p>
-        <h2 class="pg-title">${phraseWrapHTML(d.title)}</h2>
-        ${d.dayDesc?`<p class="pg-sub">${phraseWrapHTML(d.dayDesc)}</p>`:''}
-      </header>
+      <div class="pg-top">
+        <img class="pg-art" src="${SCENE['d'+activeDay]||''}" alt="${escAttr(d.region)}的小羊插畫，點一下放大" decoding="async" onclick="openAttachModal(this.getAttribute('src'))">
+        <header class="pg-head">
+          <p class="pg-no"><b>第 ${d.dayNum} 天</b><span>${d.date}（${d.weekday}）</span></p>
+          <h2 class="pg-title">${d.title.split(/(?<=，)/).map(x=>`<span class="ph">${escHtml(x)}</span>`).join('')}</h2>
+          ${d.dayDesc?`<p class="pg-sub">${phraseWrapHTML(d.dayDesc)}</p>`:''}
+        </header>
+      </div>
       <ol class="pg-route" aria-label="今天的路線">${String(d.enRegion).split(/\s*→\s*/).map(x=>`<li>${escHtml(x)}</li>`).join('')}</ol>
       ${d.gas?`<p class="pg-gas">${d.gas}</p>`:''}
       <div class="pg-facts">
@@ -2556,7 +2599,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz12').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz13').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3116,7 +3159,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz12-2026-12-25';
+const APP_VERSION='nz13-2026-12-25';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3271,7 +3314,7 @@ async function forceRefreshApp(){
   location.reload();
 }
 async function syncNowManual(){
-  if(!cloudSync.enabled){alert('目前沒有連上雲端同步。請確認網路與登入狀態。');return;}
+  if(!cloudSync.enabled){if(cloudSync.lastError&&friendlySyncError(cloudSync.lastError)===SYNC_NOT_SET){closeToolsSheet();openSyncSetup();return;}alert('目前沒有連上雲端同步。請確認網路與登入狀態。');return;}
   try{await flushCloudPush();await pollCloudChanges();cloudSync.lastOk=Date.now();renderDeviceStatus();alert('✅ 已同步。');}
   catch(e){alert('同步失敗：'+String(e.message||e));}
 }

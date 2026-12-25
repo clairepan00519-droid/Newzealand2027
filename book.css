@@ -77,14 +77,14 @@ html body #dayScroll .day-chip.is-today:not(.active) .d{border-bottom:3px solid 
 
 /* ---------- 每日一頁 ---------- */
 .pg{padding:0;}
-.pg-art{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:6px -18px 0;cursor:zoom-in;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;}
-.pg-head{padding:2px 0 0;text-align:center;touch-action:pan-y;}
-.pg-no{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:0;font-size:16px;color:var(--ink-soft);}
+.pg-art{display:block;width:100%;height:auto;cursor:zoom-in;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;}
+.pg-head{padding:0;min-width:0;touch-action:pan-y;}
+.pg-no{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0;font-size:16px;color:var(--ink-soft);}
 .pg-no b{font-weight:400;font-size:17px;color:var(--lake);}
-html body .pg-title{margin:4px 0 2px!important;font:400 min(9.6vw,42px)/1.25 var(--title)!important;letter-spacing:.03em;color:var(--ink)!important;-webkit-text-stroke:.5px currentColor;text-wrap:balance;}
+html body .pg-title{margin:4px 0 2px!important;font:400 min(7.8vw,34px)/1.25 var(--title)!important;letter-spacing:.03em;color:var(--ink)!important;-webkit-text-stroke:.5px currentColor;text-wrap:balance;}
 .pg .ph{display:inline-block;}
 .pg-sub{margin:0;font-size:17px;line-height:1.65;color:var(--ink-soft);}
-.pg-route{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin:16px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.4;color:var(--lake);}
+.pg-route{display:flex;flex-wrap:wrap;gap:6px 0;margin:16px 0 0;padding:0;list-style:none;font-size:16px;line-height:1.4;color:var(--lake);}
 .pg-route li{display:flex;align-items:center;}
 .pg-route li+li::before{content:"";width:26px;margin:0 8px;border-top:2.5px dashed var(--gold);}
 .pg-gas{font-size:15px;}
@@ -99,7 +99,7 @@ html body .nz-backup summary{display:flex;align-items:center;gap:10px;padding:8p
 .nz-backup summary img{width:44px;height:44px;object-fit:contain;}
 
 /* ---------- 書籤分頁 ---------- */
-html body #dayTools{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:end;gap:6px!important;margin:30px -18px 0!important;padding:0 14px!important;background:none!important;border:0!important;border-bottom:3px solid var(--lake)!important;box-shadow:none!important;border-radius:0!important;scroll-margin-top:84px;}
+html body #dayTools{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:end;gap:6px!important;margin:18px -18px 0!important;padding:0 14px!important;background:none!important;border:0!important;border-bottom:3px solid var(--lake)!important;box-shadow:none!important;border-radius:0!important;scroll-margin-top:84px;}
 html body #dayTools .day-tool{min-height:50px;padding:8px 2px!important;border:0!important;border-radius:12px 14px 0 0!important;background:var(--lake-soft)!important;color:var(--lake)!important;font-size:17px!important;letter-spacing:.02em!important;box-shadow:none!important;}
 html body #dayTools .day-tool::after,html body #dayTools .day-tool.active::after,html body #dayTools .day-tool::before{content:none!important;}
 html body #dayTools .day-tool.active{background:var(--lake)!important;color:#fff!important;}
@@ -154,7 +154,6 @@ html body .restore-default-btn{min-height:48px;font-size:16px!important;}
 html body .btn-mama.wide{min-height:52px;background:none!important;border:2px solid var(--rule)!important;border-radius:14px 26px 16px 24px/22px 14px 26px 16px!important;color:var(--ink)!important;box-shadow:none!important;font-size:17px!important;}
 html body .end-mama small,html body .end-note span{font-size:15px!important;color:var(--ink-soft)!important;}
 /* 旅途中：插畫小一點，資訊早一點出現 */
-body.on-trip .pg-art{width:78%;margin:2px auto 0;}
 /* ---------- 回顧、翻頁 ---------- */
 html body .day-review{margin:34px -18px 0!important;padding:24px 18px 26px!important;background:var(--gold-soft)!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
 html body .day-review .rv-sub{font-size:15.5px!important;line-height:1.7!important;color:#5B4636!important;}
@@ -268,3 +267,38 @@ html body .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:40px 3
 html body.large-text .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:40px 42px minmax(0,1fr) auto;}
 /* 還沒確認的設備只在編輯模式列出，平常看已確認的就好 */
 body:not(.mode-edit) .pg .stay-quick-amen .amen-ask,body:not(.mode-edit) .pg .stay-quick-amen:not(:has(.amen-yes,.amen-no)){display:none!important;}
+
+/* =====================================================================
+   nz13｜每日頁首：圖在左、標題在右，第一屏就看得到今天的重點
+   ===================================================================== */
+.pg-top{display:grid;grid-template-columns:44% minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 0 -8px;}
+.pg-sub{font-size:16px;line-height:1.55;}
+.pg-route{margin-top:6px;}.pg-facts{margin-top:8px;}
+html body .nz-backup{margin-top:10px;}html body .nz-backup summary{padding:2px 14px;}
+html body.large-text .pg-title{font-size:min(8.2vw,36px)!important;}
+/* 開通同步 */
+.ss-lead{margin:0 0 6px;font-size:17px;line-height:1.6;}
+.ss-steps{margin:0;padding:0;list-style:none;counter-reset:s;}
+.ss-steps li{counter-increment:s;position:relative;padding:14px 0 14px 44px;}
+.ss-steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--gold-soft);text-align:center;line-height:30px;font-size:17px;}
+.ss-steps b{display:block;margin-bottom:8px;font-weight:400;font-size:18px;line-height:30px;}
+.ss-steps button,.ss-steps a{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:8px 14px;border:0;border-radius:12px;background:var(--lake);color:#fff;font:inherit;font-size:17px;text-decoration:none;}
+.ss-steps button:disabled{opacity:.6;}
+.ss-steps small{display:block;margin-top:8px;font-size:15px;line-height:1.6;color:var(--ink-soft);}
+.ss-steps textarea{width:100%;height:110px;margin-top:8px;font-size:14px;}
+/* 健檢：太小的字與按鈕 */
+html body .stay-quick-nav{min-height:44px!important;}
+html body #dayContent small:not(.pg-facts small,.stay-quick-copy small,.end-mama small),html body #view-route .map-wrap~* small,html body #view-guide small,html body #view-weather small,html body .dw-desc2,html body .dw-tenki2,html body .dp-note,html body .dp-link,html body .voucher-sub,html body .voucher-status,html body .voucher-upload,html body .transport-day,html body .tc-text,html body .td-due,html body .td-due b,html body #dayContent .empty,html body #view-weather .empty,html body #view-weather button,html body #view-weather a,html body .btn-note-toggle,html body .btn.btn-map,html body .flight-row span,html body #view-route .map-wrap~* li,html body #view-route .map-wrap~* a,html body #view-route .map-wrap~* button{font-size:14.5px!important;}
+html body .voucher-sub{color:var(--ink-soft)!important;}
+html body .btn-note-toggle,html body .dw-tenki2,html body .dp-link,html body .voucher-main,html body .voucher-status,html body .voucher-upload,html body #view-weather button{min-height:44px!important;}
+html body.large-text #dayContent small,html body.large-text #view-route small,html body.large-text #view-guide small,html body.large-text #view-weather small{font-size:16.5px!important;}
+html body #view-route .voucher-sub,html body #view-route .transport-day,html body #view-guide .td-due b,html body #view-guide .td-due,html body #view-weather span:not(.lb),html body #dayContent .dw-tenki2,html body #dayContent [data-type=weather] span,html body #dayContent [data-type=transport] a{font-size:14.5px!important;}
+html body #view-route button:not(.stops button){min-height:44px!important;}
+/* 字放大模式 */
+html body.large-text .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:40px 42px minmax(0,1fr);}
+html body.large-text .pg .stay-quick-btns{grid-column:3;justify-self:start;}
+html body.large-text .pg-facts .ph{display:inline;}
+html body.large-text .stops button{grid-template-columns:96px minmax(0,1fr);gap:12px;}
+html body.large-text .stops img{width:96px;height:96px;}html body.large-text .stops li+li::before{left:48px;}
+.stops b{word-break:keep-all;overflow-wrap:normal;}.stops b small,.st-when i{display:inline-block;white-space:nowrap;}
+html body.large-text .stops b small{margin-left:0;margin-right:6px;}

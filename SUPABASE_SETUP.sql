@@ -65,3 +65,9 @@ create policy "trip media authenticated update" on storage.objects
 for update to authenticated using (bucket_id='trip-media') with check (bucket_id='trip-media');
 create policy "trip media authenticated delete" on storage.objects
 for delete to authenticated using (bucket_id='trip-media');
+
+-- 讓 Supabase 馬上認得新的資料表（不用等）
+notify pgrst, 'reload schema';
+
+-- 看到這一行結果就代表開通成功
+select '開通成功，回到旅遊網站重新整理就會同步' as "結果";
