@@ -99,16 +99,12 @@ html body .nz-backup summary{display:flex;align-items:center;gap:10px;padding:8p
 .nz-backup summary img{width:44px;height:44px;object-fit:contain;}
 
 /* ---------- 書籤分頁 ---------- */
-html body #dayTools{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:end;gap:6px!important;margin:18px -18px 0!important;padding:0 14px!important;background:none!important;border:0!important;border-bottom:3px solid var(--lake)!important;box-shadow:none!important;border-radius:0!important;scroll-margin-top:84px;}
+html body #dayTools{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end;gap:6px!important;margin:18px -18px 0!important;padding:0 14px!important;background:none!important;border:0!important;border-bottom:3px solid var(--lake)!important;box-shadow:none!important;border-radius:0!important;scroll-margin-top:84px;}
 html body #dayTools .day-tool{min-height:50px;padding:8px 2px!important;border:0!important;border-radius:12px 14px 0 0!important;background:var(--lake-soft)!important;color:var(--lake)!important;font-size:17px!important;letter-spacing:.02em!important;box-shadow:none!important;}
 html body #dayTools .day-tool::after,html body #dayTools .day-tool.active::after,html body #dayTools .day-tool::before{content:none!important;}
 html body #dayTools .day-tool.active{background:var(--lake)!important;color:#fff!important;}
 html body .subtab-content{padding-top:16px;}
 html body .subtab-content[data-type=routemap]{background:none!important;padding:16px 0 0!important;}
-html body .spots-seg{display:flex!important;justify-content:center;gap:26px!important;margin:0 0 6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;}
-html body .spots-seg button{flex:none!important;min-height:46px;padding:6px 4px!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--ink-soft)!important;font-size:18px!important;}
-html body .spots-seg button.on{color:var(--ink)!important;border-bottom-color:var(--gold)!important;}
-html body .spots-seg em{background:none!important;color:inherit!important;font-size:15px!important;padding:0!important;min-width:0!important;margin-left:5px!important;}
 
 /* ---------- 景點：沿著小路左右交錯 ---------- */
 html body .guide-card{position:relative;margin:0!important;padding:10px 0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;}
@@ -302,3 +298,9 @@ html body.large-text .stops button{grid-template-columns:96px minmax(0,1fr);gap:
 html body.large-text .stops img{width:96px;height:96px;}html body.large-text .stops li+li::before{left:48px;}
 .stops b{word-break:keep-all;overflow-wrap:normal;}.stops b small,.st-when i{display:inline-block;white-space:nowrap;}
 html body.large-text .stops b small{margin-left:0;margin-right:6px;}
+
+/* nz15｜書籤分頁：紙色與麥色，五格一排 */
+html body #dayTools{border-bottom:2px solid #E6C68A!important;gap:5px!important;}
+html body #dayTools .day-tool{background:#F6EEDF!important;color:var(--ink-soft)!important;font-size:16.5px!important;letter-spacing:0!important;}
+html body #dayTools .day-tool.active{background:#F6D999!important;color:var(--ink)!important;}
+html body #dayTools{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.35fr))!important;}html body #dayTools .day-tool{padding:8px 0!important;}

@@ -1,5 +1,5 @@
 /* 紐西蘭南島行程：App Shell、圖片與已瀏覽內容離線快取 */
-const CACHE_VERSION='nzautumn-trip-nz14';
+const CACHE_VERSION='nzautumn-trip-nz15';
 const SHELL_CACHE=`nzautumn-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE=`nzautumn-runtime-${CACHE_VERSION}`;
 /* 圖片快取獨立於版本：更新網站不會清掉已下載的圖片，也不必重新下載 */
