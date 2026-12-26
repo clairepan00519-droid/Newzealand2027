@@ -17,25 +17,25 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>⚠️ 網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#3D69B5;color:#fff;font:inherit;font-weight:800">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz15">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz15">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz16">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz16">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
 <title>沿著金色的風旅行｜2027 紐西蘭南島</title>
-<meta name="claude:search" content="2027 年 4 月紐西蘭南島 17 天家庭自駕行程網站，手機版旅遊手冊。可看每日行程、車程、住宿、天氣、路線總覽，也能勾選待辦與行李清單。水彩風格的三隻小羊、秋葉與湖泊插畫。">
-<meta name="description" content="2027.4.3–4.19 紐西蘭南島 17 天：基督城、Akaroa、Geraldine、Twizel、Clyde、箭鎮，含每日行程、天氣、行李與家人共享。">
+<meta name="claude:search" content="2027 年 4 月紐西蘭南島 15 天家庭自駕行程網站，手機版旅遊手冊。可看每日行程、車程、住宿、天氣、路線總覽，也能勾選待辦與行李清單。水彩風格的三隻小羊、秋葉與湖泊插畫。">
+<meta name="description" content="2027.4.4–4.18 紐西蘭南島 15 天：基督城、Akaroa、Fairlie、Twizel、Clyde、箭鎮，含每日行程、天氣、行李與家人共享。">
 <meta property="og:title" content="沿著金色的風旅行｜2027 紐西蘭南島">
 <meta property="og:description" content="三隻小羊的南島秋日漫遊">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Caveat:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz15">
-<link rel="stylesheet" href="book.css?v=nz15">
-<link rel="stylesheet" href="splash.css?v=nz15">
+<link rel="stylesheet" href="style.css?v=nz16">
+<link rel="stylesheet" href="book.css?v=nz16">
+<link rel="stylesheet" href="splash.css?v=nz16">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -51,7 +51,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz15"></script>
+<script src="splash.js?v=nz16"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -113,7 +113,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       <h1>沿著金色的風旅行</h1>
       <p class="ng2-sub">三隻小羊的南島秋日漫遊</p>
     </div>
-    <div class="ng2-dates"><span class="hd-range">04.03 <i></i> 04.19</span><small>2027・17 天 14 晚</small><b id="coverCount"></b></div>
+    <div class="ng2-dates"><span class="hd-range">04.04 <i></i> 04.18</span><small>2027・15 天 12 晚</small><b id="coverCount"></b></div>
     <div class="preview-note">單機預覽：資料只存在這台裝置</div>
     <span id="spotCount" hidden>--</span>
   </div>
@@ -126,7 +126,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       <img class="ng-deco ng-deco-search" src="images/gw/berry-branch.webp" alt="" aria-hidden="true">
       <div id="globalSearchResultsMobile" class="global-search-results"></div>
     </div>
-    <h2 class="road-h">17 天，沿著這條路走</h2>
+    <h2 class="road-h">15 天，沿著這條路走</h2>
     <div id="routeTimeline" class="road"></div>
   </div>
 
@@ -139,7 +139,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- ================= ROUTE MAP VIEW ================= -->
   <div class="view" id="view-route">
     <div class="map-wrap" style="margin-top:0; padding-bottom:24px;">
-      <h3 class="page-title"><img src="images/gw/icon-route.webp" alt="" width="34" height="34"> 南島 17 天移動路線<img class="ng-deco-inline" src="images/gw/berry-branch.webp" alt="" aria-hidden="true"></h3>
+      <h3 class="page-title"><img src="images/gw/icon-route.webp" alt="" width="34" height="34"> 南島 15 天移動路線<img class="ng-deco-inline" src="images/gw/berry-branch.webp" alt="" aria-hidden="true"></h3>
       <div class="plan-note" id="planNoteRoute"></div>
       <ol class="stops" id="routeStops"></ol>
       <a id="routeGmapLink" href="#" target="_blank" rel="noopener" class="btn btn-map" style="display:flex; margin-top:12px; text-decoration:none;">🗺️ 在 Google 地圖開啟主要路線</a>
@@ -148,9 +148,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <!-- Flights -->
     <div class="section-card">
       <h3><img class="h-ic" src="images/gw/drive.webp" alt="" width="30" height="30"> 飛航與主要交通</h3>
-      <div class="flight-box"><div class="ftitle">🛫 去程 台灣 → 基督城 CHC</div><div class="flight-row"><span>日期</span><span>2027.04.03（六）</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="flight-box"><div class="ftitle">🛬 回程 皇后鎮 ZQN → 台灣</div><div class="flight-row"><span>日期</span><span>2027.04.18（日）出發，04.19（一）早上抵台</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="source-note">※ 機票尚未預訂，訂好後住宿日期再微調。</div>
+      <div class="flight-box"><div class="ftitle">🛫 去程 台北 TPE → 奧克蘭 AKL</div><div class="flight-row"><span>航班</span><span>星宇 JX183（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.04（日）20:50</span></div><div class="flight-row"><span>抵達</span><span>04.05（一）16:10</span></div></div>
+      <div class="flight-box"><div class="ftitle">🛫 國內線 奧克蘭 → 基督城</div><div class="flight-row"><span>日期</span><span>04.05（一）約 20:00</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
+      <div class="flight-box"><div class="ftitle">🛬 國內線 皇后鎮 → 奧克蘭</div><div class="flight-row"><span>日期</span><span>04.17（六）12:30 前抵達</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
+      <div class="flight-box"><div class="ftitle">🛬 回程 奧克蘭 AKL → 台北 TPE</div><div class="flight-row"><span>航班</span><span>星宇 JX184（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.17（六）17:30</span></div><div class="flight-row"><span>抵達</span><span>04.18（日）04:15</span></div></div>
+      <div class="source-note">※ 都是當地時間。兩段國內線訂好後再補上航班號碼。</div>
     </div>
 
     <!-- Docs -->
@@ -167,18 +169,18 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       <details class="transport-principles">
         <summary class="transport-principles-head"><img class="tp-ic" src="images/gw/icon-route.webp" alt="" width="34" height="34"><div><small>共通設定</small><h4>自駕原則</h4></div><em>展開</em></summary>
         <div class="transport-principles-body">
-        <ul><li>紐西蘭靠左行駛，圓環讓右方來車，單線橋看箭頭禮讓。</li><li>上午約 10:00–10:30 出發，盡量 17:00 前抵達住宿；每日車程以 3 小時內為原則。</li><li>湖區加油站距離遠，油箱剩一半就加。</li><li>Lindis Pass 是山路，4/12 出發前先確認路況。</li></ul><div class="transport-link-row"><a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a><a href="https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads" target="_blank" rel="noopener">NZTA 海外駕照規定</a></div>
+        <ul><li>紐西蘭靠左行駛，圓環讓右方來車，單線橋看箭頭禮讓。</li><li>上午約 10:00–10:30 出發，盡量 17:00 前抵達住宿；每日車程以 3 小時內為原則。</li><li>湖區加油站距離遠，油箱剩一半就加。</li><li>Lindis Pass 是山路，4/11 出發前先確認路況。</li></ul><div class="transport-link-row"><a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a><a href="https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads" target="_blank" rel="noopener">NZTA 海外駕照規定</a></div>
         </div>
       </details>
       <div id="transportQuickNav" class="transport-quick-nav" aria-label="交通日期快速索引"></div>
       <div class="transport-grid" id="transportGrid">
-        <article class="transport-card"><div class="transport-day">D3</div><div><h4>基督城 → Akaroa</h4><p>約 1.5 小時，沿途停海灣觀景點。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D5</div><div><h4>Akaroa → Geraldine</h4><p>2.5–3 小時，穿過坎特伯里平原。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D6</div><div><h4>Geraldine → Twizel</h4><p>約 2 小時，經 Burkes Pass、Lake Alexandrina。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D9</div><div><h4>Waitaki 河谷來回</h4><p>2–2.5 小時；加 Elephant Rocks 約 3 小時。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D10</div><div><h4>Twizel → Clyde</h4><p>約 2 小時，經 Omarama、Lindis Pass，先查路況。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D13</div><div><h4>Clyde → Millbrook</h4><p>1–1.5 小時，經 Cromwell、Gibbston。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D16</div><div><h4>Millbrook → 皇后鎮機場</h4><p>約 0.5 小時，走 Malaghans Rd 接 SH6，預留還車時間。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D4</div><div><h4>基督城 → Akaroa</h4><p>約 1.5 小時，Little River 短停。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D5</div><div><h4>Akaroa → Fairlie</h4><p>3–3.5 小時，Geraldine 午餐休息。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D6</div><div><h4>Fairlie → Twizel</h4><p>約 1.5–2 小時，經 Burkes Pass、Lake Alexandrina。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D7</div><div><h4>Twizel ↔ Benmore Dam</h4><p>連同 Kellands Ponds、Lake Poaka，約 2–2.5 小時。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D8</div><div><h4>Twizel → Clyde</h4><p>約 2 小時，經 Ōmarama、Lindis Pass，先查路況。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D11</div><div><h4>Clyde → Millbrook</h4><p>1–1.5 小時，經 Old Cromwell、Gibbston。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D14</div><div><h4>箭鎮 → 皇后鎮機場</h4><p>約 20–25 分鐘，預留加油與還車時間。</p></div></article>
       </div>
       </div>
     </details>
@@ -339,10 +341,10 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz15"></script>
-<script src="storage.js?v=nz15"></script>
-<script src="story.js?v=nz15"></script>
-<script src="app.js?v=nz15"></script>
+<script src="config.js?v=nz16"></script>
+<script src="storage.js?v=nz16"></script>
+<script src="story.js?v=nz16"></script>
+<script src="app.js?v=nz16"></script>
 
 
 

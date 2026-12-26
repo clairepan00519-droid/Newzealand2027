@@ -475,7 +475,8 @@ function normalizeStructuredList(key,value){
   const map=new Map();
   value.forEach((raw,index)=>{
     if(!raw||typeof raw!=='object') return;
-    const item={...raw};
+    const item={...raw},fix=SEED_FIX[item.text];
+    if(fix){item.text=fix[0];if(fix[1]&&item.due)item.due=fix[1];}
     if(key==='nzautumn_shop'){
       item.cat=item.cat||'supermarket';
       item.imgs=mergeUniqueUrls(item.imgs,item.img?[item.img]:[]);
@@ -839,147 +840,170 @@ function S(name, cat, desc, opts={}){
   return Object.assign({name, cat, desc, tags:[], park:null, tip:null, dur:null, note:null, link:null, linkLabel:'查看網頁', img:null, hours:null, docMap:null, customInfo:null, recDishes:null, fullDesc:null}, opts);
 }
 
-/* ============ 沿著金色的風旅行：2027.4.3–4.19，17 天 14 晚（家庭討論定案版 PDF） ============
-   基督城進、皇后鎮出；4/19（一）早上抵台。機票尚未預訂，住宿日期仍需依航班微調。
-   車程照定案版 PDF，為不含停留的估計值，出發前以導航確認。
-   PLANS 只留一版（沿用原本多版切換的程式，切換鈕不顯示）。 */
-const PLAN_KEY='nzautumn_plan_v1';
+/* ============ 沿著金色的風旅行：2027.4.4–4.18，15 天 12 晚（秋色版，2026-12-26 改） ============
+   星宇 JX183／JX184 經雪梨進出奧克蘭，前後各接一段國內線。
+   編號：舊版 17 天用 0–16，這版從 17 開始，舊的筆記才不會貼到錯的日子（moveOldTripData 會搬到對應景點）。 */
+const D0=17,DAY_N=15;
+const byDay=list=>Object.fromEntries(list.map((x,i)=>[i+D0,x]).filter(x=>x[1]!=null));
 const PLANS={
-  autumn:{label:'2027 紐西蘭南島',short:'17 天',theme:'海港・湖泊・高原・河谷・莊園',note:'基督城進、皇后鎮出，全程自駕。',days:Array.from({length:17},(_,i)=>i)}
+  autumn:{label:'2027 紐西蘭南島',short:'15 天',theme:'花園・海港・湖泊・白楊・莊園',note:'基督城開始、皇后鎮結束，全程自駕。',days:Array.from({length:DAY_N},(_,i)=>i+D0)}
 };
 let PLAN='autumn';
 function planDays(){return PLANS[PLAN].days;}
 function inPlan(i){return planDays().includes(Number(i));}
 function prevPlanDay(i){const a=planDays(),k=a.indexOf(Number(i));return k>0?a[k-1]:-1;}
 function isLastPlanDay(i){const a=planDays();return a[a.length-1]===Number(i);}
-/* 每日插圖：images/gw/day01.webp～day17.webp（-s 是縮圖） */
+/* 每日插圖：依行程從 17 張裡挑 15 張（day03、day09 先不放；-s 是縮圖） */
 const G=n=>`images/gw/${n}.webp`;
-const SCENE=Object.fromEntries(Array.from({length:17},(_,i)=>['d'+i,G('day'+String(i+1).padStart(2,'0'))]));
-const H_CHC='基督城住宿（待訂）', H_AKA='Akaroa 海灣景觀住宿（待訂）', H_GER='Geraldine 住宿（待訂）', H_TWI='Twizel 度假屋（待訂）', H_CLY='Clyde 住宿（待訂）', H_MIL='Millbrook Resort（待訂）';
+const DAY_ART=byDay([1,7,2,4,5,6,8,10,11,12,13,14,15,16,17].map(n=>'day'+String(n).padStart(2,'0')));
+const SCENE=Object.fromEntries(Object.entries(DAY_ART).map(([i,n])=>['d'+i,G(n)]));
+const H_CHC='基督城住宿（待訂）', H_AKA='Akaroa 住宿（待訂）', H_FAI='Fairlie 住宿（待訂）', H_TWI='Twizel 度假屋（待訂）', H_CLY='Clyde 住宿（待訂）', H_MIL='Millbrook Resort（待訂）', H_ARR='箭鎮住宿（待訂）';
 const hotel=(name,desc,img,opts={})=>S(name,'hotel',desc,Object.assign({img},opts));
 const days = [
-/* 0 */ {dayNum:"1",date:"4/3",weekday:"六",region:"台灣出發",enRegion:"Taiwan → Christchurch",drive:"夜宿機上",title:"啟程，去南方找秋天",dayDesc:"三隻小羊的遠方約定",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
-    S("台灣 → 基督城","transport","航班待訂，今晚在機上過夜。",{flight:true,tags:["航班待訂"],fullDesc:"4/3（六）台灣出發。機票訂好後，在編輯模式補上航班號碼、起降時間與航廈；如果到達日期不同，後面的住宿也要跟著微調。",img:G('suitcase')})
+/* 0–16：舊版 17 天，只留日期與地點，給還沒搬完的舊筆記對照用 */
+...[['4/3','台灣出發'],['4/4','抵達基督城'],['4/5','基督城 → Akaroa'],['4/6','Akaroa'],['4/7','Geraldine'],['4/8','Burkes Pass → Twizel'],['4/9','Lake Ohau'],['4/10','Kellands Pond'],['4/11','Waitaki 河谷'],['4/12','Lindis Pass → Clyde'],['4/13','St Bathans・Ophir'],['4/14','Clyde・Alexandra'],['4/15','Cromwell → Millbrook'],['4/16','Lake Hayes・箭鎮'],['4/17','箭鎮市集日'],['4/18','皇后鎮返程'],['4/19','抵達台灣']].map(([date,region],i)=>({dayNum:`舊${i+1}`,date,weekday:'',region,enRegion:region,drive:'',title:'舊版行程',dayDesc:'',wear:'',weatherIco:'',spots:[],moreSpots:[]})),
+/* 17 */ {dayNum:"1",date:"4/4",weekday:"日",region:"台灣出發",enRegion:"Taipei → Sydney → Auckland",drive:"夜宿機上",title:"啟程，去南方找秋天",dayDesc:"三隻小羊的遠方約定",wear:"機上帶薄外套；落地是秋天，外套放隨身行李",weatherIco:"✈️",spots:[
+    S("台北 → 奧克蘭 JX183","transport","20:50 起飛，經雪梨，明天 16:10 到奧克蘭。",{flight:true,tags:["星宇 JX183","15 小時 20 分"],fullDesc:"4/4（日）20:50 桃園 TPE 起飛，中停雪梨 SYD，4/5（一）16:10 抵達奧克蘭 AKL，經濟艙。17:50 前到機場比較從容。食物、藥品和登山鞋收在好拿的地方，入境時要申報。",mapQuery:"Taoyuan International Airport",img:G('suitcase')})
   ],moreSpots:[]},
-/* 1 */ {dayNum:"2",date:"4/4",weekday:"日",region:"抵達基督城",enRegion:"Christchurch",drive:"短程",title:"初見南方的天空",dayDesc:"在基督城安頓旅行的第一個家",wear:"早晚涼，薄外套加長袖",weatherIco:"🚗",spots:[
-    S("超市採買","shopping","取車後先補齊早餐、水果、飲水與常溫食材。",{tags:["採買"],dur:"約1小時",fullDesc:"之後住的多半有廚房，第一天買乾糧、早餐和飲水就好，生鮮到 Akaroa 前再補。冷藏品最後拿，車上備一個保冷袋。",mapQuery:"supermarket near Christchurch Airport",img:G('grocery')}),
-    S("早點休息","activity","長途飛行後第一晚，不排景點。",{tags:["輕鬆"],fullDesc:"紐西蘭夏令時間在 4 月第一個星期日結束，2027 年就是抵達當天 4/4 凌晨：時鐘撥慢 1 小時，之後比台灣快 4 小時。手機會自動調整，手錶記得改。",img:G('bed')})
+/* 18 */ {dayNum:"2",date:"4/5",weekday:"一",region:"奧克蘭 → 基督城",enRegion:"Auckland → Christchurch",drive:"不開車",title:"初見南方的天空",dayDesc:"在基督城安頓旅行的第一個家",wear:"早晚涼，薄外套加長袖",weatherIco:"✈️",spots:[
+    S("國內線飛基督城","transport","國內線待訂，建議 20:00 左右起飛。",{flight:true,tags:["國內線待訂"],fullDesc:"16:10 到奧克蘭後，要入境、領行李、過農業檢查，再換到國內航廈（免費接駁車，或走路約 10 分鐘）。抓 4 小時最剛好，最少 3 小時。分開買票的話，選可以改班次的票種，並確認有托運行李。",mapQuery:"Auckland Airport Domestic Terminal",img:G('wx-partly-cloudy')}),
+    S("早點休息","activity","到旅館就休息，車子明天早上再取。",{tags:["輕鬆"],fullDesc:"紐西蘭 4/4 凌晨剛結束夏令時間，現在比台灣快 4 小時。先告訴旅館會晚到，選走路到得了或有接駁車的地方。",img:G('bed')})
   ],moreSpots:[
-    hotel(H_CHC,"靠近機場或超市的便利區，住 1 晚。",G('wooden-cottage'),{tags:["1晚"],mapQuery:'Christchurch Airport'})
+    hotel(H_CHC,"靠近機場、有廚房，住 2 晚。",G('wooden-cottage'),{tags:["連住2晚"],mapQuery:'Christchurch Airport',fullDesc:'抵達大約 21:30 以後，訂房時註明晚到。'})
   ]},
-/* 2 */ {dayNum:"3",date:"4/5",weekday:"一",region:"基督城 → Akaroa",enRegion:"Christchurch → Akaroa",drive:"約 1.5 小時",title:"海灣寄來的明信片",dayDesc:"沿著蜿蜒山路走向 Akaroa",wear:"山頂與海邊風大，帶防風外套",weatherIco:"🌊",spots:[
-    S("沿途海灣觀景點","attraction","往 Akaroa 的山路上，找安全的停車處慢慢看海灣。",{tags:["沿途停留"],dur:"每站約15–20分鐘",fullDesc:"Banks Peninsula 是古老火山形成的半島，路會先爬上山頂再下到海灣。只停在標示的觀景點或停車區，不要停在彎道旁。",mapQuery:"Hilltop Akaroa Harbour lookout",img:G('spot-road')})
+/* 19 */ {dayNum:"3",date:"4/6",weekday:"二",region:"植物園・Mona Vale",enRegion:"Christchurch",drive:"市區短程",title:"花園裡的秋天來信",dayDesc:"植物園、Mona Vale 與三人份的食材",wear:"白天舒服，樹蔭下涼，薄外套帶著",weatherIco:"🍁",spots:[
+    S("基督城植物園","attraction","大樹、草地與 Avon 河，慢慢找第一片秋葉。",{tags:["免費"],dur:"約1.5–2小時",fullDesc:"旁邊就是 Hagley 公園，時間多就沿著河邊再走一段。睡飽再出門，今天不趕。",mapQuery:"Christchurch Botanic Gardens",img:G('holding-leaf')}),
+    S("Mona Vale","attraction","Avon 河邊的老宅花園。",{tags:["免費"],dur:"約1小時",fullDesc:"花園每天開放，Mona Vale Avenue 入口有免費停車場。咖啡店不是每天開，想坐下來喝茶先看官網。",mapQuery:"Mona Vale Christchurch",link:'https://ccc.govt.nz/parks-and-gardens/mona-vale',linkLabel:'官方介紹',img:G('millbrook-manor')})
   ],moreSpots:[
-    hotel(H_AKA,"海灣景觀公寓或度假屋，連住 2 晚。",G('harbour-apartment'),{tags:["連住2晚"],mapQuery:'Akaroa'})
+    S("自炊食材採買","shopping","把三個人的早餐、乾糧和晚餐食材買齊。",{tags:["採買"],dur:"約1小時",fullDesc:"接下來 Akaroa、Fairlie、Twizel 都會用到廚房。冷藏品最後拿，車上備一個保冷袋；油、鹽、咖啡先看住宿有沒有附。",mapQuery:"supermarket near Christchurch Airport",img:G('grocery')}),
+    hotel(H_CHC,"第 2 晚，明天退房。",G('wooden-cottage'),{mapQuery:'Christchurch Airport'})
   ]},
-/* 3 */ {dayNum:"4",date:"4/6",weekday:"二",region:"Akaroa 海港",enRegion:"Akaroa",drive:"1 小時內",title:"海風裡的法式小日子",dayDesc:"港灣、石板小路與午後茶香",wear:"白天舒服，海風涼，圍巾派得上用場",weatherIco:"⚓",spots:[
-    S("Akaroa 海港","attraction","沿著海邊與碼頭慢慢走。",{dur:"約1–2小時",mapQuery:"Akaroa Main Wharf",img:G('harbour-apartment')}),
-    S("法式小鎮散步","activity","19 世紀法國移民落腳的小鎮，街名到現在還看得到法文。",{dur:"約1–2小時",fullDesc:"鎮很小，走路就能逛完。找一間看得到海的店坐下來喝茶，就是今天的行程。",mapQuery:"Rue Lavaud Akaroa",img:G('spot-akaroa-tea')}),
-    S("山頂海灣公路","attraction","開車上山頂公路，從高處看海灣。",{tags:["天氣好再去"],fullDesc:"路窄彎多，起霧或風大就不去，留在鎮上散步。",mapQuery:"Summit Road Akaroa",img:G('drive')})
+/* 20 */ {dayNum:"4",date:"4/7",weekday:"三",region:"Little River → Akaroa",enRegion:"Christchurch → Little River → Akaroa",drive:"約 1.5 小時",title:"海風裡的法式小日子",dayDesc:"港灣、石板小路與午後茶香",wear:"山頂與海邊風大，帶防風外套",weatherIco:"⚓",spots:[
+    S("Little River","attraction","去 Akaroa 路上的小村，短停喝咖啡。",{tags:["短停"],dur:"約30分鐘",fullDesc:"過了這裡就開始上山，彎多，休息好再走。沿途看海灣，只停標示的觀景點或停車區。",mapQuery:"Little River Canterbury",img:G('coffee')}),
+    S("Akaroa 港邊","attraction","下午留給海港，沿著碼頭和小鎮慢慢走。",{dur:"約2–3小時",fullDesc:"19 世紀法國移民落腳的小鎮，街名到現在還看得到法文。鎮很小，走路就能逛完，找一間看得到海的店坐下來。",mapQuery:"Akaroa Main Wharf",img:G('spot-akaroa-tea')})
   ],moreSpots:[
-    hotel(H_AKA,"第 2 晚，續住。",G('harbour-apartment'),{mapQuery:'Akaroa'})
+    hotel(H_AKA,"海港旁，住 1 晚。",G('harbour-apartment'),{tags:["1晚"],mapQuery:'Akaroa'})
   ]},
-/* 4 */ {dayNum:"5",date:"4/7",weekday:"三",region:"坎特伯里平原 → Geraldine",enRegion:"Akaroa → Canterbury Plains → Geraldine",drive:"2.5–3 小時",title:"穿過一望無際的田野",dayDesc:"從坎特伯里平原到 Geraldine",wear:"車上洋蔥式穿搭，平原早晚溫差大",weatherIco:"🚗",spots:[
-    S("坎特伯里平原田園風光","attraction","沿途的牧場與田園，累了就停下來休息。",{tags:["沿途停留"],fullDesc:"今天是前半段車程最長的一天，中途至少休息一次、換手開車。",mapQuery:"Canterbury Plains",img:G('picnic')}),
-    S("Geraldine 小鎮","attraction","往湖區路上的鄉村小鎮，傍晚走一圈。",{dur:"約1小時",mapQuery:"Geraldine",img:G('walk')})
+/* 21 */ {dayNum:"5",date:"4/8",weekday:"四",region:"Geraldine → Fairlie",enRegion:"Akaroa → Geraldine → Fairlie",drive:"3–3.5 小時",title:"穿過一望無際的田野",dayDesc:"從坎特伯里平原到 Fairlie",wear:"車上洋蔥式穿搭，平原早晚溫差大",weatherIco:"🚗",spots:[
+    S("Geraldine 午餐休息","attraction","開了大半天，在鄉村小鎮吃午餐、走一走。",{dur:"約1–1.5小時",fullDesc:"今天是全程車程最長的一天。在 Akaroa 吃完早餐，10:00 前出發最從容；中途至少再休息一次、換手開車。不繞 Methven，也不繞 Lake Opuha。",mapQuery:"Geraldine",img:G('picnic')})
   ],moreSpots:[
-    hotel(H_GER,"住 1 晚。",G('wooden-cottage'),{tags:["1晚","備案 Tekapo"],mapQuery:'Geraldine',fullDesc:'Geraldine 選擇較少，訂不到合適的就改住 Tekapo。'})
+    hotel(H_FAI,"好停車、有廚房、三人床位合適就好，住 1 晚。",G('wooden-cottage'),{tags:["1晚","備案 Geraldine"],mapQuery:'Fairlie Canterbury',fullDesc:'Geraldine 的房子更合適的話，直接住那邊也可以，不必為了鎮名硬開下去；隔天到 Twizel 會多開約 35–40 分鐘。'})
   ]},
-/* 5 */ {dayNum:"6",date:"4/8",weekday:"四",region:"Burkes Pass → Twizel",enRegion:"Geraldine → Lake Alexandrina → Twizel",drive:"約 2 小時",title:"山與湖的第一封情書",dayDesc:"經過 Burkes Pass，走進高原湖區",wear:"進入高原，早晚明顯變冷，加一件保暖中層",weatherIco:"🏔️",spots:[
-    S("Burkes Pass","attraction","進入 Mackenzie 高原的山口小村，有老屋與小店。",{dur:"約30分鐘",mapQuery:"Burkes Pass Village",img:G('history')}),
-    S("Lake Alexandrina","attraction","Tekapo 附近的安靜小湖，看湖面與白楊。",{dur:"約1小時",fullDesc:"Tekapo 熱門湖畔今天只路過，把時間留給這座人少的湖。最後約 2 公里是碎石路，慢慢開；租車合約如果限制碎石路，先確認。",mapQuery:"Lake Alexandrina",img:G('lake')})
+/* 22 */ {dayNum:"6",date:"4/9",weekday:"五",region:"Lake Alexandrina → Twizel",enRegion:"Fairlie → Lake Alexandrina → Twizel",drive:"1.5–2 小時",title:"山與湖的第一封情書",dayDesc:"經過 Burkes Pass，走進高原湖區",wear:"進入高原，早晚明顯變冷，加一件保暖中層",weatherIco:"🏔️",spots:[
+    S("Burkes Pass","attraction","進入 Mackenzie 高原的山口小村，順手停。",{tags:["短停"],dur:"約30分鐘",mapQuery:"Burkes Pass Village",img:G('history')}),
+    S("Lake Alexandrina","attraction","安靜的小湖，看湖面與岸邊的黃葉。",{dur:"約1–1.5小時",fullDesc:"今天的主角。Tekapo 只路過不停，把時間留給這座人少的湖。最後約 2 公里是碎石路，慢慢開；租車合約如果限制碎石路，先確認。",mapQuery:"Lake Alexandrina",img:G('lake')})
   ],moreSpots:[
-    hotel(H_TWI,"接下來 4 晚的基地。",G('wooden-cottage'),{tags:["連住4晚","優先預訂"],mapQuery:'Twizel',fullDesc:'跨到紐西蘭學校假期（4/10 起），優先鎖定可免費取消的房型；雙臥室或獨棟優先。'})
+    hotel(H_TWI,"看倒影的基地，連住 2 晚。",G('wooden-cottage'),{tags:["連住2晚","優先預訂"],mapQuery:'Twizel',fullDesc:'剛好遇上紐西蘭學校假期（4/10 起），優先鎖定可免費取消的房型；雙臥室或獨棟優先。'})
   ]},
-/* 6 */ {dayNum:"7",date:"4/9",weekday:"五",region:"Lake Ohau・Lake Middleton",enRegion:"Twizel → Lake Ohau",drive:"約 1 小時",title:"把時間留在湖邊",dayDesc:"Lake Ohau 與 Lake Middleton 的靜謐",wear:"湖邊風冷，外套、毛帽",weatherIco:"🍂",spots:[
-    S("Lake Ohau","attraction","群山環繞的高山湖泊，沿湖慢慢停、慢慢看。",{dur:"約2小時",mapQuery:"Lake Ohau",img:G('mountain')}),
-    S("Lake Middleton","attraction","緊鄰 Lake Ohau 的小湖，水面更平靜。",{dur:"約30–60分鐘",mapQuery:"Lake Middleton Ohau",img:G('lake')}),
-    S("庫克山（晴天備選）","activity","想再去一次的話，4/9–4/11 挑最晴朗的一天。",{tags:["備選","看天氣"],dur:"Twizel 來回約2小時車程",fullDesc:"不是必排行程。4/9–4/11 看預報挑晴天前往，原本當天的行程就往後挪或刪掉。",mapQuery:"Aoraki Mount Cook Village",img:G('spot-mountcook')})
+/* 23 */ {dayNum:"7",date:"4/10",weekday:"六",region:"Kellands Ponds・Benmore",enRegion:"Kellands Ponds → Lake Poaka → Benmore Dam",drive:"2–2.5 小時",title:"金色樹影落進水裡",dayDesc:"尋找 Twizel 最美的秋日倒影",wear:"清晨可能接近 0°C，手套、毛帽帶著",weatherIco:"🍁",spots:[
+    S("Kellands Ponds","attraction","金黃白楊倒映在水面，清晨風小時最美。",{tags:["清晨最佳"],dur:"約1–1.5小時",fullDesc:"起床先看風：今天風大就把倒影改到 4/11 早上，今天先去 Benmore。",mapQuery:"Kellands Pond",img:G('lake')}),
+    S("Lake Poaka","attraction","水面平靜的小湖，秋天很適合繞一圈。",{dur:"約45分鐘",fullDesc:"從 SH8 轉 Pukaki 運河北側的路，約 2.5 公里，是碎石路，慢慢開；租車合約如果限制碎石路就跳過。",mapQuery:"Lake Poaka",img:G('sheep-photographer')}),
+    S("Sailors Cutting","attraction","湖邊的樹，秋天會轉成紅色和橘色。",{tags:["下午"],dur:"約30–45分鐘",mapQuery:"Sailors Cutting",link:'https://www.waitakinz.com/about/our-stories/autumn-golden-tones-in-waitaki',linkLabel:'Waitaki 賞秋介紹',img:G('autumn-leaves')}),
+    S("Benmore Dam","attraction","從水壩旁看湖灣，看完就折返。",{tags:["折返點"],dur:"約1小時",fullDesc:"到這裡就回頭，不追 Kurow。體力好可以走 Benmore Peninsula 環線（約 4 公里、1.5 小時），那段比較沒有遮蔽，風大就不走。",mapQuery:"Benmore Dam Lookout",link:'https://www.waitakinz.com/destinations/otematata-and-benmore',linkLabel:'Waitaki 賞秋與步道',img:G('photography')})
   ],moreSpots:[
-    hotel(H_TWI,"第 2 晚，續住。",G('wooden-cottage'),{mapQuery:'Twizel'})
+    hotel(H_TWI,"第 2 晚，明天退房。",G('wooden-cottage'),{mapQuery:'Twizel'})
   ]},
-/* 7 */ {dayNum:"8",date:"4/10",weekday:"六",region:"Kellands Pond・Wairepo Arm",enRegion:"Kellands Pond → Lake Ruataniwha",drive:"1 小時內",title:"金色樹影落進水裡",dayDesc:"尋找 Twizel 最美的秋日倒影",wear:"清晨可能接近 0°C，手套、毛帽帶著",weatherIco:"🍁",spots:[
-    S("Kellands Pond","attraction","金黃白楊倒映在水面，清晨風小時最美。",{tags:["清晨最佳"],dur:"約1小時",mapQuery:"Kellands Pond",img:G('lake')}),
-    S("Wairepo Arm","attraction","就在 Kellands Pond 附近，水岸與樹列。",{dur:"約1小時",mapQuery:"Wairepo Arm",img:G('picking-leaf')}),
-    S("Lake Ruataniwha","attraction","Twizel 旁的湖，傍晚散步很剛好。",{dur:"約1小時",mapQuery:"Lake Ruataniwha",img:G('walk')})
-  ],moreSpots:[
-    hotel(H_TWI,"第 3 晚，續住。",G('wooden-cottage'),{mapQuery:'Twizel'})
-  ]},
-/* 8 */ {dayNum:"9",date:"4/11",weekday:"日",region:"Waitaki 河谷",enRegion:"Lake Benmore → Lake Aviemore → Kurow",drive:"2–2.5 小時",title:"沿著河谷追逐秋光",dayDesc:"Waitaki 的湖泊與悠長公路",wear:"白天比高原暖一點，仍帶外套",weatherIco:"🌊",spots:[
-    S("Lake Benmore","attraction","Waitaki 河上的水壩湖，從高處看湖灣。",{dur:"約1小時",mapQuery:"Benmore Dam Lookout",img:G('photography')}),
-    S("Lake Aviemore","attraction","沿湖樹列，秋天轉黃後很上相。",{dur:"約45分鐘",mapQuery:"Lake Aviemore",img:G('autumn-leaves')}),
-    S("Kurow","attraction","河谷裡的小鎮，午餐、休息後折返。",{dur:"約1小時",mapQuery:"Kurow",img:G('coffee')}),
-    S("Elephant Rocks（時間彈性）","attraction","草原上的巨大石灰岩群，在 Kurow 往東、Duntroon 附近。",{tags:["選配"],fullDesc:"加入的話，當天來回總車程增為約 3 小時。",mapQuery:"Elephant Rocks Duntroon",img:G('mountain')})
-  ],moreSpots:[
-    hotel(H_TWI,"第 4 晚，明天退房。",G('wooden-cottage'),{mapQuery:'Twizel'})
-  ]},
-/* 9 */ {dayNum:"10",date:"4/12",weekday:"一",region:"Omarama・Lindis Pass → Clyde",enRegion:"Twizel → Lindis Pass → Clyde",drive:"約 2 小時",title:"翻過金色的山丘",dayDesc:"穿越 Lindis Pass，前往 Clyde",wear:"山口風大又冷，下車前先穿外套",weatherIco:"⛰️",spots:[
-    S("Omarama","attraction","出高原前的小鎮，補油、買咖啡。",{dur:"約30分鐘",fullDesc:"過 Lindis Pass 前先把油加好。",mapQuery:"Omarama",img:G('coffee')}),
-    S("Lindis Pass 觀景台","attraction","整片金黃色的草叢山坡。",{tags:["先查路況"],dur:"約20–30分鐘",fullDesc:"山路，4/12 出發前一定要先查路況；遇到雪、結冰或封路就延後出發或改道。",mapQuery:"Lindis Pass Viewpoint",img:G('drive')})
+/* 24 */ {dayNum:"8",date:"4/11",weekday:"日",region:"Ōmarama・Lindis Pass → Clyde",enRegion:"Twizel → Omarama → Lindis Pass → Clyde",drive:"約 2 小時",title:"翻過金色的山丘",dayDesc:"穿越 Lindis Pass，前往 Clyde",wear:"山口風大又冷，下車前先穿外套",weatherIco:"⛰️",spots:[
+    S("Ōmarama","attraction","出高原前的小鎮，補油、買咖啡。",{tags:["短停"],dur:"約30分鐘",fullDesc:"昨天風大沒拍到倒影的話，今天清晨先去 Kellands Ponds 再出發。過 Lindis Pass 前把油加好。",mapQuery:"Omarama",img:G('coffee')}),
+    S("Lindis Pass","attraction","以前來過了，今天路過就好。",{tags:["先查路況","路過"],fullDesc:"山路，4/11 出發前一定要先查路況；遇到雪、結冰或封路就延後出發或改道。",mapQuery:"Lindis Pass Viewpoint",img:G('drive')}),
+    S("Clyde 老街","attraction","石造老房子和小店，傍晚散步剛好。",{dur:"約1小時",mapQuery:"Sunderland Street Clyde",img:G('stone-cottage')})
   ],moreSpots:[
     hotel(H_CLY,"小鎮整棟度假屋，連住 3 晚。",G('stone-cottage'),{tags:["連住3晚","優先預訂"],mapQuery:'Clyde Central Otago',fullDesc:'小鎮整棟選擇少，優先預訂可免費取消的房型。'})
   ]},
-/* 10 */ {dayNum:"11",date:"4/13",weekday:"二",region:"St Bathans 藍湖・Ophir",enRegion:"Clyde → St Bathans → Ophir",drive:"約 2 小時",title:"時光遺落的小鎮",dayDesc:"St Bathans 藍湖與 Ophir 淘金往事",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"🍂",spots:[
-    S("St Bathans 藍湖","attraction","淘金挖出來的大坑積水成湖，湖水因礦物呈現藍色。",{dur:"約1小時",fullDesc:"1934 年停止採礦後，坑洞慢慢積水，成了今天的 Blue Lake，四周是白色的石英岩壁，湖邊有步道。從 SH85 的 Becks 路口轉進來，這一側是柏油路。村裡還留著老旅館 Vulcan Hotel。",mapQuery:"Blue Lake St Bathans",img:G('spot-stbathans')}),
-    S("Ophir 淘金小村","attraction","1863 年淘金潮留下的小村，有石造老郵局。",{dur:"約1小時",fullDesc:"老郵局只開週一到週五 9:00–12:00，想進去要在中午前到；老吊橋也值得走一段。",mapQuery:"Ophir Post Office",img:G('letter')})
+/* 25 */ {dayNum:"9",date:"4/12",weekday:"一",region:"Ophir・St Bathans 藍湖",enRegion:"Clyde → Ophir → St Bathans",drive:"約 2 小時",title:"時光遺落的小鎮",dayDesc:"St Bathans 藍湖與 Ophir 淘金往事",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"🍂",spots:[
+    S("Ophir 淘金小村","attraction","1863 年淘金潮留下的小村，有石造老郵局。",{tags:["早上先去"],dur:"約1小時",fullDesc:"老郵局只開週一到週五 9:00–12:00，想進去要在中午前到；老吊橋也值得走一段。",mapQuery:"Ophir Post Office",img:G('letter')}),
+    S("St Bathans 藍湖","attraction","淘金挖出來的大坑積水成湖，湖水因礦物呈現藍色。",{tags:["天氣差就跳過"],dur:"約1小時",fullDesc:"1934 年停止採礦後，坑洞慢慢積水，成了今天的 Blue Lake，四周是白色的石英岩壁，湖邊有步道。從 SH85 的 Becks 路口轉進來，這一側是柏油路。這段是比較遠的支線，天氣差就不去，也不用改天補。",mapQuery:"Blue Lake St Bathans",img:G('spot-stbathans')})
   ],moreSpots:[
     hotel(H_CLY,"第 2 晚，續住。",G('stone-cottage'),{mapQuery:'Clyde Central Otago'})
   ]},
-/* 11 */ {dayNum:"12",date:"4/14",weekday:"三",region:"Clyde 老街・Alexandra",enRegion:"Clyde → Alexandra → Lake Dunstan",drive:"1 小時內",title:"河畔的秋日私語",dayDesc:"Clyde 老街與 Alexandra 金色河岸",wear:"白天舒服，傍晚很快變冷",weatherIco:"🍁",spots:[
-    S("Clyde 老街","attraction","石造老房子和小店，早上人少時最好走。",{dur:"約1小時",mapQuery:"Sunderland Street Clyde",img:G('history')}),
-    S("Alexandra 河岸秋色","activity","Clutha 河邊的楊柳與秋葉。",{dur:"約1–1.5小時",mapQuery:"Alexandra Bridge Clutha River",img:G('holding-leaf')}),
-    S("Lake Dunstan","attraction","湖邊兜風，隨時停下來看水。",{dur:"約1小時",mapQuery:"Lake Dunstan",img:G('lake')})
+/* 26 */ {dayNum:"10",date:"4/13",weekday:"二",region:"Alexandra 河岸",enRegion:"Clyde → Alexandra",drive:"1 小時內",title:"河畔的秋日私語",dayDesc:"Shaky Bridge 與 Alexandra 金色河岸",wear:"白天舒服，傍晚很快變冷",weatherIco:"🍁",spots:[
+    S("Alexandra 河岸秋色","activity","河邊的楊柳與秋葉，慢慢散步。",{dur:"約1–1.5小時",mapQuery:"Alexandra Bridge Clutha River",img:G('picking-leaf')}),
+    S("Shaky Bridge","attraction","1879 年的老吊橋，橫跨 Manuherikia 河，現在只給行人走。",{dur:"約45分鐘–1小時",fullDesc:"過橋後可以往上走到山坡上的大時鐘，從高處看河岸。上坡，腿痠就在橋邊看看就好。",mapQuery:"Shaky Bridge Alexandra",img:G('walk')})
   ],moreSpots:[
     hotel(H_CLY,"第 3 晚，明天退房。",G('stone-cottage'),{mapQuery:'Clyde Central Otago'})
   ]},
-/* 12 */ {dayNum:"13",date:"4/15",weekday:"四",region:"Cromwell・Gibbston → Millbrook",enRegion:"Clyde → Cromwell → Millbrook",drive:"1–1.5 小時",title:"帶著果香去度假",dayDesc:"穿過 Cromwell 果園，入住 Millbrook",wear:"白天輕便，山谷傍晚涼",weatherIco:"🍂",spots:[
-    S("Cromwell 果園區","shopping","水果之鄉，買些當季水果帶去莊園。",{dur:"約1小時",mapQuery:"Cromwell fruit orchard shop",img:G('spot-cromwell')}),
-    S("Gibbston 葡萄園谷地","attraction","峽谷裡的葡萄園，秋天葉子轉黃。",{dur:"約1小時",fullDesc:"要品酒的話，先說好誰不喝、負責開車。",mapQuery:"Gibbston Valley",img:G('autumn-leaves')})
+/* 27 */ {dayNum:"11",date:"4/14",weekday:"三",region:"Old Cromwell → Millbrook",enRegion:"Clyde → Cromwell → Millbrook",drive:"1–1.5 小時",title:"帶著果香去度假",dayDesc:"逛過 Cromwell 老街，入住 Millbrook",wear:"白天輕便，山谷傍晚涼",weatherIco:"🍂",spots:[
+    S("Old Cromwell 老街","attraction","湖邊的老街區，石造老屋和小店。",{dur:"約1小時",fullDesc:"老街隨時可以逛，店家各有營業時間。路上看到水果店可以買些當季水果帶去莊園。",mapQuery:"Old Cromwell Town Heritage Precinct",img:G('spot-cromwell')}),
+    S("Bannockburn 或 Gibbston","attraction","兩個葡萄園谷地選一個，秋天葉子轉黃。",{tags:["二擇一"],dur:"約1小時",fullDesc:"Gibbston 在往 Millbrook 的路上，最順；Bannockburn 要從 Cromwell 往南繞一小段。要品酒的話，先說好誰不喝、負責開車。早點入住，享受莊園。",mapQuery:"Gibbston Valley",img:G('nibbling-apple')})
   ],moreSpots:[
-    hotel(H_MIL,"箭鎮旁的度假莊園，連住 3 晚壓軸。",G('millbrook-manor'),{tags:["連住3晚","最高優先"],mapQuery:'Millbrook Resort',link:'https://www.millbrook.co.nz/',linkLabel:'Millbrook 官網',fullDesc:'剛好遇上箭鎮秋季節，六處住宿裡最先訂。'})
+    hotel(H_MIL,"箭鎮旁的度假莊園，連住 2 晚。",G('millbrook-manor'),{tags:["連住2晚","最高優先"],mapQuery:'Millbrook Resort',link:'https://www.millbrook.co.nz/',linkLabel:'Millbrook 官網',fullDesc:'剛好遇上箭鎮秋季節，所有住宿裡最先訂。順便看 4/16 第 3 晚的價錢，差不多就直接續住，少搬一次行李。'})
   ]},
-/* 13 */ {dayNum:"14",date:"4/16",weekday:"五",region:"Lake Hayes・箭鎮河畔",enRegion:"Lake Hayes → Arrowtown",drive:"1 小時內",title:"莊園裡的慢時光",dayDesc:"Lake Hayes、箭鎮與秋日晨光",wear:"清晨很冷，手套毛帽；中午可以脫外套",weatherIco:"🍁",spots:[
-    S("Lake Hayes","attraction","清晨無風時，山和樹會倒映在湖面。",{tags:["清晨最佳"],dur:"約1小時",mapQuery:"Lake Hayes",img:G('lake')}),
-    S("箭鎮河畔晨光","activity","沿 Arrow River 散步，看秋葉。",{dur:"約1小時",mapQuery:"Arrow River Arrowtown",img:G('walk')}),
-    S("莊園散步","activity","下午回 Millbrook 園區慢慢走。",{tags:["輕鬆"],mapQuery:"Millbrook Resort",img:G('millbrook-manor')})
+/* 28 */ {dayNum:"12",date:"4/15",weekday:"四",region:"Lake Hayes・Millbrook",enRegion:"Lake Hayes → Millbrook",drive:"1 小時內",title:"莊園裡的慢時光",dayDesc:"Lake Hayes 與莊園的秋日晨光",wear:"清晨很冷，手套毛帽；中午可以脫外套",weatherIco:"🍁",spots:[
+    S("Lake Hayes","attraction","清晨無風時，山和樹會倒映在湖面。",{tags:["清晨最佳"],dur:"約1小時",fullDesc:"風大就留在莊園，明天 4/16 早上再去一次。",mapQuery:"Lake Hayes",img:G('lake')}),
+    S("莊園放空","activity","整個下午留給 Millbrook，散步、喝茶。",{tags:["輕鬆"],mapQuery:"Millbrook Resort",img:G('afternoon-tea')})
   ],moreSpots:[
-    hotel(H_MIL,"第 2 晚，續住。",G('millbrook-manor'),{mapQuery:'Millbrook Resort'})
+    hotel(H_MIL,"第 2 晚，明天退房。",G('millbrook-manor'),{mapQuery:'Millbrook Resort'})
   ]},
-/* 14 */ {dayNum:"15",date:"4/17",weekday:"六",region:"箭鎮秋季節市集日",enRegion:"Arrowtown",drive:"1 小時內",title:"秋天最後的盛宴",dayDesc:"箭鎮市集與不必趕路的一天",wear:"戶外待得久，保暖外套和好走的鞋",weatherIco:"🍁",spots:[
-    S("箭鎮秋季節市集日","attraction","彈性參與，逛累了就回莊園。",{tags:["彈性","10:00–16:00"],dur:"約2–3小時",fullDesc:"官方已公布：2027 秋季節是 4/15（四）–4/18（日），市集日是 4/17（六）10:00–16:00，在 Ramshaw Lane 一帶。節目單預計 2 月初公布。當天鎮上停車會很滿，視情況步行前往。",mapQuery:"Buckingham Street Arrowtown",link:'https://arrowtownautumnfestival.co.nz/',linkLabel:'秋季節官網',img:G('market')}),
-    S("Millbrook 園區放空","activity","不想人擠人，就整天待在莊園。",{tags:["二擇一"],mapQuery:"Millbrook Resort",img:G('afternoon-tea')})
+/* 29 */ {dayNum:"13",date:"4/16",weekday:"五",region:"箭鎮河畔・老街",enRegion:"Millbrook → Arrowtown",drive:"短程",title:"秋天最後的盛宴",dayDesc:"箭鎮河畔與不必趕路的一天",wear:"戶外待得久，保暖外套和好走的鞋",weatherIco:"🍁",spots:[
+    S("箭鎮河畔","activity","沿 Arrow River 散步，看滿山的顏色。",{dur:"約1–1.5小時",mapQuery:"Arrow River Arrowtown",img:G('autumn-leaves')}),
+    S("箭鎮老街與秋季節","attraction","淘金老街、小店，遇到活動就看看。",{tags:["彈性"],dur:"約2小時",fullDesc:"2027 秋季節是 4/15（四）–4/18（日），今天是第二天，節目單預計 2 月初公布。最熱鬧的市集日是 4/17（六）10:00–16:00，剛好是回程日，逛不到。",mapQuery:"Buckingham Street Arrowtown",link:'https://arrowtownautumnfestival.co.nz/',linkLabel:'秋季節官網',img:G('market')})
   ],moreSpots:[
-    hotel(H_MIL,"第 3 晚，晚上把行李整理好。",G('millbrook-manor'),{mapQuery:'Millbrook Resort'})
+    hotel(H_ARR,"最後一晚，走路就能逛街、吃晚餐。",G('stone-cottage'),{tags:["1晚","先訂可取消"],mapQuery:'Arrowtown',fullDesc:'到皇后鎮機場平常約 20–25 分鐘。如果 4/17 的國內線在 9:00 以前起飛，或機場旁（Frankton）便宜很多，就改住機場旁。晚上把行李整理好。'})
   ]},
-/* 15 */ {dayNum:"16",date:"4/18",weekday:"日",region:"皇后鎮還車返程",enRegion:"Millbrook → Queenstown Airport",drive:"約 0.5 小時",title:"把秋天裝進行李箱",dayDesc:"從皇后鎮帶著回憶返程",wear:"機上薄外套，厚外套收進行李",weatherIco:"✈️",spots:[
-    S("皇后鎮 → 台灣","transport","航班待訂，今晚在機上過夜。",{flight:true,tags:["航班待訂"],fullDesc:"4/18（日）離開皇后鎮，4/19（一）早上抵台。機票訂好後，在編輯模式補上航班資訊。",mapQuery:"Queenstown Airport",img:G('suitcase')})
+/* 30 */ {dayNum:"14",date:"4/17",weekday:"六",region:"皇后鎮 → 奧克蘭 → 台灣",enRegion:"Arrowtown → Queenstown → Auckland",drive:"約 0.5 小時",title:"把秋天裝進行李箱",dayDesc:"從皇后鎮帶著回憶返程",wear:"機上薄外套，厚外套收進行李",weatherIco:"✈️",spots:[
+    S("國內線飛奧克蘭","transport","國內線待訂，最好 12:30 前到奧克蘭。",{flight:true,tags:["國內線待訂"],fullDesc:"皇后鎮容易受低雲和強風影響，選早上的班次，最晚不要超過 13:30 到奧克蘭。先加油、還車，再到機場報到。",mapQuery:"Queenstown Airport",img:G('wx-partly-cloudy')}),
+    S("奧克蘭 → 台北 JX184","transport","17:30 起飛，經雪梨，明天 04:15 到台北。",{flight:true,tags:["星宇 JX184","14 小時 45 分"],fullDesc:"4/17（六）17:30 奧克蘭 AKL 起飛，中停雪梨 SYD，4/18（日）04:15 抵達桃園 TPE，經濟艙。14:30 前到國際航廈報到。",mapQuery:"Auckland Airport International Terminal",img:G('suitcase')})
   ],moreSpots:[]},
-/* 16 */ {dayNum:"17",date:"4/19",weekday:"一",region:"抵達台灣",enRegion:"Home, Taiwan",drive:"早上抵達",title:"回家，故事仍在繼續",dayDesc:"那些留在心裡的南方",wear:"台灣比較熱，外套可以收起來了",weatherIco:"💌",spots:[
-    S("回家休息","activity","早上抵台，今天什麼都不排。",{tags:["到家"],img:G('sleeping')})
+/* 31 */ {dayNum:"15",date:"4/18",weekday:"日",region:"抵達台灣",enRegion:"Home, Taiwan",drive:"04:15 抵達",title:"回家，故事仍在繼續",dayDesc:"那些留在心裡的南方",wear:"台灣比較熱，外套可以收起來了",weatherIco:"💌",spots:[
+    S("回家休息","activity","清晨 04:15 到桃園，今天什麼都不排。",{tags:["到家"],fullDesc:"到得很早，回家的車先預約好。",img:G('sleeping')})
   ],moreSpots:[]}
 ];
 
-/* 每日交通：車程照定案版 PDF（估計值，不含停留） */
+/* 每日交通：車程是估計值，不含停留 */
 const drv=(from,to,time,note='')=>({from,to,mode:'🚗 自駕',time,note});
-const transportPlans = [
-  {alert:'機票尚未預訂；航班確定後再微調住宿日期。',routes:[{from:'台灣',to:'基督城 CHC',mode:'✈️ 航班待訂',time:'4/3 出發',note:'夜宿機上'}]},
-  {alert:'剛下飛機先休息，熟悉靠左行駛再上路；今天只開短程。',routes:[{from:'基督城機場',to:'租車公司',mode:'🚗 取車',time:'抵達後',note:'檢查車況、拍照；確認保險與碎石路限制'},drv('基督城機場','住宿','短程','途中超市採買')]},
-  {alert:'最後一段是山路，彎多；後面有車就找安全處讓他先過。',routes:[drv('基督城','Akaroa','約 1.5 小時','沿途停海灣觀景點')]},
-  {alert:'山頂公路窄又彎，起霧或強風就不去。',routes:[drv('住宿','Summit Road Akaroa','全天 1 小時內','山頂海灣公路')]},
-  {alert:'前半段最長的一天，中途至少休息一次。',routes:[drv('Akaroa','Geraldine','2.5–3 小時','經坎特伯里平原')]},
-  {alert:'往 Lake Alexandrina 可能有碎石路，減速慢行。',routes:[drv('Geraldine','Burkes Pass Village','','山口小村停留'),drv('Burkes Pass','Lake Alexandrina','','Tekapo 湖畔只路過'),drv('Lake Alexandrina','Twizel','全天約 2 小時','')]},
-  {alert:'想去庫克山的話，4/9–4/11 挑晴天；Twizel 來回約 2 小時。',routes:[drv('Twizel','Lake Ohau','全天約 1 小時','順路 Lake Middleton')]},
-  {alert:'清晨可能結霜，出發前先除霜、慢慢開。',routes:[drv('Twizel','Kellands Pond','全天 1 小時內','附近就是 Wairepo Arm'),drv('Kellands Pond','Lake Ruataniwha','','')]},
-  {alert:'加 Elephant Rocks 的話，來回總車程約 3 小時。',routes:[drv('Twizel','Lake Benmore','',''),drv('Lake Benmore','Lake Aviemore','',''),drv('Lake Aviemore','Kurow','全天 2–2.5 小時','午餐後折返')]},
-  {alert:'Lindis Pass 是山路，出發前先查路況；在 Omarama 加滿油。',routes:[drv('Twizel','Omarama','','加油、咖啡'),drv('Omarama','Lindis Pass','',''),drv('Lindis Pass','Clyde','全天約 2 小時','')]},
-  {alert:'內陸小路車少，注意結霜與動物；沿途加油站不多。',routes:[drv('Clyde','St Bathans','',''),drv('St Bathans','Ophir','',''),drv('Ophir','Clyde','全天約 2 小時','')]},
-  {alert:'今天車程短，傍晚前回 Clyde。',routes:[drv('Clyde','Alexandra','',''),drv('Alexandra','Lake Dunstan','全天 1 小時內','')]},
-  {alert:'要品酒就先說好誰負責開車。',routes:[drv('Clyde','Cromwell','','果園區'),drv('Cromwell','Gibbston Valley','',''),drv('Gibbston','Millbrook Resort','全天 1–1.5 小時','')]},
-  {alert:'清晨湖邊與橋面可能結霜。',routes:[drv('Millbrook','Lake Hayes','全天 1 小時內',''),drv('Lake Hayes','Arrowtown','','河畔散步')]},
-  {alert:'市集日鎮上停車很滿，視情況步行。',routes:[{from:'Millbrook',to:'Arrowtown',mode:'🚶 步行或短程開車',time:'1 小時內',note:'彈性參與'}]},
-  {alert:'預留充足緩衝：還車、加油、報到都要時間。',routes:[{from:'Millbrook',to:'Queenstown Airport',mode:'🚗 Malaghans Rd → SH6',time:'約 0.5 小時',note:'機場前先加油，再還車'},{from:'皇后鎮 ZQN',to:'台灣',mode:'✈️ 航班待訂',time:'4/18 出發',note:'4/19 早上抵台'}]},
-  {alert:'',routes:[{from:'機場',to:'家',mode:'🏠 回家',time:'4/19 早上',note:''}]}
-];
+const transportPlans = byDay([
+  {alert:'17:50 前到桃園機場比較從容。',routes:[{from:'台北 TPE',to:'奧克蘭 AKL',mode:'✈️ 星宇 JX183',time:'20:50 起飛',note:'經雪梨，4/5 16:10 抵達，共 15 小時 20 分'}]},
+  {alert:'落地到國內線起飛抓 4 小時，最少 3 小時。',routes:[{from:'奧克蘭國際航廈',to:'國內航廈',mode:'🚌 免費接駁車',time:'16:10 落地後',note:'先入境、領行李、過農業檢查；走路約 10 分鐘也可以'},{from:'奧克蘭 AKL',to:'基督城 CHC',mode:'✈️ 國內線待訂',time:'建議 20:00 左右',note:'約 1 小時 25 分'},{from:'基督城機場',to:'住宿',mode:'🚕 接駁車或計程車',time:'抵達後',note:'車子明天再取'}]},
+  {alert:'第一天開右駕，先熟悉靠左行駛，只開市區短程。',routes:[{from:'基督城機場',to:'租車公司',mode:'🚗 取車',time:'早上',note:'檢查車況、拍照；確認保險與碎石路限制'},drv('租車公司','植物園','短程',''),drv('植物園','Mona Vale','短程','回程買食材')]},
+  {alert:'過了 Little River 是山路，彎多；後面有車就找安全處讓他先過。',routes:[drv('基督城','Little River','','短停喝咖啡'),drv('Little River','Akaroa','全天約 1.5 小時','')]},
+  {alert:'全程最長的一天，10:00 前出發，中途換手開車。',routes:[drv('Akaroa','Geraldine','','午餐休息'),drv('Geraldine','Fairlie Canterbury','全天 3–3.5 小時','')]},
+  {alert:'往 Lake Alexandrina 最後一段是碎石路，減速慢行。',routes:[drv('Fairlie','Burkes Pass Village','','短停'),drv('Burkes Pass','Lake Alexandrina','','Tekapo 只路過'),drv('Lake Alexandrina','Twizel','全天約 1.5–2 小時','')]},
+  {alert:'清晨可能結霜，出發前先除霜；Lake Poaka 要走碎石路。',routes:[drv('Twizel','Kellands Pond','','清晨看倒影'),drv('Kellands Pond','Lake Poaka','','之後回 Twizel 午餐'),drv('Twizel','Sailors Cutting','',''),drv('Sailors Cutting','Benmore Dam','全天約 2–2.5 小時','到這裡折返')]},
+  {alert:'Lindis Pass 是山路，出發前先查路況；在 Ōmarama 加滿油。',routes:[drv('Twizel','Omarama','','加油、咖啡'),drv('Omarama','Lindis Pass','','路過'),drv('Lindis Pass','Clyde','全天約 2 小時','')]},
+  {alert:'內陸小路車少，注意結霜與動物；沿途加油站不多。',routes:[drv('Clyde','Ophir','','中午前到'),drv('Ophir','St Bathans','','天氣差就跳過'),drv('St Bathans','Clyde','全天約 2 小時','')]},
+  {alert:'今天車程短，傍晚前回 Clyde。',routes:[drv('Clyde','Alexandra','',''),drv('Alexandra','Shaky Bridge Alexandra','全天 1 小時內','')]},
+  {alert:'要品酒就先說好誰負責開車。',routes:[drv('Clyde','Old Cromwell Town','','老街'),drv('Cromwell','Gibbston Valley','','或改去 Bannockburn'),drv('Gibbston','Millbrook Resort','全天 1–1.5 小時','早點入住')]},
+  {alert:'清晨湖邊與橋面可能結霜。',routes:[drv('Millbrook','Lake Hayes','全天 1 小時內','清晨看倒影')]},
+  {alert:'秋季節期間鎮上停車較滿，車停好就用走的。',routes:[drv('Millbrook','Arrowtown','短程','今晚住箭鎮')]},
+  {alert:'出門到機場抓 40 分鐘，還要加油、還車、報到。',routes:[{from:'Arrowtown',to:'Queenstown Airport',mode:'🚗 自駕',time:'約 20–25 分鐘',note:'機場前先加油，再還車'},{from:'皇后鎮 ZQN',to:'奧克蘭 AKL',mode:'✈️ 國內線待訂',time:'12:30 前抵達',note:'約 1 小時 50 分'},{from:'奧克蘭 AKL',to:'台北 TPE',mode:'✈️ 星宇 JX184',time:'17:30 起飛',note:'經雪梨，4/18 04:15 抵達，共 14 小時 45 分'}]},
+  {alert:'',routes:[{from:'桃園機場',to:'家',mode:'🏠 回家',time:'04:15 抵達後',note:'車先預約好'}]}
+]);
+/* 舊版行程的筆記、照片、收藏：搬到新行程的同一個景點（每台裝置開啟時檢查一次，沒有對應的保留不動） */
+(function moveOldTripData(){
+  const DAY=[17,18,20,20,21,22,23,23,23,24,25,26,27,28,29,30,31];
+  const SPOT={'d0-m0':'d17-m0','d1-m0':'d19-s0','d1-m1':'d18-m1','d1-s0':'d18-s0','d2-s0':'d20-s0','d3-m0':'d20-m1','d4-m1':'d21-m0','d5-m0':'d22-m0','d5-m1':'d22-m1','d5-s0':'d22-s0','d6-s0':'d23-s0','d7-m0':'d23-m0','d8-m0':'d23-m3','d9-m0':'d24-m0','d9-m1':'d24-m1','d9-s0':'d24-s0','d10-m0':'d25-m1','d10-m1':'d25-m0','d10-s0':'d25-s0','d11-m0':'d24-m2','d11-m1':'d26-m0','d11-s0':'d26-s0','d12-m0':'d27-m0','d12-m1':'d27-m1','d12-s0':'d27-s0','d13-m0':'d28-m0','d13-m1':'d29-m0','d13-m2':'d28-m1','d13-s0':'d28-s0','d14-m0':'d29-m1','d15-m0':'d30-m1','d16-m0':'d31-m0'};
+  const bySpot=['notes','info_overrides','field_overrides','photos','covers','photo_pos','marks','mama','sub_spots','detail_covers'],byDate=['route_maps','reviews'];
+  const read=k=>{try{return JSON.parse(localStorage.getItem('nzautumn_'+k));}catch(e){return null;}};
+  const move=(name,fn)=>{
+    const o=read(name);if(!o||typeof o!=='object'||Array.isArray(o))return;
+    let n=0;Object.keys(o).forEach(k=>{const t=fn(k);if(t&&t!==k&&o[t]===undefined){o[t]=o[k];delete o[k];n++;}});
+    if(n)try{localStorage.setItem('nzautumn_'+name,JSON.stringify(o));}catch(e){}
+  };
+  bySpot.forEach(s=>move(s,k=>{const m=k.match(/^(d\d+-[ms]\d+)(?![\d])(.*)$/),d=k.match(/^day(\d+)$/);return m?SPOT[m[1]]&&SPOT[m[1]]+m[2]:d&&DAY[d[1]]!=null?'day'+DAY[d[1]]:null;}));
+  byDate.forEach(s=>move(s,k=>/^\d+$/.test(k)&&DAY[k]!=null?String(DAY[k]):null));
+  /* 自己新增的景點：整天一起搬，它們的筆記和照片跟著走 */
+  const c=read('custom_spots'),moved={};
+  if(c&&typeof c==='object')Object.keys(c).forEach(k=>{if(DAY[k]!=null&&Array.isArray(c[k])&&c[k].length&&c[DAY[k]]===undefined){c[DAY[k]]=c[k];delete c[k];moved[k]=DAY[k];}});
+  if(Object.keys(moved).length){
+    try{localStorage.setItem('nzautumn_custom_spots',JSON.stringify(c));}catch(e){return;}
+    bySpot.forEach(s=>move(s,k=>{const m=k.match(/^d(\d+)(-c\d+.*)$/);return m&&moved[m[1]]!=null?'d'+moved[m[1]]+m[2]:null;}));
+  }
+})();
+/* 待辦、規則、即時連結的預設文字改過：沒被家人改寫的就換成新版 */
+const SEED_FIX={
+  '訂機票：4/3 台灣出發、基督城進；4/18 皇后鎮出、4/19 早上抵台':['訂機票：星宇 JX183（4/4 去）、JX184（4/17 回）；再加國內線 奧克蘭→基督城（4/5 約 20:00）、皇后鎮→奧克蘭（4/17 早上）'],
+  '最優先：Millbrook Resort 4/15–4/17（3 晚，撞箭鎮秋季節）':['最優先：Millbrook Resort 4/14–4/16（2 晚，撞箭鎮秋季節）'],
+  '優先：Twizel 4/8–4/11（4 晚，跨學校假期，選可免費取消）':['優先：Twizel 4/9–4/11（2 晚，跨學校假期，選可免費取消）'],
+  '優先：Clyde 4/12–4/14（3 晚，整棟選擇少）':['優先：Clyde 4/11–4/14（3 晚，整棟選擇少）'],
+  '訂 Akaroa（2 晚）、Geraldine（1 晚，備案 Tekapo）、基督城（1 晚）':['訂 基督城（4/5，2 晚）、Akaroa（4/7，1 晚）、Fairlie（4/8，1 晚）、箭鎮（4/16，1 晚）'],
+  '填紐西蘭入境申報 NZTD（官方免費，出發前確認開放填寫時間）':['填紐西蘭入境申報 NZTD（官方免費，出發前確認開放填寫時間）','2027-04-03'],
+  '去程航班線上報到':['去程航班線上報到','2027-04-03'],
+  '4/12 早上：查 Lindis Pass 路況再出發':['4/11 早上：查 Lindis Pass 路況再出發','2027-04-11'],
+  '封路、施工、積雪以此為準；移動日早上先看一次，4/12 過 Lindis Pass 前一定要看。':['封路、施工、積雪以此為準；移動日早上先看一次，4/11 過 Lindis Pass 前一定要看。'],
+  '去程確認航班狀態。':['4/5 晚上抵達，確認國內線狀態。'],
+  '4/18 回程確認航班狀態；低雲或強風可能延誤。':['4/17 早上飛奧克蘭，先確認航班狀態；低雲或強風可能延誤。'],
+  '2027/4/10–4/26 是紐西蘭學校假期，Twizel（4/8 起）和之後的住宿優先訂可免費取消的房型。':['2027/4/10–4/26 是紐西蘭學校假期，Twizel（4/9 起）和之後的住宿優先訂可免費取消的房型。']
+};
 const transportGeneralTips = ['紐西蘭靠左行駛','上午約 10:00–10:30 出發，盡量 17:00 前抵達住宿'];
 
 
@@ -1465,7 +1489,7 @@ async function handleTransportImageUpload(e,dayIdx,segmentKey='other'){
 }
 function renameTransportImage(dayIdx,i){
   const image=transportExtrasFor(dayIdx).images[i];if(!image)return;
-  const next=prompt('圖片名稱（例如：Lake Ohau 觀景停車處、租車店門口）',image.title||'');
+  const next=prompt('圖片名稱（例如：湖邊觀景停車處、租車店門口）',image.title||'');
   if(next===null)return;image.title=next.trim()||'交通圖片';persistTransportExtras();renderDayContent();
 }
 function removeTransportImage(dayIdx,i){
@@ -1479,7 +1503,7 @@ function transportSegmentExtrasHTML(dayIdx,segmentKey){
   const noteHTML=notes.length?`<div class="transport-extra-notes">${notes.map(({n,i})=>`<article><div><strong>${escHtml(n.title)}</strong>${n.detail?`<p>${escHtml(n.detail)}</p>`:''}</div><div class="transport-extra-actions">${n.location?`<a href="${escAttr(mapsLink(n.location))}" target="_blank" rel="noopener">導航</a>`:''}<button class="edit-only" onclick="removeTransportExtra(${dayIdx},${i})">刪除</button></div></article>`).join('')}</div>`:'';
   const imageHTML=images.length?`<div class="transport-extra-gallery">${images.map(({img,i})=>`<figure><img src="${escAttr(img.url)}" alt="${escAttr(img.title||'交通圖片')}" loading="lazy" onclick="openAttachModal('${escAttr(img.url)}')"><figcaption>${escHtml(img.title||'交通圖片')}</figcaption><div class="edit-only"><button onclick="renameTransportImage(${dayIdx},${i})">改名</button><button onclick="removeTransportImage(${dayIdx},${i})">刪除</button></div></figure>`).join('')}</div>`:'';
   const fieldKey=`${dayIdx}-${segmentKey}`;
-  return `<div class="transport-segment-extra">${noteHTML}${imageHTML}<details class="transport-segment-add edit-only"><summary>＋ 補充這一段</summary><div class="transport-extra-form"><input id="transportExtraTitle-${fieldKey}" placeholder="例如：Lake Ohau 觀景停車處"><textarea id="transportExtraDetail-${fieldKey}" rows="2" placeholder="班次、出口、集合時間或備註"></textarea><input id="transportExtraLocation-${fieldKey}" placeholder="導航位置（可留空）"><div class="transport-segment-buttons"><button onclick="addTransportExtra(${dayIdx},'${segmentKey}')">儲存文字</button><button class="secondary" onclick="document.getElementById('transportExtraFile-${fieldKey}').click()">上傳圖片</button></div></div></details><input id="transportExtraFile-${fieldKey}" type="file" accept="image/*" multiple hidden onchange="handleTransportImageUpload(event,${dayIdx},'${segmentKey}')"></div>`;
+  return `<div class="transport-segment-extra">${noteHTML}${imageHTML}<details class="transport-segment-add edit-only"><summary>＋ 補充這一段</summary><div class="transport-extra-form"><input id="transportExtraTitle-${fieldKey}" placeholder="例如：湖邊觀景停車處"><textarea id="transportExtraDetail-${fieldKey}" rows="2" placeholder="班次、出口、集合時間或備註"></textarea><input id="transportExtraLocation-${fieldKey}" placeholder="導航位置（可留空）"><div class="transport-segment-buttons"><button onclick="addTransportExtra(${dayIdx},'${segmentKey}')">儲存文字</button><button class="secondary" onclick="document.getElementById('transportExtraFile-${fieldKey}').click()">上傳圖片</button></div></div></details><input id="transportExtraFile-${fieldKey}" type="file" accept="image/*" multiple hidden onchange="handleTransportImageUpload(event,${dayIdx},'${segmentKey}')"></div>`;
 }
 function legacyTransportExtrasHTML(dayIdx){
   const data=transportExtrasFor(dayIdx);
@@ -1490,7 +1514,7 @@ function legacyTransportExtrasHTML(dayIdx){
 /* ============ RENDER: ITINERARY ============ */
 const dayScroll = document.getElementById('dayScroll');
 const dayContent = document.getElementById('dayContent');
-let activeDay = 0;
+let activeDay = D0;
 
 const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDE5D3"/><stop offset="1" stop-color="#C4D4F1"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><path d="M0 520 L260 330 L430 450 L640 260 L900 480 L1200 360 V700 H0Z" fill="#8FAEE4" opacity=".55"/><path d="M0 600 Q300 520 600 590 T1200 580 V700 H0Z" fill="#F7F3EA"/><text x="600" y="315" text-anchor="middle" font-size="58" font-family="sans-serif" fill="#3D69B5">紐西蘭南島</text><text x="600" y="380" text-anchor="middle" font-size="26" font-family="sans-serif" fill="#3D69B5">圖片暫時無法載入</text></svg>`);
 function imageErrorFallback(img){if(!img||img.dataset.fallbackApplied)return;img.dataset.fallbackApplied='1';img.src=FALLBACK_IMAGE;}
@@ -1513,22 +1537,22 @@ function mapsLink(value){
 
 /* 下雨・強風備案（nz09）：開放時間查自各館官網，2027 年 4 月出發前再確認一次
    t=做法；p=[名稱, 說明, 地圖搜尋字, 官網] */
-const DAY_BACKUP = {
-  2:{t:'山路起霧或大雨就慢慢開，海灣觀景點不停，直接進 Akaroa。',p:[['Akaroa Museum','鎮上的小博物館，免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
-  3:{t:'起霧、大雨或強風就不上 Summit Road，留在鎮上散步、喝咖啡。',p:[['Akaroa Museum','免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
-  4:{t:'少停平原上的點，直接開到 Geraldine 看室內展。',p:[['Geraldine 古董車與農機博物館','官網寫約 10:00–15:00，早點到比較保險。','Geraldine Vintage Car and Machinery Museum','']]},
-  5:{t:'湖邊風大或碎石路泥濘，就跳過 Lake Alexandrina，直接到 Twizel 入住休息。',p:[]},
-  6:{t:'4/9、4/10、4/11 都住 Twizel，三天行程可以互換：最晴的那天留給湖，最差的那天待在度假屋煮飯休息。',p:[]},
-  7:{t:'倒影要無風才看得到。風大就和 4/9 或 4/11 對調，或等傍晚風小再去。',p:[]},
-  8:{t:'下雨時水壩和湖邊少停，改看室內的化石展。開到 Duntroon 的話，來回總車程約 3 小時。',p:[['Vanished World Centre（Duntroon）','Waitaki 的化石小館；約 10:00–16:00。','Vanished World Centre Duntroon','https://www.vanishedworld.co.nz/visit-our-centre']]},
-  9:{t:'早上先查 NZTA 路況。Lindis Pass 封路就先不出發，等重新開放，或照 NZTA 公告的替代路線走，並通知 Clyde 住宿會晚到。不要跟導航抄山區碎石小路（例如 Danseys Pass）。',p:[]},
-  10:{t:'內陸小路遇到大雨或結冰，就不去 St Bathans，改留在 Clyde、Alexandra 附近；也可以和 4/14 對調。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
-  11:{t:'河岸散步改成室內，雨停再回 Clyde 老街走走。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
-  12:{t:'果園商店買完水果就直接到 Millbrook 入住，Gibbston 不停。',p:[]},
-  13:{t:'湖面有風就沒有倒影，可以改到 4/17 早上再看一次。下雨就看室內展，或留在莊園。',p:[['Lakes District Museum（箭鎮）','箭鎮的淘金歷史；約 10:00–16:00。','Lakes District Museum Arrowtown','https://museumqueenstown.com/']]},
-  14:{t:'市集遇雨不勉強，看室內展或整天待在莊園。',p:[['Lakes District Museum（箭鎮）','箭鎮的淘金歷史；約 10:00–16:00。','Lakes District Museum Arrowtown','https://museumqueenstown.com/']]},
-  15:{t:'皇后鎮低雲或強風時航班可能延誤。出門前先看航班狀態，提早還車，並留著航空公司的聯絡方式。',p:[]}
-};
+const DAY_BACKUP = byDay([
+  null,
+  {t:'星宇誤點超過 2 小時、趕不上國內線的話，就在奧克蘭機場旁住一晚，明天早班機飛基督城，後面的行程不受影響。',p:[]},
+  {t:'下雨就先買菜，再去室內看展；雨停了植物園還是可以走一小段。',p:[['Christchurch Art Gallery','市中心的美術館，免費參觀。','Christchurch Art Gallery','https://christchurchartgallery.org.nz/']]},
+  {t:'山路起霧或大雨就慢慢開，海灣觀景點不停，直接進 Akaroa。',p:[['Akaroa Museum','鎮上的小博物館，免費參觀；約 10:30–16:00。','Akaroa Museum','https://akaroamuseum.org.nz/']]},
+  {t:'大雨強風就多休息幾次，晚一點到沒關係；太累就直接住 Geraldine。',p:[['Geraldine 古董車與農機博物館','官網寫約 10:00–15:00，早點到比較保險。','Geraldine Vintage Car and Machinery Museum','']]},
+  {t:'湖邊風大或碎石路泥濘，就跳過 Lake Alexandrina，直接到 Twizel 入住休息。',p:[]},
+  {t:'倒影要無風才看得到。早上風大就先去 Benmore Dam，倒影改到傍晚或 4/11 清晨。整天下雨就待在度假屋煮飯休息。',p:[]},
+  {t:'早上先查 NZTA 路況。Lindis Pass 封路就先不出發，等重新開放，或照 NZTA 公告的替代路線走，並通知 Clyde 住宿會晚到。不要跟導航抄山區碎石小路（例如 Danseys Pass）。',p:[]},
+  {t:'內陸小路遇到大雨或結冰，就不去 St Bathans，改留在 Clyde、Alexandra 附近；也可以和 4/13 對調。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
+  {t:'河岸散步改成室內，雨停再回 Clyde 老街走走。',p:[['Central Stories（Alexandra）','中奧塔哥的歷史與藝術館；約 10:00–16:00。','Central Stories Museum Alexandra','https://centralstories.com/']]},
+  {t:'Old Cromwell 逛完就直接到 Millbrook 入住，葡萄園不停。',p:[['Cromwell Museum','4 月是週二到週日 10:00–16:00。','Cromwell Museum','https://www.cromwellmuseum.org/plan-a-visit/opening-times']]},
+  {t:'湖面有風就沒有倒影，可以改到 4/16 早上再看一次。下雨就留在莊園。',p:[]},
+  {t:'下雨就看室內展，或找間咖啡店坐著。',p:[['Lakes District Museum（箭鎮）','箭鎮的淘金歷史；約 10:00–16:00。','Lakes District Museum Arrowtown','https://museumqueenstown.com/']]},
+  {t:'皇后鎮低雲或強風時航班可能延誤。出門前先看航班狀態；班機取消就馬上請航空公司改班次，同時聯絡星宇。',p:[]}
+]);
 function dayBackupHTML(i){
   const b=DAY_BACKUP[i];if(!b)return '';
   const rows=b.p.map(([n,note,q,url])=>`<div class="nz-bk-item"><b>${escHtml(n)}</b><small>${escHtml(note)}</small><span><a href="${escAttr(mapsLink(q))}" target="_blank" rel="noopener">導航</a>${url?`<a href="${escAttr(url)}" target="_blank" rel="noopener">官網</a>`:''}</span></div>`).join('');
@@ -1548,8 +1572,8 @@ function tripTodayIndex(now=new Date()){
   return days.findIndex((x,i)=>{if(!inPlan(i))return false;const [mm,dd]=x.date.split('/').map(Number);return mm===m&&dd===d;});
 }
 function goToToday(){
-  const i=tripTodayIndex();setActiveDay(i>=0?i:0);
-  if(i<0){const now=new Date();showToast(now<new Date(2027,3,3)?'旅程還沒開始，先顯示第 1 天（4/3）':'旅程已結束，顯示第 1 天');}
+  const i=tripTodayIndex();setActiveDay(i>=0?i:D0);
+  if(i<0){const now=new Date();showToast(now<new Date(2027,3,4)?'旅程還沒開始，先顯示第 1 天（4/4）':'旅程已結束，顯示第 1 天');}
 }
 /* 旅途中 App 放在背景過夜，隔天打開時自動切到「今天」（使用者正在看別天時不打擾，只在停在昨天時切換） */
 let _lastSeenDate=new Date().toDateString();
@@ -1886,7 +1910,7 @@ function fuelPricePanel(day){
 }
 
 /* 今晚住宿卡的插圖 */
-const STAY_ART={1:'wooden-cottage',2:'harbour-apartment',3:'harbour-apartment',4:'wooden-cottage',5:'wooden-cottage',6:'fireplace',7:'wooden-cottage',8:'fireplace',9:'stone-cottage',10:'stone-cottage',11:'fireplace',12:'millbrook-manor',13:'millbrook-manor',14:'millbrook-manor'};
+const STAY_ART=byDay([null,'wooden-cottage','fireplace','harbour-apartment','wooden-cottage','wooden-cottage','fireplace','stone-cottage','stone-cottage','fireplace','millbrook-manor','millbrook-manor','stone-cottage']);
 function renderDayContent(){
   if(window._detailKey)setTimeout(()=>{if(document.getElementById('spotDetailSheet'))renderSpotDetail(false);},0);
   if(typeof activeDay==='string'){renderEatShopView(activeDay);renderDayTools();return;}
@@ -1987,8 +2011,9 @@ const CITIES = {
   'Christchurch': {lat:-43.5321, lon:172.6362, label:'基督城'},
   'Akaroa': {lat:-43.8036, lon:172.9681, label:'Akaroa'},
   'Geraldine': {lat:-44.0910, lon:171.2440, label:'Geraldine'},
+  'Fairlie': {lat:-44.0990, lon:170.8290, label:'Fairlie'},
   'Twizel': {lat:-44.2580, lon:170.1000, label:'Twizel'},
-  'Kurow': {lat:-44.7330, lon:170.4670, label:'Kurow／Waitaki'},
+  'Otematata': {lat:-44.6080, lon:170.1850, label:'Benmore／Waitaki'},
   'Omarama': {lat:-44.4870, lon:169.9660, label:'Omarama'},
   'Clyde': {lat:-45.1880, lon:169.3180, label:'Clyde／Alexandra'},
   'Arrowtown': {lat:-44.9390, lon:168.8350, label:'箭鎮／Millbrook'},
@@ -2173,7 +2198,7 @@ function renderOneLiveCity(k){
     ? `<span class="live-badge stale"><span class="dot"></span>快取${entry.fetchedAt ? '・' + new Date(entry.fetchedAt).toLocaleString('zh-TW',{hour12:false, month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'}) : ''}</span>`
     : `<span class="live-badge"><span class="dot"></span>即時</span>`;
 
-  const MW_TIMES = { Christchurch:'東岸城市，海風一來很快變涼。', Akaroa:'海灣小鎮，山頂公路風大、容易起霧。', Geraldine:'平原上的小鎮，早晚溫差大。', Twizel:'高原海拔較高，4 月清晨可能結霜，湖邊風冷。', Kurow:'河谷比高原暖一點，水壩附近風大。', Omarama:'要過 Lindis Pass 前先在這裡看天氣和路況。', Clyde:'內陸乾燥，白天太陽大、夜裡很冷。', Arrowtown:'山谷清晨冷，日出後才慢慢回暖。', Queenstown:'回程日先看機場天氣，低雲和強風可能影響起降。' };
+  const MW_TIMES = { Christchurch:'東岸城市，海風一來很快變涼。', Akaroa:'海灣小鎮，山頂公路風大、容易起霧。', Geraldine:'平原上的小鎮，早晚溫差大。', Twizel:'高原海拔較高，4 月清晨可能結霜，湖邊風冷。', Fairlie:'進高原前的小鎮，清晨偏冷。', Otematata:'河谷比高原暖一點，水壩附近風大。', Omarama:'要過 Lindis Pass 前先在這裡看天氣和路況。', Clyde:'內陸乾燥，白天太陽大、夜裡很冷。', Arrowtown:'山谷清晨冷，日出後才慢慢回暖。', Queenstown:'回程日先看機場天氣，低雲和強風可能影響起降。' };
 
   const isOpen=(window._weatherOpen||(window._weatherOpen=new Set())).has(k);
   el.innerHTML = `
@@ -2219,9 +2244,9 @@ function snowLineHTML(){return '';}
 const LIVE_SPOTS={
   Christchurch:[['基督城機場',-43.4894,172.5320]],
   Akaroa:[['Akaroa 海港',-43.8036,172.9681]],
-  Geraldine:[['Burkes Pass',-44.0900,170.6500]],
-  Twizel:[['Lake Alexandrina',-43.9400,170.4550],['Lake Ohau',-44.2340,169.8230],['庫克山村',-43.7340,170.0960]],
-  Kurow:[['Lake Benmore',-44.5650,170.1970],['Elephant Rocks',-44.8890,170.6540]],
+  Fairlie:[['Burkes Pass',-44.0900,170.6500]],
+  Twizel:[['Lake Alexandrina',-43.9400,170.4550],['Kellands Ponds',-44.2850,170.0500]],
+  Otematata:[['Benmore Dam',-44.5650,170.1970]],
   Omarama:[['Lindis Pass',-44.5890,169.6460]],
   Clyde:[['St Bathans',-44.8700,169.8110],['Ophir',-45.1110,169.6050],['Alexandra',-45.2490,169.3800]],
   Arrowtown:[['Lake Hayes',-44.9800,168.8100],['Cromwell',-45.0460,169.2000]],
@@ -2423,7 +2448,7 @@ const defaultRulesData = [
   {title:'🕙 每日節奏',text:'上午約 10:00–10:30 出發，盡量 17:00 前抵達住宿，天黑後不趕山路。每天車程以 3 小時內為原則。',img:null},
   {title:'🪪 駕照',text:'中文駕照要搭配國際駕照或認可的英文譯本，開車時正本都要帶在身上。',img:null},
   {title:'🍎 入境申報',text:'食物、藥品、登山鞋和戶外用品都要誠實申報；鞋底和裝備先洗乾淨。不確定就勾「有」。',img:null},
-  {title:'🏡 住宿',text:'2027/4/10–4/26 是紐西蘭學校假期，Twizel（4/8 起）和之後的住宿優先訂可免費取消的房型。',img:null},
+  {title:'🏡 住宿',text:'2027/4/10–4/26 是紐西蘭學校假期，Twizel（4/9 起）和之後的住宿優先訂可免費取消的房型。',img:null},
   {title:'❄️ 早晚結霜',text:'高原和內陸 4 月清晨可能結霜，出發前先除霜；陰影處和橋面減速。',img:null}
 ];
 let rulesData = normalizeStructuredList('nzautumn_rules', JSON.parse(localStorage.getItem('nzautumn_rules')) || defaultRulesData);
@@ -2493,19 +2518,28 @@ function addRuleItem() {
 }
 
 /* ============ DYNAMIC DOCS/VOUCHERS ============ */
+/* 舊版預設的憑證說明：沒動過的換成新版，已附截圖或已確認的保留 */
+const OLD_DOCS={"去程 台灣 → 基督城": "4/3 出發・航班待訂", "租車（基督城取、皇后鎮還）": "4/4–4/18", "基督城住宿": "4/4・1 晚", "Akaroa 住宿": "4/5–4/6・2 晚", "Geraldine 住宿（備案 Tekapo）": "4/7・1 晚", "Twizel 住宿（優先）": "4/8–4/11・4 晚", "Clyde 住宿（優先）": "4/12–4/14・3 晚", "Millbrook Resort（最高優先）": "4/15–4/17・3 晚", "回程 皇后鎮 → 台灣": "4/18 出發・4/19 早上抵台・航班待訂"};
 const defaultDocsData = [
-  {ic:'✈️',t:'去程 台灣 → 基督城',s:'4/3 出發・航班待訂',chip:'航班',link:'',img:null,confirmed:false},
-  {ic:'🚗',t:'租車（基督城取、皇后鎮還）',s:'4/4–4/18',chip:'租車',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'基督城住宿',s:'4/4・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'Akaroa 住宿',s:'4/5–4/6・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'Geraldine 住宿（備案 Tekapo）',s:'4/7・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'Twizel 住宿（優先）',s:'4/8–4/11・4 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'Clyde 住宿（優先）',s:'4/12–4/14・3 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'🏨',t:'Millbrook Resort（最高優先）',s:'4/15–4/17・3 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'✈️',t:'回程 皇后鎮 → 台灣',s:'4/18 出發・4/19 早上抵台・航班待訂',chip:'航班',link:'',img:null,confirmed:false}
+  {ic:'✈️',t:'去程 台北 → 奧克蘭 JX183',s:'4/4 20:50 起飛・4/5 16:10 抵達・經雪梨',chip:'航班',link:'',img:null,confirmed:false},
+  {ic:'✈️',t:'國內線 奧克蘭 → 基督城',s:'4/5 約 20:00・待訂',chip:'航班',link:'',img:null,confirmed:false},
+  {ic:'🚗',t:'租車（基督城取、皇后鎮還）',s:'4/6–4/17',chip:'租車',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'基督城住宿',s:'4/5–4/7・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'Akaroa 住宿',s:'4/7–4/8・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'Fairlie 住宿（備案 Geraldine）',s:'4/8–4/9・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'Twizel 住宿（優先）',s:'4/9–4/11・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'Clyde 住宿（優先）',s:'4/11–4/14・3 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'Millbrook Resort（最高優先）',s:'4/14–4/16・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'🏨',t:'箭鎮住宿（或機場旁）',s:'4/16–4/17・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
+  {ic:'✈️',t:'國內線 皇后鎮 → 奧克蘭',s:'4/17 早上・待訂',chip:'航班',link:'',img:null,confirmed:false},
+  {ic:'✈️',t:'回程 奧克蘭 → 台北 JX184',s:'4/17 17:30 起飛・4/18 04:15 抵達・經雪梨',chip:'航班',link:'',img:null,confirmed:false}
 ];
 function mergeDocsWithDefaults(value){
-  const existing=normalizeStructuredList('nzautumn_docs', Array.isArray(value)?value:[]);
+  const existing=normalizeStructuredList('nzautumn_docs', Array.isArray(value)?value:[]).map(d=>{
+    if(OLD_DOCS[d.t]!==d.s)return d;
+    const now=defaultDocsData.find(x=>x.t===d.t);
+    return now?{...d,s:now.s}:(d.img||d.confirmed?d:null);
+  }).filter(Boolean);
   const map=new Map(existing.map(d=>[String(d.t||'').trim(),d]));
   defaultDocsData.forEach(def=>{
     const key=String(def.t||'').trim();
@@ -2612,7 +2646,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz15').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz16').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG')imageErrorFallback(e.target);},true);
@@ -3167,12 +3201,12 @@ setTimeout(()=>{try{saveSnapshot();}catch(e){}},4000);
 
 /* ---------- 8. 天氣：預報連結 ---------- */
 const YR=q=>'https://www.yr.no/en/search?q='+encodeURIComponent(q);
-const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine:YR('Geraldine'),Twizel:YR('Twizel'),Kurow:YR('Kurow'),Omarama:YR('Omarama'),Clyde:YR('Clyde'),Arrowtown:YR('Arrowtown'),Queenstown:YR('Queenstown')};
+const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine:YR('Geraldine'),Fairlie:YR('Fairlie'),Twizel:YR('Twizel'),Otematata:YR('Otematata'),Omarama:YR('Omarama'),Clyde:YR('Clyde'),Arrowtown:YR('Arrowtown'),Queenstown:YR('Queenstown')};
 
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz15-2026-12-25';
+const APP_VERSION='nz16-2026-12-26';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3250,9 +3284,10 @@ function todayRemindHTML(){
 
 /* ---------- 自駕即時路況與緊急聯絡（可修改、刪除、新增、還原） ---------- */
 const LIVE_SEED=[
-  {id:'lv-road',kind:'link',group:'交通即時狀況',title:'NZTA Journey Planner 路況',text:'封路、施工、積雪以此為準；移動日早上先看一次，4/12 過 Lindis Pass 前一定要看。',url:'https://www.journeys.nzta.govt.nz/'},
-  {id:'lv-chc',kind:'link',group:'交通即時狀況',title:'基督城機場 官方網站',text:'去程確認航班狀態。',url:'https://www.christchurchairport.co.nz/'},
-  {id:'lv-zqn',kind:'link',group:'交通即時狀況',title:'皇后鎮機場 官方網站',text:'4/18 回程確認航班狀態；低雲或強風可能延誤。',url:'https://www.queenstownairport.co.nz/'},
+  {id:'lv-road',kind:'link',group:'交通即時狀況',title:'NZTA Journey Planner 路況',text:'封路、施工、積雪以此為準；移動日早上先看一次，4/11 過 Lindis Pass 前一定要看。',url:'https://www.journeys.nzta.govt.nz/'},
+  {id:'lv-chc',kind:'link',group:'交通即時狀況',title:'基督城機場 官方網站',text:'4/5 晚上抵達，確認國內線狀態。',url:'https://www.christchurchairport.co.nz/'},
+  {id:'lv-akl',kind:'link',group:'交通即時狀況',title:'奧克蘭機場 官方網站',text:'4/5 抵達與 4/17 回程，看航班狀態和航廈位置。',url:'https://www.aucklandairport.co.nz/'},
+  {id:'lv-zqn',kind:'link',group:'交通即時狀況',title:'皇后鎮機場 官方網站',text:'4/17 早上飛奧克蘭，先確認航班狀態；低雲或強風可能延誤。',url:'https://www.queenstownairport.co.nz/'},
   {id:'lv-met',kind:'link',group:'天氣警報',title:'MetService 天氣警報',text:'紐西蘭官方的大雨、強風、降雪與山路積雪警報。',url:'https://www.metservice.com/warnings/home'},
   {id:'lv-doc',kind:'link',group:'天氣警報',title:'DOC 步道與園區提醒',text:'保育部公告的步道封閉與注意事項。',url:'https://www.doc.govt.nz/'},
   {id:'lv-rule',kind:'rule',group:'看到警示時怎麼決定',title:'判斷順序',text:'1. 封路或積雪：不出發，先聯絡住宿說會晚到。\n2. Lindis Pass 狀況不好：等到中午再看一次，路面乾了再走。\n3. 大雨強風：取消山頂公路和湖邊，留在鎮上或住宿休息。\n4. 回程日：提早到機場，先查航空公司改票規定。'},
@@ -3396,7 +3431,7 @@ document.addEventListener('DOMContentLoaded',()=>{initLive();renderMarksBar();re
 /* =====================================================================
    v49：手機優先改版（新標頭與圖示、逛吃畫廊、MaMa 專頁、App 安裝）
    ===================================================================== */
-const DAY_CITIES=[['Christchurch'],['Christchurch'],['Christchurch','Akaroa'],['Akaroa'],['Akaroa','Geraldine'],['Geraldine','Twizel'],['Twizel'],['Twizel'],['Kurow','Twizel'],['Omarama','Clyde'],['Clyde'],['Clyde'],['Clyde','Arrowtown'],['Arrowtown'],['Arrowtown'],['Queenstown'],['Queenstown']];
+const DAY_CITIES=byDay([['Christchurch'],['Christchurch'],['Christchurch'],['Christchurch','Akaroa'],['Geraldine','Fairlie'],['Fairlie','Twizel'],['Otematata','Twizel'],['Omarama','Clyde'],['Clyde'],['Clyde'],['Clyde','Arrowtown'],['Arrowtown'],['Arrowtown'],['Queenstown'],['Queenstown']]);
 const NAV_IC={itinerary:'images/gw/icon-itinerary.webp',route:'images/gw/icon-route.webp',guide:'images/gw/icon-guide.webp',weather:'images/gw/wx-partly-cloudy.webp',food:'images/gw/breakfast.webp',shopping:'images/gw/grocery.webp',lodging:'images/gw/stone-cottage.webp'};
 /* hk19：每天「交通」分頁最上方的即時狀況大按鈕（網址沿用環線頁「即時交通與警報」，在那裡改了這裡也跟著變） */
 function tpLiveBarHTML(dayIdx){
@@ -3593,7 +3628,7 @@ function openToolsSheet(){
    ===================================================================== */
 
 /* ---------- 每日工具列：行程／天氣／交通／路線圖／逛吃 ---------- */
-let lastNumericDay=0;
+let lastNumericDay=D0;
 function renderDayTools(){
   const el=document.getElementById('dayTools');if(!el)return;
   if(typeof activeDay==='number')lastNumericDay=activeDay;
@@ -3630,7 +3665,7 @@ function markLabel(key){
 }
 
 /* ---------- 吃·逛旅途：依區域分組 ---------- */
-const EAT_AREAS=['基督城','Akaroa','Geraldine','Twizel','Clyde','箭鎮・皇后鎮'];
+const EAT_AREAS=['基督城','Akaroa','Geraldine','Fairlie','Twizel','Clyde','箭鎮・皇后鎮'];
 let eatAreaCustom=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_eat_area_custom'));return Array.isArray(v)?v:[];}catch(e){return [];}})();
 function persistEatAreaCustom(){safeSetItem('nzautumn_eat_area_custom',eatAreaCustom);}
 /* v76：區域順序可以自己調整（編輯模式的 ▲▼），同步給家人 */
@@ -3650,7 +3685,7 @@ function moveEatArea(name,dir){
 }
 /* hk11 */
 function isCustomArea(a){return !EAT_AREAS.includes(a);}
-const AREA_ORIGIN={'基督城':'Christchurch','Akaroa':'Akaroa','Geraldine':'Geraldine','Twizel':'Twizel','Clyde':'Clyde','箭鎮・皇后鎮':'Arrowtown'};
+const AREA_ORIGIN={'基督城':'Christchurch','Akaroa':'Akaroa','Geraldine':'Geraldine','Fairlie':'Fairlie','Twizel':'Twizel','Clyde':'Clyde','箭鎮・皇后鎮':'Arrowtown'};
 const EAT_DAY_AREA={};
 const EAT_NAME_AREA={};
 let eatAreaStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_eat_area'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3722,7 +3757,7 @@ function daySunText(dayIdx,cityKey){
   const c=CITIES[cityKey],dd=(days[dayIdx].date||'').split('/');
   if(!c||dd.length<2)return '';
   const r=sunTimes(c.lat,c.lon,2027,Number(dd[0]),Number(dd[1]));
-  return r&&dayIdx>0&&dayIdx<16?`日出 ${r.rise}　日落 ${r.set}`:'';
+  return r&&dayIdx>D0&&!isLastPlanDay(dayIdx)&&inPlan(dayIdx)?`日出 ${r.rise}　日落 ${r.set}`:'';
 }
 function dayWeatherPanelHTML(i){
   const d=days[i],cities=DAY_CITIES[i]||['Twizel'];
@@ -4254,7 +4289,7 @@ function copyPrevStay(dayIdx){
 function emptyStayCardHTML(dayIdx){
   const last=isLastPlanDay(dayIdx);
   const prev=dayStays(prevPlanDay(dayIdx));
-  return `<div class="stay-quick-card empty"><div class="stay-quick-top"><div class="stay-quick-icon art"><img src="images/gw/bed.webp" alt="" width="56" height="56"></div><div class="stay-quick-copy"><small>今晚</small><strong>${last?'到家了':(dayIdx===0||dayIdx===15)?'機上過夜':'尚未新增住宿'}</strong></div></div><div class="stay-quick-amen edit-only"${last||dayIdx===0||dayIdx===15?' hidden style="display:none"':''}><button type="button" class="stay-add" onclick="addStayForDay(${dayIdx})">＋ 新增住宿</button>${prev.length?`<button type="button" class="stay-add ghost" onclick="copyPrevStay(${dayIdx})">沿用前一晚：${escHtml(prev.map(x=>x.name).join('、'))}</button>`:''}</div></div>`;
+  return `<div class="stay-quick-card empty"><div class="stay-quick-top"><div class="stay-quick-icon art"><img src="images/gw/bed.webp" alt="" width="56" height="56"></div><div class="stay-quick-copy"><small>今晚</small><strong>${last?'到家了':(dayIdx===D0||dayIdx===D0+13)?'機上過夜':'尚未新增住宿'}</strong></div></div><div class="stay-quick-amen edit-only"${last||dayIdx===D0||dayIdx===D0+13?' hidden style="display:none"':''}><button type="button" class="stay-add" onclick="addStayForDay(${dayIdx})">＋ 新增住宿</button>${prev.length?`<button type="button" class="stay-add ghost" onclick="copyPrevStay(${dayIdx})">沿用前一晚：${escHtml(prev.map(x=>x.name).join('、'))}</button>`:''}</div></div>`;
 }
 
 /* ---------- 天氣列：整齊的欄位 ---------- */
@@ -4645,7 +4680,7 @@ function dayIconSVG(emoji){
 }
 
 /* 每日交通提示條的圖示：改用你提供的主題插畫（依當天路線挑選），沒有對應插畫的日子維持線條小圖示。 */
-const DAY_ICON_IMG=Object.fromEntries(Array.from({length:17},(_,i)=>[i,G('day'+String(i+1).padStart(2,'0')+'-s')]));
+const DAY_ICON_IMG=Object.fromEntries(Object.entries(DAY_ART).map(([i,n])=>[i,G(n+'-s')]));
 function dayIconHTML(dayIdx,emoji){
   const img=DAY_ICON_IMG[dayIdx];
   if(img)return `<img src="${img}" alt="" loading="lazy">`;
@@ -4815,11 +4850,11 @@ function openSpotDayModal(key){
 
 /* ============ hk19（移植京丹雅行 v85）：出發前待辦（全家共用，誰勾的會顯示名字） ============ */
 const TODO_SEED=[
-  {id:'todo-nz-flight',text:'訂機票：4/3 台灣出發、基督城進；4/18 皇后鎮出、4/19 早上抵台',due:'2027-01-10'},
-  {id:'todo-nz-millbrook',text:'最優先：Millbrook Resort 4/15–4/17（3 晚，撞箭鎮秋季節）',due:'2027-01-10'},
-  {id:'todo-nz-twizel',text:'優先：Twizel 4/8–4/11（4 晚，跨學校假期，選可免費取消）',due:'2027-01-15'},
-  {id:'todo-nz-clyde',text:'優先：Clyde 4/12–4/14（3 晚，整棟選擇少）',due:'2027-01-15'},
-  {id:'todo-nz-hotels',text:'訂 Akaroa（2 晚）、Geraldine（1 晚，備案 Tekapo）、基督城（1 晚）',due:'2027-01-31'},
+  {id:'todo-nz-flight',text:'訂機票：星宇 JX183（4/4 去）、JX184（4/17 回）；再加國內線 奧克蘭→基督城（4/5 約 20:00）、皇后鎮→奧克蘭（4/17 早上）',due:'2027-01-10'},
+  {id:'todo-nz-millbrook',text:'最優先：Millbrook Resort 4/14–4/16（2 晚，撞箭鎮秋季節）',due:'2027-01-10'},
+  {id:'todo-nz-twizel',text:'優先：Twizel 4/9–4/11（2 晚，跨學校假期，選可免費取消）',due:'2027-01-15'},
+  {id:'todo-nz-clyde',text:'優先：Clyde 4/11–4/14（3 晚，整棟選擇少）',due:'2027-01-15'},
+  {id:'todo-nz-hotels',text:'訂 基督城（4/5，2 晚）、Akaroa（4/7，1 晚）、Fairlie（4/8，1 晚）、箭鎮（4/16，1 晚）',due:'2027-01-31'},
   {id:'todo-nz-car',text:'租車：基督城取、皇后鎮還；確認異地還車費、保險、碎石路限制與後車廂',due:'2027-01-31'},
   {id:'todo-nz-license',text:'每位駕駛辦國際駕照（或認可的英文譯本）',due:'2027-03-01'},
   {id:'todo-nz-eta',text:'每個人申請 NZeTA（用官方 App 或網站）',due:'2027-03-01'},
@@ -4828,9 +4863,9 @@ const TODO_SEED=[
   {id:'todo-nz-sim',text:'買網卡／eSIM，並下載離線地圖',due:'2027-03-27'},
   {id:'todo-nz-money',text:'換少量紐幣，確認信用卡可以海外刷卡',due:'2027-03-27'},
   {id:'todo-nz-login',text:'每位家人都用自己的手機登入這個網站一次，並在 ⚙️ 下載離線圖片',due:'2027-03-28'},
-  {id:'todo-nz-nztd',text:'填紐西蘭入境申報 NZTD（官方免費，出發前確認開放填寫時間）',due:'2027-04-02'},
-  {id:'todo-nz-checkin',text:'去程航班線上報到',due:'2027-04-02'},
-  {id:'todo-nz-lindis',text:'4/12 早上：查 Lindis Pass 路況再出發',due:'2027-04-12'}
+  {id:'todo-nz-nztd',text:'填紐西蘭入境申報 NZTD（官方免費，出發前確認開放填寫時間）',due:'2027-04-03'},
+  {id:'todo-nz-checkin',text:'去程航班線上報到',due:'2027-04-03'},
+  {id:'todo-nz-lindis',text:'4/11 早上：查 Lindis Pass 路況再出發',due:'2027-04-11'}
 ].map(t=>({...t,done:false,note:''}));
 let todoData=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_todos'));return Array.isArray(v)?normalizeStructuredList('nzautumn_todos',v):structuredClone(TODO_SEED);}catch(e){return structuredClone(TODO_SEED);}})();
 function persistTodos(){safeSetItem('nzautumn_todos',todoData);}
@@ -5037,8 +5072,8 @@ document.addEventListener('DOMContentLoaded',renderFoliageMaps);
 
 
 /* ============ hk8：環線頁「10 天一覽」 ============ */
-/* 封面：17 天串成一條小路，圖片左右交錯；換住宿的那天立一個路牌 */
-const ROAD_SIGN={1:['基督城','1 晚'],2:['Akaroa','2 晚'],4:['Geraldine','1 晚'],5:['Twizel','4 晚'],9:['Clyde','3 晚'],12:['Millbrook','3 晚']};
+/* 封面：15 天串成一條小路，圖片左右交錯；換住宿的那天立一個路牌 */
+const ROAD_SIGN=byDay([null,['基督城','2 晚'],null,['Akaroa','1 晚'],['Fairlie','1 晚'],['Twizel','2 晚'],null,['Clyde','3 晚'],null,null,['Millbrook','2 晚'],null,['箭鎮','1 晚']]);
 function openDay(i){setTab('itinerary');setActiveDay(i);}
 function renderRouteTimeline(){
   const el=document.getElementById('routeTimeline');if(!el)return;
@@ -5051,12 +5086,12 @@ function renderRouteTimeline(){
       <span class="road-txt"><span class="road-date">${d.date}<small>（${d.weekday}）${i===today?'今天':''}</small></span>
       <strong>${phraseWrapHTML(d.title)}</strong>
       <span class="road-place">${escHtml(d.region)}</span>${s?`<em>${s[0]} 住 ${s[1]}</em>`:''}</span></button>`;}).join('');
-  const now=new Date(),left=Math.round((new Date(2027,3,3)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const now=new Date(),left=Math.round((new Date(2027,3,4)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   document.getElementById('coverCount').textContent=left>0?`再 ${left} 天出發`:today>=0?`旅程第 ${days[today].dayNum} 天`:'旅程回憶';
   if(window.Story)Story.cover();
 }
-/* 環線頁：六個落腳處，圖一律同樣大小 */
-const STOPS=[['Christchurch','基督城','4/4','1 晚','初見南方的天空',1,2],['Akaroa','','4/5–4/6','2 晚','海灣與法式小鎮',2,3],['Geraldine','','4/7','1 晚','坎特伯里田野',4,5],['Twizel','','4/8–4/11','4 晚','高山湖泊與 Waitaki 河谷',5,6],['Clyde','','4/12–4/14','3 晚','內陸高原與果園河岸',9,12],['Millbrook','箭鎮','4/15–4/17','3 晚','箭鎮市集與秋日莊園',12,14],['Queenstown','皇后鎮機場','4/18','返程','4/19 早上抵達台灣',15,16]];
+/* 環線頁：七個落腳處，圖一律同樣大小 */
+const STOPS=[['Christchurch','基督城','4/5–4/7','2 晚','植物園與 Mona Vale',D0+1,2],['Akaroa','','4/7–4/8','1 晚','海灣與法式小鎮',D0+3,4],['Fairlie','','4/8–4/9','1 晚','坎特伯里田野',D0+4,5],['Twizel','','4/9–4/11','2 晚','金色倒影與 Benmore',D0+5,8],['Clyde','','4/11–4/14','3 晚','Alexandra 河岸與淘金小村',D0+7,12],['Millbrook','','4/14–4/16','2 晚','Lake Hayes 與秋日莊園',D0+10,14],['Arrowtown','箭鎮','4/16–4/17','1 晚','河畔與老街',D0+12,15],['Queenstown','皇后鎮機場','4/17','返程','飛奧克蘭，4/18 04:15 到台北',D0+13,16]];
 function renderStops(){
   const el=document.getElementById('routeStops');if(!el)return;
   el.innerHTML=STOPS.map(([en,zh,dt,n,t,day,art])=>`<li><button type="button" onclick="openDay(${day})"><img src="images/gw/day${String(art).padStart(2,'0')}-s.webp" alt="" loading="lazy"><span><b>${en}${zh?`<small>${zh}</small>`:''}</b><span class="st-when">${dt}<i>${n}</i></span><span class="st-what">${t}</span></span></button></li>`).join('');
@@ -5070,13 +5105,13 @@ renderRouteTimeline();
 /* ============ 行程版本（現在只有一版，保留舊的切換程式） ============
    只換顯示哪 10 天；兩版各自的筆記、照片、自訂景點都保留，切回去還在。選擇只記在這支手機上。 */
 const MTN_SVG='<img class="ps-mtn" src="images/gw/mountain.webp" alt="" aria-hidden="true">';
-const PLAN_GMAPS={autumn:'https://www.google.com/maps/dir/Christchurch+Airport/Akaroa/Geraldine+New+Zealand/Twizel/Lindis+Pass/Clyde+New+Zealand/Cromwell+New+Zealand/Millbrook+Resort/Queenstown+Airport'};
+const PLAN_GMAPS={autumn:'https://www.google.com/maps/dir/Christchurch+Airport/Akaroa/Geraldine+New+Zealand/Fairlie+New+Zealand/Twizel/Lindis+Pass/Clyde+New+Zealand/Cromwell+New+Zealand/Millbrook+Resort/Arrowtown/Queenstown+Airport'};
 
 function renderPlanSwitch(){
   /* 只有一版行程：不顯示切換鈕，只留主題小字 */
   const el=document.getElementById('planSwitch');
   if(el)el.innerHTML=`<div class="ps-theme"><i></i><span>${escHtml(PLANS[PLAN].theme)}</span><i></i>${MTN_SVG}</div>`;
-  const note=document.getElementById('planNoteRoute');if(note)note.innerHTML=`<b>${escHtml(PLANS[PLAN].label)}</b><span>2027.4.3–4.19｜17天14晚・${escHtml(PLANS[PLAN].note)}</span>`;
+  const note=document.getElementById('planNoteRoute');if(note)note.innerHTML=`<b>${escHtml(PLANS[PLAN].label)}</b><span>2027.4.4–4.18｜15天12晚・${escHtml(PLANS[PLAN].note)}</span>`;
   const gm=document.getElementById('routeGmapLink');if(gm)gm.href=PLAN_GMAPS[PLAN];
   document.body.dataset.plan=PLAN;
 }
