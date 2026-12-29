@@ -6,6 +6,13 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz16` 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz17` 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz17（再省雲端流量）
+
+- 開網站時先只問各類資料的更新時間，沒變的直接用手機上留存的那份，有變的才下載。
+- 送出修改前也先只問更新時間；雲端被家人改過才下載來合併，不會蓋掉彼此的修改。
+- 新上傳的照片加上長期快取標記；「強制更新」不再清掉手機已存的照片，不用重新下載。
+- 雲端額度用完、離線或網路斷掉時，照片先存在這支手機，恢復後自動補上傳；每 10 分鐘自動重新連線。
