@@ -109,6 +109,21 @@ function dayTimelineHTML(i){
   const IC={go:'car',at:'pin',fly:'plane',in:'bed'};
   return `<section class="tl"><div class="tl-head"><h3>今天的時間</h3><small>航班以外都是建議時間</small><button type="button" class="edit-only" onclick="editTimeline(${i})">修改</button></div><ol>${rows.map(r=>`<li class="tl-${r.k}"><time>${r.t}</time>${ic(IC[r.k])}<span><b>${escHtml(r.x)}</b>${r.n?`<small>${escHtml(r.n)}</small>`:''}</span></li>`).join('')}</ol></section>`;
 }
+/* 景點清單上的時間：從當天時間軸找最像的那一行，改了時間軸這裡會跟著變；找不到就不寫 */
+function spotTime(i,spot){
+  if(spot.flight)return '';
+  const cut=t=>[...new Set([...(String(t).match(/[A-Za-zĀ-ſ]{3,}/g)||[]),...(String(t).match(/[\u4e00-\u9fff]+/g)||[]).flatMap(w=>[...w].slice(1).map((c,n)=>w[n]+c))])];
+  const name=cut(spot.name),desc=cut(spot.desc||'');let best=null,top=0;
+  timelineRows(i).filter(r=>r.k==='at').forEach(r=>{
+    const x=r.x+r.n,hit=(l,w)=>l.reduce((n,t)=>n+(x.includes(t)?(/[A-Za-z]/.test(t)?1:1.5)*w:0),0);
+    const main=hit(name,1),sc=main+hit(desc,.2);if(main>=1&&sc>top){top=sc;best=r;}
+  });
+  return best?best.t:'';
+}
+function spotWhenHTML(spot){
+  const t=spotTime(activeDay,spot),d=String(spot.dur||'').replace(/^約(?=\d)/,'約 ').replace(/(\d)(?=[小分])/g,'$1 ');
+  return t||d?`<p class="sp-when">${t?`<b>${t}</b>`:''}${d?`<span>${escHtml(d)}</span>`:''}</p>`:'';
+}
 function editTimeline(i){
   const plain=timelineText(i).split('\n').map(l=>l.replace(/^(\d{1,2}:\d{2}) (go|at|fly|in) /,'$1 ')).join('\n');
   openFormModal({title:`修改 ${days[i].date} 的時間`,fields:[{id:'v',label:'一行一件事：時間 空格 內容｜補充。清空就回到原本的安排',type:'textarea',rows:12,value:plain}],onSave:v=>{
