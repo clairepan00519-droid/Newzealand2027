@@ -1,5 +1,5 @@
 /* 紐西蘭南島行程：App Shell、圖片與已瀏覽內容離線快取 */
-const CACHE_VERSION='nzautumn-trip-nz18';
+const CACHE_VERSION='nzautumn-trip-nz19';
 const SHELL_CACHE=`nzautumn-shell-${CACHE_VERSION}`;
 const RUNTIME_CACHE=`nzautumn-runtime-${CACHE_VERSION}`;
 /* 圖片快取獨立於版本：更新網站不會清掉已下載的圖片，也不必重新下載 */
@@ -84,7 +84,8 @@ self.addEventListener('fetch',event=>{
   }
 
   if(req.mode==='navigate'){
-    event.respondWith(netFirst(req,undefined,3000,copy=>caches.open(SHELL_CACHE).then(c=>c.put('./index.html',copy)),
+    /* no-store：跳過瀏覽器 10 分鐘的暫存，避免拿到舊首頁配新程式 */
+    event.respondWith(netFirst(req.url,{cache:'no-store',credentials:'same-origin'},3000,copy=>caches.open(SHELL_CACHE).then(c=>c.put('./index.html',copy)),
       async()=>await caches.match('./index.html')||await caches.match('./',{ignoreSearch:true})||await caches.match(req,{ignoreSearch:true})));
     return;
   }

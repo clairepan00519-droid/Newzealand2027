@@ -6,9 +6,12 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz18` 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz19`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz19（更新時不再出現錯誤畫面）
+- 首頁和程式版本對不上時自動重新載入一次；service worker 讀首頁時跳過瀏覽器暫存。
 
 ## nz18（改版：更好用、更有質感）
 - 配色改成深棕、墨綠與秋金；內文加深、字重只用 400／700；圖示統一用 `icons.js` 的線條圖示。
