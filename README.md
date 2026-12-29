@@ -6,9 +6,14 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz20`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz21`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz21（依定案 PDF 重排）
+- 基督城 1、Akaroa 1、Geraldine 1、Twizel 3、Clyde 3、Millbrook 3，共 12 晚。
+- 行程編號從 32 開始；舊的筆記、照片會搬到同一個景點（`moveOldTripData`）。
+- 新增「補充與避雷」（`DAY_EXTRA`）與住宿候選（`cands`）。
 
 ## nz20（景點改成清單）
 - 圖固定在左、時間取自當天時間軸（`spotTime`）、清單上可直接導航。

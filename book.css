@@ -568,3 +568,13 @@ html body.large-text .spot-list .guide-card.open .sp-acts{grid-column:auto;}
 html body.mode-edit .spot-list .guide-card:not(.open) .gh-thumb{overflow:hidden!important;}
 html body.large-text .spot-list .guide-card.open>.guide-header{grid-template-columns:minmax(0,1fr) auto!important;}
 html body.large-text .spot-list .guide-card.open>.guide-header .gh-thumb{display:none!important;}
+
+/* nz21｜補充與避雷、候選住宿 */
+.dx{padding:12px 0 4px;border-top:1px solid var(--rule);}
+.spot-list-h+.dx{border-top:0;}
+.dx>b{font-weight:400;font-size:17px;}.dx p{margin:2px 0 0;font-size:15.500px;line-height:1.6;color:var(--ink-soft);}
+.dx .sp-nav,.cands .sp-nav{display:inline-flex;align-items:center;gap:5px;min-height:46px;color:var(--lake);font-size:16px;text-decoration:none;}
+.dx>p:last-child{margin-bottom:12px;}
+.day-extra{background:var(--lake-soft);box-shadow:none;}
+.cands{margin:12px 0;}.cands-h{display:block;margin-bottom:8px;font-weight:400;font-size:15px;color:var(--brown);}
+.cand-acts{display:flex;flex-wrap:wrap;gap:0 20px;}

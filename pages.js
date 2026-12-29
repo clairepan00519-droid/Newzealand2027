@@ -8,94 +8,104 @@
    除了航班，時間都是依車程估的建議。 */
 const DAY_TIMELINE={
 '4/4':`17:50 at 到桃園機場報到
-20:50 fly JX183 起飛｜經雪梨，機上過夜`,
-'4/5':`16:10 fly 抵達奧克蘭｜先入境、領行李、過農業檢查
-18:30 at 到國內航廈報到｜免費接駁車，或走路約 10 分鐘
-20:00 fly 國內線起飛｜待訂，希望的時間
-21:25 fly 抵達基督城
-22:00 in 到住宿休息｜接駁車或計程車，車子明天再取`,
-'4/6':`09:30 at 機場旁取車｜檢查車況、拍照
-10:20 go 開往市區
-10:45 at 基督城植物園
-12:45 at 午餐
-14:00 at Mona Vale
-15:15 at 買三天份食材
-16:45 in 回到住宿`,
-'4/7':`10:00 go 基督城出發
-10:50 at 抵達 Little River｜喝咖啡，休息 30 分鐘
-11:20 go 上山開往 Akaroa
-12:00 at 抵達 Akaroa，吃午餐
-13:15 at 港邊與小鎮散步
-15:30 in 入住 Akaroa`,
-'4/8':`09:30 go Akaroa 出發｜今天車程最長
-11:00 at 路上休息 20 分鐘｜換手開車
-12:35 at 抵達 Geraldine，吃午餐
-14:00 go Geraldine 出發
-14:40 in 抵達 Fairlie`,
-'4/9':`10:00 go Fairlie 出發
-10:20 at 抵達 Burkes Pass｜短停
-10:50 go 開往湖邊
-11:30 at 抵達 Lake Alexandrina｜野餐當午餐
-13:00 go 湖邊出發
-14:00 at 抵達 Twizel｜先買食材
-15:00 in 入住 Twizel`,
-'4/10':`07:45 go Twizel 出發｜風大就改明天早上
-08:00 at 抵達 Kellands Ponds｜看清晨倒影
-09:15 go 開往 Lake Poaka
-09:35 at 抵達 Lake Poaka
-10:30 at 回 Twizel 吃午餐、休息
-13:00 go 再次出發
-13:35 at 抵達 Sailors Cutting
-14:30 at 抵達 Benmore Dam
-15:30 go 回程
-16:15 in 回到 Twizel`,
-'4/11':`09:30 at 查 Lindis Pass 路況、退房
-10:00 go Twizel 出發
-10:25 at 抵達 Ōmarama｜加滿油、買咖啡
-10:55 go 開往 Lindis Pass
-11:20 at 經過 Lindis Pass｜路過就好
-12:40 at 抵達 Clyde，吃午餐
+20:50 fly JX183 起飛｜機上過夜`,
+'4/5':`08:10 fly 抵達雪梨｜停留約 3 小時，不能走出機場
+11:05 fly 雪梨起飛
+16:10 fly 抵達奧克蘭｜入境、領行李、過農業檢查
+18:00 at 到國內航廈報到｜免費接駁車，或走路約 10 分鐘
+19:00 fly 國內線起飛｜待訂，19:00 以後都可以
+20:30 fly 抵達基督城｜飛行約 1 小時 25 分
+21:00 in 入住機場旁｜車子明天早上再取`,
+'4/6':`08:30 at 機場取車｜檢查車況、拍照
+08:40 go 開往市區｜約 20 分鐘
+09:00 at 基督城植物園、Hagley Park
+10:45 go 開往 Little River｜約 45 分鐘
+11:30 at 抵達 Little River｜喝咖啡、上廁所
+12:10 at Hilltop Lookout 看海灣
+13:00 at 抵達 Akaroa，吃午餐、散步｜搭 13:30 遊船的話，早點出發
+17:30 in 入住 Akaroa`,
+'4/7':`09:00 at Akaroa 燈塔｜看外觀和海景
+09:45 go 離開 Akaroa｜最晚 11:00
+12:00 at Ashburton 吃午餐、加油
+13:30 go 開往 Geraldine
+14:30 at Barker’s Foodstore｜16:30 關門
+16:00 in 入住 Geraldine`,
+'4/8':`09:00 go Geraldine 出發
+09:40 at 抵達 Fairlie Bakehouse｜11:00 前到比較不用排隊
+10:30 go 開往 Burkes Pass
+10:50 at 抵達 Burkes Pass｜拍照 20 分鐘
+11:45 at Tekapo 的 Four Square 買野餐
+12:15 at 抵達 Lake Alexandrina 野餐
+14:30 go 開往 Twizel
+15:30 in 入住 Twizel`,
+'4/9':`09:00 go Twizel 出發
+09:30 at 抵達 Sailors Cutting
+10:30 at 抵達 Benmore Dam
+11:30 at Lake Aviemore、濕地步道
+12:45 at 抵達 Kurow，吃午餐、加油｜14:00 前要吃到
+14:15 go 回程｜直開約 1 小時
+15:15 in 回到 Twizel`,
+'4/10':`07:15 go Twizel 出發｜早餐回來再吃
+07:30 at 抵達 Kellands Ponds｜清晨倒影最美
+09:00 at 抵達 Lake Poaka｜最後 2.5 公里碎石路
+10:30 at Glen Lyon Road、Loch Cameron
+12:00 at 抵達鮭魚場 High Country Salmon，吃午餐
+14:00 at 抵達 Lake Ohau、Lake Middleton｜單趟約 30 分鐘
+16:30 at 抵達 Wairepo Arm｜看夕陽
+17:30 in 回到 Twizel`,
+'4/11':`08:15 go 退房出發｜先查 Lindis Pass 路況
+09:00 at 抵達 Clay Cliffs｜下雨就跳過
+10:30 go 出發，在 Omarama 加滿油
+11:30 at 抵達 Lindis Pass
+12:15 go 開往 Clyde
+13:30 at 抵達 Clyde，午餐、逛老街
 15:00 in 入住 Clyde
-16:00 at 老街散步`,
-'4/12':`09:45 go Clyde 出發
-10:15 at 抵達 Ophir｜老郵局只開到 12:00
-11:30 go 開往 St Bathans｜天氣差就不去
-12:10 at 抵達 St Bathans 藍湖｜野餐當午餐
-13:45 go 回程
-14:45 in 回到 Clyde`,
-'4/13':`10:30 go Clyde 出發
-10:45 at 抵達 Alexandra，河岸散步
-12:15 at 午餐
-13:30 at Shaky Bridge
-14:30 go 回程
-14:45 in 回到 Clyde`,
-'4/14':`10:00 go Clyde 退房出發
-10:25 at 抵達 Old Cromwell 老街
-11:30 go 開往 Gibbston
-12:00 at 抵達 Gibbston，吃午餐
-13:45 go 開往 Millbrook
-14:05 at 抵達 Millbrook｜先寄放行李、逛莊園
-15:00 in 入住 Millbrook`,
-'4/15':`08:00 go Millbrook 出發
-08:10 at 抵達 Lake Hayes｜無風時看倒影
-09:30 at 回莊園吃早餐
-13:00 at 莊園散步
-15:00 at 下午茶`,
-'4/16':`10:30 go Millbrook 退房出發
-10:40 at 抵達箭鎮，河畔散步
+18:00 at Olivers 晚餐｜要先訂位`,
+'4/12':`09:00 go Clyde 出發
+09:30 at 抵達 Ophir｜郵局只開到 12:00
+11:00 at Pitches Store 午餐｜先打電話確認有開
+12:15 go 開往 St Bathans
+13:00 at 抵達 St Bathans 藍湖
+15:00 go 回程
+15:45 in 回到 Clyde`,
+'4/13':`09:15 go Clyde 出發
+09:30 at 抵達 Alexandra，走 Shaky Bridge
+11:30 at 抵達 Butchers Dam
+12:15 at 回 Alexandra 吃午餐
+14:00 at Earnscleugh 果園小路｜路邊看就好
+15:30 at Lake Dunstan 看湖光
+17:00 in 回到 Clyde`,
+'4/14':`09:00 go Clyde 退房出發
+09:30 at 抵達 Cromwell 老街
+10:45 at 抵達 Bannockburn
+11:30 go 進入 Kawarau Gorge
+12:00 at Kawarau Bungy 停車看高空彈跳
+13:00 at 抵達 Gibbston Valley Winery，吃午餐
+15:00 go 開往 Millbrook
+15:30 in 入住 Millbrook`,
+'4/15':`07:45 go Millbrook 出發
+08:00 at 抵達 Lake Hayes｜無風時看倒影
+09:30 go 開往箭鎮｜早點到比較好停車
+10:00 at 箭鎮華人聚落、Arrow River 步道
+12:30 at Buckingham Street 午餐、秋天節第一天
+17:00 in 回到 Millbrook`,
+'4/16':`08:15 go Millbrook 出發
+08:30 at Tobins Track｜短而陡，來回 45–60 分鐘
+10:30 at Speargrass Flat Road 白楊大道
+11:30 at Edith Cavell Bridge
 12:30 at 午餐
-14:00 at 老街與秋季節
-15:30 in 入住箭鎮
-20:00 at 整理行李｜明天一早出門`,
-'4/17':`08:00 go 箭鎮出發
-08:20 at 加油、還車
-09:10 at 皇后鎮機場報到
-10:40 fly 國內線起飛｜待訂，希望的時間
-12:30 fly 抵達奧克蘭｜最晚 13:30
-14:30 at 國際航廈報到
-17:30 fly JX184 起飛｜經雪梨，機上過夜`,
+14:00 at 箭鎮秋天節第二天｜或回莊園休息
+17:00 in 回到 Millbrook｜晚上整理行李`,
+'4/17':`09:00 go Millbrook 出發｜一定要準時，多抓 30 分鐘
+09:55 at 加油、還車、報到
+12:00 fly 國內線最晚起飛時間｜待訂
+14:00 fly 抵達奧克蘭｜走路或接駁到國際航廈
+14:30 at 國際線報到
+17:30 fly JX184 起飛
+19:05 fly 抵達雪梨
+20:35 fly 雪梨起飛｜機上過夜`,
 '4/18':`04:15 fly 抵達桃園
-05:15 go 出關，搭車回家｜車先預約好`
+05:15 go 出關，搭車回家｜先約好接機`
 };
 function timelineText(i){return currentFieldValue('day'+i+'-tl','list',null)||DAY_TIMELINE[days[i].date]||'';}
 function timelineRows(i){
@@ -123,6 +133,23 @@ function spotTime(i,spot){
 function spotWhenHTML(spot){
   const t=spotTime(activeDay,spot),d=String(spot.dur||'').replace(/^約(?=\d)/,'約 ').replace(/(\d)(?=[小分])/g,'$1 ');
   return t||d?`<p class="sp-when">${t?`<b>${t}</b>`:''}${d?`<span>${escHtml(d)}</span>`:''}</p>`:'';
+}
+/* ---------- 補充與避雷：想多玩一點，或要避開的事 ---------- [標題, 說明, 地圖搜尋字] */
+const DAY_EXTRA={
+'4/6':[['The Giant’s House 巨人之家','68 Rue Balguerie，滿園的馬賽克雕塑。風格強烈、門票不便宜，開放時間常變，想去先上網確認。','The Giants House Akaroa'],['Hilltop Tavern','Google 地圖顯示已經歇業，不要排在這裡吃午餐。','']],
+'4/8':[['Hayman Road','Lake Pukaki 東岸的碎石死路，秋色很美，但是顛簸又花時間。租車合約可以開碎石路、時間也夠，就開前面一小段拍照再折返；不然跳過。','Hayman Road Lake Pukaki']],
+'4/10':[['Lake Ruataniwha','備案。湖面大、步道平緩，只想散步放空就來這裡。','Lake Ruataniwha Twizel'],['Twizel 觀星團','天氣好又有體力，可以先預約當地導覽。','']],
+'4/12':[['Naseby','從 St Bathans 再往東約 45 分鐘的森林老鎮，秋色不錯，但來回多開約 1.5 小時。確定 17:30 前能回到 Clyde 再去。','Naseby Central Otago']],
+'4/17':[['箭鎮市集日與遊行','今天是週六，又遇上學校假期，鎮上停車和往機場的路很容易塞。真的想看，08:00 前去晃 20 分鐘就走，09:00 前一定要出發去機場。','Buckingham Street Arrowtown']]
+};
+function dayExtraHTML(i){
+  const x=DAY_EXTRA[days[i].date];if(!x)return '';
+  return `<section class="spot-list day-extra" id="dayExtra"><h3 class="spot-list-h">補充與避雷</h3>${x.map(([t,d,q])=>`<div class="dx"><b>${escHtml(t)}</b><p>${escHtml(d)}</p>${q?`<a class="sp-nav" href="${escAttr(mapsLink(q))}" target="_blank" rel="noopener">${ic('pin')}導航</a>`:''}</div>`).join('')}</section>`;
+}
+/* 還沒訂的住宿：候選旅館，可以直接導航或打電話 */
+function candsHTML(spot){
+  if(!spot.cands)return '';
+  return `<div class="cands"><b class="cands-h">候選住宿</b>${spot.cands.map(([n,a,p])=>`<div class="dx"><b>${escHtml(n)}</b><p>${escHtml(a)}</p><span class="cand-acts"><a class="sp-nav" href="${escAttr(mapsLink(n.replace(/（.*）/,'')+' '+a))}" target="_blank" rel="noopener">${ic('pin')}導航</a><a class="sp-nav" href="tel:${p.replace(/ /g,'')}">${ic('phone')}${escHtml(p)}</a></span></div>`).join('')}</div>`;
 }
 function editTimeline(i){
   const plain=timelineText(i).split('\n').map(l=>l.replace(/^(\d{1,2}:\d{2}) (go|at|fly|in) /,'$1 ')).join('\n');
@@ -198,7 +225,7 @@ const searchState={q:'',type:'',book:''};
 function docForItem(it){
   const n=it.name;
   if(it.flight)return docsData.find(d=>/JX\d+/.test(n)?d.t.includes((n.match(/JX\d+/)||[])[0]):/國內線/.test(n)&&/國內線/.test(d.t)&&(/基督城/.test(n)?/基督城$/.test(d.t):/奧克蘭$/.test(d.t)))||null;
-  if(it.cat==='hotel'){const w=(n.match(/基督城|Akaroa|Fairlie|Twizel|Clyde|Millbrook|箭鎮/)||[])[0];return w?docsData.find(d=>d.t.startsWith(w))||null:null;}
+  if(it.cat==='hotel'){const w=(n.match(/基督城|Akaroa|Geraldine|Twizel|Clyde|Millbrook/)||[])[0];return w?docsData.find(d=>d.t.startsWith(w))||null:null;}
   return null;
 }
 function searchItems(){
@@ -213,6 +240,7 @@ function searchItems(){
   });
   /* 每段車程一筆，只列真的有提到的那一段 */
   planDays().forEach(i=>((transportPlans[i]||{}).routes||[]).forEach(r=>{if(!/航|星宇|國內線/.test(r.mode))out.push({dayIdx:i,key:'transport-'+i,listType:'transport',type:'move',book:'',name:`${r.from} → ${r.to}`,desc:[noEmo(r.mode),r.time,r.note].filter(Boolean).join('・'),f:[`${r.from} ${r.to}`,`${r.mode} ${r.note}`,'']});}));
+  planDays().forEach(i=>(DAY_EXTRA[days[i].date]||[]).forEach(([t,d])=>out.push({dayIdx:i,key:'extra',listType:'main',type:'spot',book:'',name:t,desc:'補充與避雷',f:[t,'',d]})));
   docsData.forEach(d=>{if(/租車/.test(d.t))out.push({doc:true,type:'move',book:d.confirmed?'booked':'todo',name:d.t,desc:d.s,f:[d.t,d.s,'']});});
   return out;
 }
