@@ -14,11 +14,11 @@ window.__bootErrors=errs;
 window.addEventListener('error',function(e){var t=e&&e.target;if(t&&t!==window){if(t.tagName==='SCRIPT'&&String(t.src).indexOf(location.origin)===0)errs.push('檔案載入失敗：'+t.src.split('/').pop());return;}if(!e.message)return;errs.push(e.message+' @ '+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||''));},true);
 window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;errs.push('Promise：'+String(r&&r.message||r));});
 window.__repairApp=function(){var done=function(){var u=location.pathname+'?fresh='+Date.now();location.replace(u);};try{var ps=[];if(navigator.serviceWorker)ps.push(navigator.serviceWorker.getRegistration().then(function(r){return r&&r.unregister();}));if(window.caches)ps.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('nzautumn-')===0&&k.indexOf('images-persist')<0&&k.indexOf('local-media')<0;}).map(function(k){return caches.delete(k);}));}));Promise.all(ps).then(done,done);}catch(x){done();}};
-window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>⚠️ 網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#3D69B5;color:#fff;font:inherit;font-weight:800">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
+window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz16">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz16">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz18">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz18">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -31,11 +31,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <meta property="og:description" content="三隻小羊的南島秋日漫遊">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@300;400;700&family=Caveat:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz16">
-<link rel="stylesheet" href="book.css?v=nz16">
-<link rel="stylesheet" href="splash.css?v=nz16">
+<link rel="stylesheet" href="style.css?v=nz18">
+<link rel="stylesheet" href="book.css?v=nz18">
+<link rel="stylesheet" href="splash.css?v=nz18">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -51,7 +51,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz16"></script>
+<script src="splash.js?v=nz18"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -72,11 +72,6 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <aside id="desktopWorkbench" class="desktop-workbench" aria-label="桌機預覽與編輯工具">
   <div class="workbench-title">桌機手機預覽</div>
   <div class="workbench-sub">畫面與手機使用時保持相同寬度與操作邏輯。</div>
-  <div class="workbench-label">顯示模式</div>
-  <div class="workbench-segment">
-    <button type="button" data-ui-mode="edit" onclick="setUiMode('edit')">✎ 編輯</button>
-    <button type="button" data-ui-mode="travel" onclick="setUiMode('travel')">旅行</button>
-  </div>
   <div class="workbench-label">預覽寬度</div>
   <div class="workbench-segment preview-size-segment">
     <button type="button" data-preview-width="390" onclick="setPreviewWidth(390)">390</button>
@@ -84,8 +79,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   </div>
   <label class="desktop-search-label" for="globalSearchDesktop">搜尋全部行程</label>
   <div class="global-search-input-wrap">
-    <span>⌕</span><input id="globalSearchDesktop" type="search" placeholder="景點、餐廳、住宿…" oninput="runGlobalSearch(this.value)">
+    <i data-ic="search"></i><input id="globalSearchDesktop" type="search" placeholder="景點、餐廳、住宿…" oninput="runGlobalSearch(this.value)">
   </div>
+  <div class="gs-filter" role="group" aria-label="篩選"><button type="button" data-t="spot" onclick="searchFilter(this)">景點</button><button type="button" data-t="stay" onclick="searchFilter(this)">住宿</button><button type="button" data-t="move" onclick="searchFilter(this)">交通</button><button type="button" data-t="shop" onclick="searchFilter(this)">採買</button><i></i><button type="button" data-b="booked" onclick="searchFilter(this)">已訂</button><button type="button" data-b="todo" onclick="searchFilter(this)">未訂</button></div>
   <div id="globalSearchResultsDesktop" class="global-search-results"></div>
 </aside>
 
@@ -98,13 +94,12 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="header-top">
       <div class="header-status">
         <div class="net-status" id="netStatus"><span class="net-dot online"></span><span class="net-txt">線上</span></div>
-        <div class="cloud-sync-status" id="cloudSyncStatus">☁️ 同步中</div>
+        <div class="cloud-sync-status" id="cloudSyncStatus">同步中</div>
       </div>
       <div class="header-tools">
         <button type="button" class="ht-btn ht-search" onclick="openSearch()" aria-label="搜尋行程與景點"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
         <button type="button" class="ht-btn ht-fav" id="favCorner" onclick="openMarksPanel('fav')" aria-label="收藏與預約"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg><span class="ht-badge" id="favBadge" style="display:none"></span></button>
         <button type="button" class="ht-btn" id="sizeBtn" onclick="toggleTextSize()" aria-label="把字放大">Aa</button>
-        <button type="button" class="ht-btn" id="modeBtn" onclick="toggleUiMode()" aria-label="進入編輯模式"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1 10.4-10.4a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8 4 20z"/><path d="M13.5 7.5l3 3"/></svg></button>
         <button type="button" class="ht-btn" onclick="openToolsSheet()" aria-label="工具與設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
       </div>
     </div>
@@ -122,8 +117,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- ================= COVER ================= -->
   <div class="view active" id="view-cover">
     <div class="mobile-global-search">
-      <div class="global-search-input-wrap ng-search"><span>⌕</span><input id="globalSearchMobile" type="search" placeholder="搜尋行程與景點" oninput="runGlobalSearch(this.value)"></div>
-      <img class="ng-deco ng-deco-search" src="images/gw/berry-branch.webp" alt="" aria-hidden="true">
+      <div class="global-search-input-wrap ng-search"><i data-ic="search"></i><input id="globalSearchMobile" type="search" placeholder="搜尋行程與景點" oninput="runGlobalSearch(this.value)"></div>
+      <div class="gs-filter" role="group" aria-label="篩選"><button type="button" data-t="spot" onclick="searchFilter(this)">景點</button><button type="button" data-t="stay" onclick="searchFilter(this)">住宿</button><button type="button" data-t="move" onclick="searchFilter(this)">交通</button><button type="button" data-t="shop" onclick="searchFilter(this)">採買</button><i></i><button type="button" data-b="booked" onclick="searchFilter(this)">已訂</button><button type="button" data-b="todo" onclick="searchFilter(this)">未訂</button></div>
       <div id="globalSearchResultsMobile" class="global-search-results"></div>
     </div>
     <h2 class="road-h">15 天，沿著這條路走</h2>
@@ -139,37 +134,37 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- ================= ROUTE MAP VIEW ================= -->
   <div class="view" id="view-route">
     <div class="map-wrap" style="margin-top:0; padding-bottom:24px;">
-      <h3 class="page-title"><img src="images/gw/icon-route.webp" alt="" width="34" height="34"> 南島 15 天移動路線<img class="ng-deco-inline" src="images/gw/berry-branch.webp" alt="" aria-hidden="true"></h3>
+      <h3 class="page-title"><i data-ic="route"></i> 南島 15 天移動路線</h3>
       <div class="plan-note" id="planNoteRoute"></div>
       <ol class="stops" id="routeStops"></ol>
-      <a id="routeGmapLink" href="#" target="_blank" rel="noopener" class="btn btn-map" style="display:flex; margin-top:12px; text-decoration:none;">🗺️ 在 Google 地圖開啟主要路線</a>
+      <a id="routeGmapLink" href="#" target="_blank" rel="noopener" class="btn btn-map" style="display:flex; margin-top:12px; text-decoration:none;"><i data-ic="map"></i> 在 Google 地圖開啟主要路線</a>
     </div>
 
     <!-- Flights -->
     <div class="section-card">
-      <h3><img class="h-ic" src="images/gw/drive.webp" alt="" width="30" height="30"> 飛航與主要交通</h3>
-      <div class="flight-box"><div class="ftitle">🛫 去程 台北 TPE → 奧克蘭 AKL</div><div class="flight-row"><span>航班</span><span>星宇 JX183（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.04（日）20:50</span></div><div class="flight-row"><span>抵達</span><span>04.05（一）16:10</span></div></div>
-      <div class="flight-box"><div class="ftitle">🛫 國內線 奧克蘭 → 基督城</div><div class="flight-row"><span>日期</span><span>04.05（一）約 20:00</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="flight-box"><div class="ftitle">🛬 國內線 皇后鎮 → 奧克蘭</div><div class="flight-row"><span>日期</span><span>04.17（六）12:30 前抵達</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="flight-box"><div class="ftitle">🛬 回程 奧克蘭 AKL → 台北 TPE</div><div class="flight-row"><span>航班</span><span>星宇 JX184（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.17（六）17:30</span></div><div class="flight-row"><span>抵達</span><span>04.18（日）04:15</span></div></div>
+      <h3><i data-ic="plane"></i> 飛航與主要交通</h3>
+      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 去程 台北 TPE → 奧克蘭 AKL</div><div class="flight-row"><span>航班</span><span>星宇 JX183（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.04（日）20:50</span></div><div class="flight-row"><span>抵達</span><span>04.05（一）16:10</span></div></div>
+      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 國內線 奧克蘭 → 基督城</div><div class="flight-row"><span>日期</span><span>04.05（一）約 20:00</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
+      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 國內線 皇后鎮 → 奧克蘭</div><div class="flight-row"><span>日期</span><span>04.17（六）12:30 前抵達</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
+      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 回程 奧克蘭 AKL → 台北 TPE</div><div class="flight-row"><span>航班</span><span>星宇 JX184（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.17（六）17:30</span></div><div class="flight-row"><span>抵達</span><span>04.18（日）04:15</span></div></div>
       <div class="source-note">※ 都是當地時間。兩段國內線訂好後再補上航班號碼。</div>
     </div>
 
     <!-- Docs -->
     <details class="section-card compact-section voucher-section">
-      <summary class="compact-section-summary"><img class="cs-art" src="images/gw/bed.webp" alt=""><div><h3>行程票券與住宿總匯</h3><div class="sub">住宿、航班與租車憑證</div></div><em>展開</em></summary>
+      <summary class="compact-section-summary"><i data-ic="card"></i><div><h3>行程票券與住宿總匯</h3><div class="sub">住宿、航班與租車憑證</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
       <div class="compact-section-body"><div id="docsListWrap" class="voucher-list"></div></div>
     </details>
 
     <!-- Driving -->
     <details class="section-card compact-section transport-section">
-      <summary class="compact-section-summary"><img class="cs-art" src="images/gw/icon-route.webp" alt=""><div><h3>交通提醒</h3><div class="sub">自駕原則與各日移動</div></div><em>展開</em></summary>
+      <summary class="compact-section-summary"><i data-ic="car"></i><div><h3>交通提醒</h3><div class="sub">加油、山路與各日移動</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
       <div class="compact-section-body">
       <div class="sub" style="margin-bottom:12px;">車程為不含停留的估計值，出發前以導航確認。</div>
       <details class="transport-principles">
-        <summary class="transport-principles-head"><img class="tp-ic" src="images/gw/icon-route.webp" alt="" width="34" height="34"><div><small>共通設定</small><h4>自駕原則</h4></div><em>展開</em></summary>
+        <summary class="transport-principles-head"><i data-ic="car"></i><div><small>共通設定</small><h4>加油與山路</h4></div><i data-ic="chevdown" class="cs-chev"></i></summary>
         <div class="transport-principles-body">
-        <ul><li>紐西蘭靠左行駛，圓環讓右方來車，單線橋看箭頭禮讓。</li><li>上午約 10:00–10:30 出發，盡量 17:00 前抵達住宿；每日車程以 3 小時內為原則。</li><li>湖區加油站距離遠，油箱剩一半就加。</li><li>Lindis Pass 是山路，4/11 出發前先確認路況。</li></ul><div class="transport-link-row"><a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a><a href="https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads" target="_blank" rel="noopener">NZTA 海外駕照規定</a></div>
+        <ul><li>湖區加油站距離遠，油箱剩一半就加。</li><li>Lindis Pass 是山路，4/11 出發前先確認路況。</li></ul><div class="transport-link-row"><a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a><a href="https://nzta.govt.nz/driver-licences/new-residents-and-visitors/driving-on-nz-roads" target="_blank" rel="noopener">NZTA 海外駕照規定</a></div>
         </div>
       </details>
       <div id="transportQuickNav" class="transport-quick-nav" aria-label="交通日期快速索引"></div>
@@ -187,9 +182,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
     <!-- Live road / driving -->
     <details class="section-card compact-section live-section">
-      <summary class="compact-section-summary"><img class="cs-art" src="images/gw/wx-partly-cloudy.webp" alt=""><div><h3>即時交通與警報</h3><div class="sub">道路、機場與天氣警報</div></div><em>展開</em></summary>
+      <summary class="compact-section-summary"><i data-ic="warn"></i><div><h3>即時交通與警報</h3><div class="sub">道路、機場與天氣警報</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
       <div class="compact-section-body">
-      <div class="sub" style="margin-bottom:12px;">連結為官方頁面，內容與判斷規則都可以在編輯模式修改、刪除或新增。</div>
+      <div class="sub" style="margin-bottom:12px;">都是官方頁面。</div>
       <div id="liveRoadWrap"></div>
       </div>
     </details>
@@ -197,28 +192,29 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
   <!-- ================= GUIDE VIEW ================= -->
   <div class="view" id="view-guide">
+    <p class="trip-count"></p>
 
     <details class="section-card todo-section" id="todoSection" ontoggle="try{localStorage.setItem('nzautumn_todo_open',this.open?'1':'0')}catch(e){}">
-      <summary class="todo-sum"><span class="todo-sum-ic"><img src="images/gw/letter.webp" alt=""></span><span><b>出發前待辦</b><small id="todoSumLine">全家共用的準備清單</small></span><i aria-hidden="true">▾</i></summary>
-      <div class="sub">全家共用：誰勾了完成，大家都看得到。可以自己新增、修改日期與備註（預約編號、網址等）。</div>
+      <summary class="todo-sum"><span class="todo-sum-ic"><i data-ic="list"></i></span><span><b>出發前待辦</b><small id="todoSumLine">全家共用的準備清單</small></span><i aria-hidden="true">▾</i></summary>
+      <div class="sub">誰勾了完成，大家都看得到。</div>
       <div id="todoListWrap"></div>
     </details>
 
     <div class="section-card">
-      <h3><img class="h-ic" src="images/gw/icon-guide.webp" alt="" width="28" height="28"> 行李打包清單<img class="h-art" src="images/gw/mood-happy.webp" alt="" width="58" height="47"></h3>
-      <div class="sub">4 月的南島是秋天：白天舒服，高原與內陸清晨可能接近 0°C。洋蔥式穿搭，外套、毛帽、手套都帶。點擊項目可勾選完成。</div>
+      <h3><i data-ic="suitcase"></i> 行李打包清單</h3>
+      <div class="sub">點一下就能勾選完成。</div>
       <div id="packListWrap"></div>
     </div>
 
     <div class="section-card">
-      <h3><img class="h-ic" src="images/gw/grocery.webp" alt="" width="28" height="28"> 旅途購物清單</h3>
-      <div class="sub">記得預留行李空間＆秤重額度。您可以自行上傳商品截圖！</div>
+      <h3><i data-ic="cart"></i> 旅途購物清單</h3>
+      <div class="sub">可以附商品照片，出發前記得留行李空間。</div>
       <div id="shopListWrap"></div>
     </div>
 
     <div class="section-card">
-      <h3><img class="h-ic" src="images/gw/icon-guide.webp" alt="" width="54" height="48"> 旅遊規範與提醒</h3>
-      <div class="sub">您可以自行新增行前準備規範或攜帶物品注意事項，並附上截圖（如海關申報單範例）。</div>
+      <h3><i data-ic="note"></i> 旅遊規範與提醒</h3>
+      <div class="sub">開車、入境和住宿要記得的事。</div>
       <div id="rulesListWrap"></div>
     </div>
 
@@ -226,19 +222,24 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
   <!-- ================= WEATHER VIEW ================= -->
   <div class="view" id="view-weather">
-    <div class="section-card" style="margin-bottom:14px;">
-      <h3><img class="h-ic" src="images/gw/wx-partly-cloudy.webp" alt="" width="28" height="28"> 即時氣象與秋季穿搭</h3>
-      <div class="sub">顯示沿途九個地點現在的氣溫、風與穿搭建議；每個地點下方都有 yr.no 預報連結。</div>
-      <div class="add-row" style="margin-bottom:10px;">
-        <button onclick="loadLiveWeather()" style="flex:1; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:10px 0; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; box-shadow:var(--shadow-sm);">🔄 取得最新即時氣象與穿搭</button>
-      </div>
+    <div class="section-card">
+      <h3><i data-ic="leaf"></i> 四月平均天氣</h3>
+      <div class="sub">出發前先看這裡。白天最高／清晨最低，1991–2020 年 30 年平均。</div>
+      <div id="aprilList"></div>
+      <div class="source-note">資料來自紐西蘭官方氣象單位 NIWA（<a href="https://figure.nz/table/lzIenwXd73K2Ikh2" target="_blank" rel="noopener">Figure.NZ</a>）。沒有測站的地方用最近的測站參考，山口和湖邊會更冷。</div>
+    </div>
+    <details class="section-card compact-section" id="liveWeatherBox">
+      <summary class="compact-section-summary"><i data-ic="partly"></i><div><h3>即時天氣</h3><div class="sub live-note">僅供參考</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
+      <div class="compact-section-body">
+      <div class="sub">沿途 <span class="city-n">10</span> 個地點現在的氣溫與風。</div>
+      <button type="button" class="wide-btn" onclick="loadLiveWeather()">更新即時天氣</button>
       <div class="wc-tools"><button type="button" onclick="weatherExpandAll(true)">全部展開</button><button type="button" onclick="weatherExpandAll(false)">全部收合</button></div>
       <div id="liveWeatherList"></div>
       <div class="source-note" id="liveWeatherTime">即時資料尚未更新</div>
-    </div>
-
-    <div class="section-card" style="margin-bottom:14px;">
-      <h3><img class="h-ic" src="images/gw/autumn-leaves.webp" alt="" width="54" height="48"> 秋色與我的地圖</h3>
+      </div>
+    </details>
+    <div class="section-card">
+      <h3><i data-ic="leaf"></i> 秋色與我的地圖</h3>
       <div class="sub">每年變色的時間不同，出發前再看一次。也可以上傳自己的秋色圖或地圖，點圖即可放大。</div>
       <div class="foliage-links">
         <a href="https://arrowtownautumnfestival.co.nz/" target="_blank" rel="noopener">箭鎮秋季節官網</a>
@@ -248,28 +249,26 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
         <a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a>
       </div>
       <div id="foliageMapGallery" class="foliage-map-gallery"></div>
-      <button class="foliage-upload-btn" onclick="document.getElementById('foliageMapFile').click()">📷 上傳秋色圖／地圖</button>
+      <button class="foliage-upload-btn" onclick="document.getElementById('foliageMapFile').click()"><i data-ic="camera"></i> 上傳秋色圖／地圖</button>
       <input type="file" id="foliageMapFile" accept="image/*" multiple style="display:none" onchange="handleFoliageMapUpload(event)">
     </div>
-    <div class="section-card" style="margin-bottom:14px;">
-      <h3><img class="h-ic" src="images/gw/wx-heavy-rain.webp" alt="" width="54" height="48"> 雨雲與天氣圖</h3>
+    <div class="section-card">
+      <h3><i data-ic="rain"></i> 雨雲與天氣圖</h3>
       <div class="sub">Windy 圖層可查看南島的雲、雨與風向。</div>
-      <div class="add-row" style="margin-bottom:10px;">
-        <button onclick="refreshRainRadar()" style="flex:1; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:10px 0; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; box-shadow:var(--shadow-sm);">🔄 重新整理雲圖</button>
-      </div>
+      <button type="button" class="wide-btn" onclick="refreshRainRadar()">重新整理雲圖</button>
       <div id="rainRadarMap" class="windy-embed-wrap"></div>
       <div class="source-note" id="rainRadarTime">衛星雲圖尚未更新</div>
-      <a href="https://www.metservice.com/maps-radar/rain-radar" target="_blank" rel="noopener" style="display:block; text-align:center; margin-top:10px; background:#fff; border:1.5px solid var(--blue); color:var(--blue); border-radius:999px; padding:10px 0; font-family:inherit; font-weight:700; font-size:12.5px; text-decoration:none;">🔗 MetService 雨雲雷達（另開新分頁）</a>
+      <a href="https://www.metservice.com/maps-radar/rain-radar" target="_blank" rel="noopener" class="wide-btn ghost">MetService 雨雲雷達（另開新分頁）</a>
     </div>
   </div>
 
   <!-- Bottom Nav -->
   <div class="bottom-nav" role="tablist">
-    <button class="nav-btn active" onclick="setTab('cover')"><img class="nav-img" src="images/gw/logo.webp" alt="" width="34" height="34"><span class="lb">封面</span></button>
-    <button class="nav-btn" onclick="setTab('itinerary')"><img class="nav-img" src="images/gw/icon-itinerary.webp" alt="" width="34" height="34"><span class="lb">行程</span></button>
-    <button class="nav-btn" onclick="setTab('route')"><img class="nav-img" src="images/gw/icon-route.webp" alt="" width="34" height="34"><span class="lb">環線</span></button>
-    <button class="nav-btn" onclick="setTab('guide')"><img class="nav-img" src="images/gw/icon-guide.webp" alt="" width="34" height="34"><span class="lb">指南</span></button>
-    <button class="nav-btn" onclick="setTab('weather')"><img class="nav-img" src="images/gw/wx-partly-cloudy.webp" alt="" width="34" height="34"><span class="lb">天氣</span></button>
+    <button class="nav-btn active" onclick="setTab('cover')"><i data-ic="cover"></i><span class="lb">封面</span></button>
+    <button class="nav-btn" onclick="setTab('itinerary')"><i data-ic="calendar"></i><span class="lb">行程</span></button>
+    <button class="nav-btn" onclick="setTab('route')"><i data-ic="route"></i><span class="lb">總覽</span></button>
+    <button class="nav-btn" onclick="setTab('guide')"><i data-ic="book"></i><span class="lb">指南</span></button>
+    <button class="nav-btn" onclick="setTab('weather')"><i data-ic="partly"></i><span class="lb">天氣</span></button>
   </div>
 </div>
 
@@ -280,7 +279,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <!-- Modal for Images -->
 <div class="attach-modal" id="attachModal" onclick="closeAttachModal()">
-  <button class="attach-modal-close" onclick="event.stopPropagation(); closeAttachModal()">✕</button>
+  <button class="attach-modal-close" onclick="event.stopPropagation(); closeAttachModal()"><i data-ic="close"></i></button>
   <img id="attachModalImg" src="" onclick="event.stopPropagation()">
 </div>
 
@@ -288,8 +287,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <div class="spot-edit-modal" id="spotEditModal" onclick="if(event.target===this)closeSpotEditModal()">
   <div class="spot-edit-modal-card" onclick="event.stopPropagation()">
     <div class="spot-edit-modal-head">
-      <h3>✎ 編輯景點資訊</h3>
-      <button class="spot-edit-modal-close" onclick="closeSpotEditModal()">✕</button>
+      <h3>編輯景點資訊</h3>
+      <button class="spot-edit-modal-close" onclick="closeSpotEditModal()"><i data-ic="close"></i></button>
     </div>
     <div class="spot-edit-modal-body">
       <label class="spot-edit-field">
@@ -321,7 +320,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
         <textarea id="editSpotInfo" rows="2" placeholder="這個景點的一句話心得或攻略"></textarea>
       </label>
       <div id="hotelAmenityFields" class="hotel-amen-fields" style="display:none;">
-        <div class="hotel-amen-title">🏨 住宿設施</div>
+        <div class="hotel-amen-title">住宿設施</div>
         <label class="spot-edit-field"><span>浴缸</span><select id="editAmen_bath"><option value="">待確認</option><option value="yes">有浴缸</option><option value="no">無浴缸</option></select></label>
         <label class="spot-edit-field"><span>免費洗衣機</span><select id="editAmen_laundry"><option value="">待確認</option><option value="yes">有免費洗衣機</option><option value="no">無免費洗衣機</option></select></label>
         <label class="spot-edit-field"><span>早餐</span><select id="editAmen_breakfast"><option value="">待確認</option><option value="yes">有早餐</option><option value="no">無早餐</option></select></label>
@@ -334,17 +333,19 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     </div>
     <div class="spot-edit-modal-actions">
       <button class="spot-edit-reset" onclick="resetSpotEditModal()">還原全部為預設</button>
-      <button class="spot-edit-save" onclick="saveSpotEditModal()">💾 儲存</button>
+      <button class="spot-edit-save" onclick="saveSpotEditModal()">儲存</button>
     </div>
   </div>
 </div>
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz16"></script>
-<script src="storage.js?v=nz16"></script>
-<script src="story.js?v=nz16"></script>
-<script src="app.js?v=nz17"></script>
+<script src="config.js?v=nz18"></script>
+<script src="storage.js?v=nz18"></script>
+<script src="story.js?v=nz18"></script>
+<script src="icons.js?v=nz18"></script>
+<script src="pages.js?v=nz18"></script>
+<script src="app.js?v=nz18"></script>
 
 
 

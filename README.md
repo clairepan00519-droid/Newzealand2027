@@ -6,9 +6,17 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz17` 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz18` 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz18（改版：更好用、更有質感）
+- 配色改成深棕、墨綠與秋金；內文加深、字重只用 400／700；圖示統一用 `icons.js` 的線條圖示。
+- 白卡、細線分隔、加大間距；每日大圖縮小，車程與住宿在第一屏。
+- `pages.js`：每日時間軸（`DAY_TIMELINE`，用日期當索引）、可分享網址、搜尋與篩選、四月平均天氣。
+- 網址：`#cover`、`#overview`、`#guide`、`#weather`、`#day-4-10`、`#day-4-10-weather`（另有 `transport`、`map`、`stay`）。
+- 編輯模式移到「工具與設定」，每次重新開啟都從只看模式開始。
+- 四月平均天氣：NIWA 1991–2020，取自 Figure.NZ。
 
 ## nz17（再省雲端流量）
 

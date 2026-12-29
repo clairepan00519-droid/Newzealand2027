@@ -3,7 +3,7 @@
    插畫的紙底就是網頁的底色，所以圖直接畫在頁面上，不裝框。
    封面＝一條串起 17 天的小路；每天＝一頁；景點沿著小路左右交錯。
    ===================================================================== */
-:root{--paper:#FCF8F3;--ink:#432C1E;--ink-soft:#67554A;--lake:#3568BF;--lake-soft:#E7EEFB;--gold:#D79A2B;--gold-soft:#FBEBC8;--sage:#66764A;--rule:#DDCFB9;}
+:root{--paper:#FCF8F3;--ink:#33231A;--ink-soft:#574538;--lake:#3D4F38;--lake-soft:#EDF0E5;--brown:#7A4A24;--gold:#D79A2B;--gold-soft:#FBEBC8;--sage:#5E6D45;--rule:#E3D8C6;--card:#FFFFFF;}
 html{background:var(--paper);}
 body{background:var(--paper)!important;color:var(--ink);}
 html body .view{padding:0 18px 20px;}
@@ -30,7 +30,7 @@ html body .ng-hero2 .eyebrow,html body.on-trip .ng-hero2 .eyebrow{display:block!
 html body .ng2-sub,html body.on-trip .ng2-sub{display:block!important;color:var(--ink-soft)!important;margin:6px 0 0!important;font-size:min(4.2vw,17px)!important;}
 html body.on-trip.at-cover .cv-img{display:block!important;}
 html body .ng2-dates,html body.on-trip.at-cover .ng2-dates{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px;margin:10px 18px 0;color:var(--ink)!important;}
-.ng2-dates .hd-range{font-family:Georgia,"Noto Serif TC",serif;}
+.ng2-dates .hd-range{font-family:var(--hand);}
 .ng2-dates small{font-size:15px!important;margin:0!important;letter-spacing:.04em!important;}
 .ng2-dates #coverCount{flex-basis:100%;font-weight:400;font-size:17px;color:var(--lake);}
 html body .plan-switch{display:none!important;}
@@ -51,7 +51,7 @@ html body .ng-search input{font-size:17px!important;}
 .road-line path{fill:none;stroke:var(--gold-soft);stroke-width:20;vector-effect:non-scaling-stroke;}
 .road-line .dash{stroke:var(--gold);stroke-width:2.5;stroke-dasharray:9 9;stroke-linecap:round;}
 .road-txt{position:relative;z-index:1;display:block;min-width:0;}
-.road-date{display:block;font:600 22px/1.2 Georgia,"Noto Serif TC",serif;color:var(--lake);}
+.road-date{display:block;font:700 22px/1.2 var(--hand);color:var(--lake);}
 .road-date small{font:400 15px/1 var(--hand);}
 .road-txt strong{display:block;margin:4px 0 2px;font-weight:400;font-size:19px;line-height:1.4;text-shadow:0 0 5px var(--paper),0 0 5px var(--paper),0 0 5px var(--paper);}
 .road-txt .ph{display:inline-block;}
@@ -65,7 +65,7 @@ html body #dayScroll{position:sticky;top:0;z-index:60;display:flex;gap:0!importa
 html body #dayScroll::-webkit-scrollbar{display:none;}
 html body #dayScroll .day-chip,html body #dayScroll .day-chip.active{position:relative;flex:0 0 66px;min-width:66px!important;min-height:74px;margin:0!important;padding:4px 0 0!important;display:flex;flex-direction:column;align-items:center;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;color:var(--ink)!important;}
 html body #dayScroll .day-chip::before,html body #dayScroll .day-chip::after{content:none!important;}
-html body #dayScroll .day-chip .d,html body #dayScroll .ng-today .d{font:600 18px/1.25 Georgia,"Noto Serif TC",serif!important;color:var(--ink)!important;}
+html body #dayScroll .day-chip .d,html body #dayScroll .ng-today .d{font:700 18px/1.25 var(--hand)!important;color:var(--ink)!important;}
 html body #dayScroll .day-chip .m,html body #dayScroll .day-chip.is-today.active .m{font-size:13.5px!important;line-height:1.3;color:var(--ink-soft)!important;opacity:1!important;}
 html body #dayScroll .ng-today .d{font:400 17px/1.3 var(--hand)!important;color:var(--lake)!important;}
 #dayScroll .day-chip i{position:relative;display:block;width:100%;height:30px;margin-top:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 30' preserveAspectRatio='none'%3E%3Cpath d='M0 10C22 10 44 22 66 22' fill='none' stroke='%23FBEBC8' stroke-width='13'/%3E%3Cpath d='M0 10C22 10 44 22 66 22' fill='none' stroke='%23D79A2B' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E") 0 0/100% 100%;}
@@ -91,7 +91,7 @@ html body .pg-title{margin:4px 0 2px!important;font:400 min(7.8vw,34px)/1.25 var
 html body .stay-quick-nav{min-height:44px;display:inline-flex!important;align-items:center;padding:0 22px!important;font-size:16px!important;background:var(--lake)!important;color:#fff!important;}
 html body .amen-chip{padding:5px 4px!important;font-size:15px!important;background:none!important;color:var(--ink-soft)!important;}
 /* 備案 */
-html body .nz-backup{margin-top:16px;background:var(--lake-soft);border:0;border-radius:18px 10px 20px 12px;color:#3C5D97;}
+html body .nz-backup{margin-top:16px;background:var(--lake-soft);border:0;border-radius:18px 10px 20px 12px;color:#3D4E34;}
 html body .nz-backup summary{display:flex;align-items:center;gap:10px;padding:8px 16px;font-weight:400;font-size:17px;list-style:none;}
 .nz-backup summary::-webkit-details-marker{display:none;}
 .nz-backup summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--lake);border-width:0 2px 2px 0;transform:rotate(45deg);}
@@ -304,3 +304,235 @@ html body #dayTools{border-bottom:2px solid #E6C68A!important;gap:5px!important;
 html body #dayTools .day-tool{background:#F6EEDF!important;color:var(--ink-soft)!important;font-size:16.5px!important;letter-spacing:0!important;}
 html body #dayTools .day-tool.active{background:#F6D999!important;color:var(--ink)!important;}
 html body #dayTools{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.35fr))!important;}html body #dayTools .day-tool{padding:8px 0!important;}
+
+/* =====================================================================
+   nz18｜深棕、墨綠、金；白卡放在紙色上；圖示全部是同一套線條（icons.js）
+   ===================================================================== */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em;}
+body{--blue:var(--lake);--v1:var(--lake);--v2:var(--brown);--maple-red:var(--brown);font-weight:400;line-height:1.6;}
+/* 標題與日期用深棕，能按的用墨綠 */
+html body .ng-hero2 .eyebrow,html body.on-trip .ng-hero2 .eyebrow,.ng2-dates #coverCount,.road-date,.pg-no b,.st-when,html body #dayScroll .ng-today .d,html body .day-review h3,html body .todo-sum b{color:var(--brown)!important;}
+.ng2-dates #coverCount{font-size:16px;}
+html body .ng2-dates small{color:var(--ink-soft)!important;opacity:1!important;}
+.trip-count{margin:4px 0 16px;font-size:18px;color:var(--brown);}
+
+/* 白卡 */
+html body .view .section-card,html body .map-wrap{margin:0 0 22px!important;padding:22px 18px!important;background:var(--card)!important;border:1px solid #EFE6D8!important;border-radius:18px!important;box-shadow:0 12px 28px -22px rgba(74,48,28,.5)!important;}
+html body .view .section-card.compact-section{padding:0 18px!important;}
+html body .view .section-card>h3{display:flex;align-items:center;gap:10px;margin:0 0 6px!important;font-size:20px!important;}
+html body .view .section-card>h3>.ic,.page-title>.ic{width:24px;height:24px;color:var(--brown);}
+html body .page-title{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;font-size:21px!important;}
+html body .view .sub{margin-bottom:14px;color:var(--ink-soft)!important;}
+html body .view .source-note{color:var(--ink-soft)!important;margin-top:12px;text-align:left;}
+html body .view .source-note a{color:var(--lake);}
+/* 卡片裡面不再疊第二層底色，用細線分開 */
+html body .view .section-card :is(.flight-box,.voucher-card,.transport-card,.transport-principles,.live-link>a,.live-link>div:first-child,.live-rule,.rule-item,.checklist-group,.weather-day,.weather-city-card,.td-item){margin:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;}
+html body .view .section-card .flight-box{padding:16px 0!important;}
+html body .view .section-card .flight-box .ftitle{display:flex;align-items:center;gap:8px;color:var(--ink)!important;font-size:17px;}
+html body .view .section-card .flight-row{font-size:15.5px;color:var(--ink-soft);}html body .view .section-card .flight-row span:last-child{color:var(--ink);font-weight:400;text-align:right;}
+html body .view .section-card .checklist-group-head,html body .view .section-card .transport-card summary{background:none!important;min-height:56px;padding:12px 0!important;}
+html body .checklist-group-head span{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:400;}
+html body .checklist-group-head small{background:none!important;color:var(--ink-soft)!important;font-weight:400!important;}
+html body .view .section-card .rule-item{gap:12px;padding:16px 0!important;}
+.rule-ic{flex:none;color:var(--brown);}.rule-ic .ic{width:22px;height:22px;}
+html body .view .section-card .rule-item .dot{display:none;}
+html body .view .section-card .rule-item>div>div{font-size:15.5px!important;color:var(--ink-soft)!important;}html body .view .section-card .rule-item>div>div:first-child:not(:only-child){font-size:17px!important;color:var(--ink)!important;}
+html body .view .section-card .td-item{padding:14px 0!important;}
+html body .td-text{font-size:16px!important;font-weight:400!important;}
+html body .td-due{background:none!important;padding:0!important;color:var(--brown)!important;font-weight:400!important;}
+html body .td-due.late,html body .td-due.soon{color:#A33A22!important;}
+/* 收合標題 */
+html body .compact-section-summary,html body .todo-sum{display:grid!important;grid-template-columns:28px minmax(0,1fr) 22px!important;gap:12px!important;align-items:center;min-height:76px!important;padding:12px 0!important;}
+html body .compact-section-summary>.ic:first-child,.todo-sum-ic .ic{width:26px;height:26px;color:var(--brown);}
+html body .todo-sum-ic{width:28px;background:none!important;}
+html body .todo-sum b{font-size:20px!important;color:var(--ink)!important;}html body .todo-sum small{font-size:15px!important;font-weight:400;}
+html body .todo-sum>i{font-size:0;width:10px;height:10px;border:solid var(--ink-soft);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);justify-self:center;}
+html body .todo-section[open] .todo-sum>i{transform:rotate(225deg);}
+html body .view .todo-section.section-card{padding:0 18px!important;}html body .view .todo-section[open]{padding-bottom:18px!important;}
+html body .compact-section-summary h3{margin:0!important;font-size:20px!important;}html body .compact-section-summary .sub{margin:2px 0 0!important;}
+.cs-chev{width:22px;height:22px;color:var(--ink-soft);transition:transform .2s;}
+details[open]>summary>.cs-chev{transform:rotate(180deg);}
+html body .transport-principles-head{display:grid!important;grid-template-columns:28px minmax(0,1fr) 22px!important;gap:12px;align-items:center;padding:12px 0!important;background:none!important;}
+html body .transport-principles-head small{display:none;}html body .transport-principles-head h4{margin:0;font-size:17px;color:var(--ink);}
+html body .transport-principles-body{padding:0 0 14px!important;background:none!important;}
+/* 憑證 */
+html body .voucher-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:14px 0!important;}
+html body .voucher-main{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding:0!important;}
+html body .voucher-icon{width:auto!important;height:auto!important;background:none!important;color:var(--brown);}.voucher-icon .ic{width:22px;height:22px;}
+html body .voucher-title{font-size:16.5px!important;font-weight:400!important;line-height:1.45;}
+html body .voucher-actions{flex-direction:column;align-items:flex-end;}
+html body .voucher-status{background:none!important;border:1px solid var(--rule)!important;color:var(--ink-soft)!important;font-weight:400!important;padding:6px 14px!important;}
+html body .voucher-card.is-confirmed .voucher-status{background:var(--lake)!important;border-color:var(--lake)!important;color:#fff!important;}
+html body .voucher-upload{background:none!important;border:0!important;color:var(--lake)!important;font-weight:400!important;padding:0 4px!important;}
+/* 按鈕 */
+.wide-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:12px 0;padding:8px 14px;border:1.5px solid var(--lake);border-radius:12px;background:var(--lake);color:#fff;font:inherit;font-size:16.5px;text-decoration:none;cursor:pointer;}
+.wide-btn.ghost{background:none;color:var(--lake);}
+html body #routeGmapLink,html body .guide-details .btn-map,html body .sub-spot-details .btn-map{background:var(--lake)!important;color:#fff!important;border-radius:12px!important;font-weight:400;}
+html body #routeGmapLink{min-height:50px;font-size:16.5px!important;}
+html body .wc-tools button,html body .foliage-links a,html body .foliage-upload-btn{border-color:var(--rule)!important;border-radius:12px!important;color:var(--lake)!important;font-weight:400!important;background:none!important;}
+html body .stay-quick-nav{border-radius:12px!important;}
+html body .transport-day{background:none!important;color:var(--brown)!important;min-width:36px;}
+html body .transport-quick-nav button{color:var(--lake)!important;border-color:var(--rule)!important;}
+html body .plan-note{background:none!important;border:0!important;padding:0 0 8px!important;box-shadow:none!important;color:var(--ink-soft);}html body .plan-note b{color:var(--ink)!important;}
+
+/* 每日頁首：圖再小一點，車程和住宿一開就看得到 */
+.pg-top{grid-template-columns:33% minmax(0,1fr);gap:16px;margin:10px 0 0 -6px;}
+html body .pg .pg-facts{margin-top:14px;}
+.pg-facts>div,html body .pg .stay-quick-top{grid-template-columns:24px 34px minmax(0,1fr);}
+html body .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:24px 34px minmax(0,1fr) auto;}
+.pg-facts>div>.ic,.stay-quick-icon .ic{width:22px;height:22px;color:var(--brown);}
+html body .pg .stay-quick-icon{width:24px!important;display:flex;}
+html body .pg .stay-quick-amen{margin-left:32px!important;}
+html body .pg .stay-quick-card{margin-top:6px!important;}
+html body .nz-backup{margin-top:16px!important;color:var(--ink);background:var(--lake-soft);border-radius:14px;}
+html body .nz-backup summary{min-height:48px;font-size:16.5px;}html body .nz-backup summary .ic{width:22px;height:22px;color:var(--lake);}
+html body .nz-backup p,html body .nz-backup small,html body .nz-backup em{color:var(--ink-soft)!important;}
+html body #dayTools{margin-top:22px!important;}
+html body #dayTools .day-tool.active{background:#EBC477!important;}
+html body .guide-card{padding:16px 0!important;}
+html body .guide-card .chevron::after{color:var(--lake);}
+html body .day-review{margin:44px 0 0!important;padding:24px 18px!important;background:var(--card)!important;border:1px solid #EFE6D8!important;border-radius:18px!important;box-shadow:0 12px 28px -22px rgba(74,48,28,.5)!important;}
+html body .day-review .ng-deco-review{opacity:.75;}
+/* 時間軸 */
+.tl{margin:4px 0 26px;padding:18px;background:var(--card);border:1px solid #EFE6D8;border-radius:18px;box-shadow:0 12px 28px -22px rgba(74,48,28,.5);}
+.tl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:10px;}
+.tl-head h3{margin:0;font-size:19px;}html body #dayContent .tl-head small{color:var(--ink-soft);font-size:14px!important;}
+.tl-head button{margin-left:auto;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:none;color:var(--lake);font:inherit;}
+body.mode-travel .tl-head .edit-only{display:none;}
+.tl ol{margin:0;padding:0;list-style:none;}
+.tl li{position:relative;display:grid;grid-template-columns:50px 24px minmax(0,1fr);gap:10px;padding:7px 0;align-items:start;}
+.tl li:not(:last-child)::before{content:"";position:absolute;left:71.500px;top:32px;bottom:-6px;border-left:1.500px solid var(--rule);}
+.tl time{font-size:17px;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums;}
+.tl li>.ic{width:22px;height:22px;margin:2px 1px;color:#9A7A52;}
+.tl .tl-go>.ic,.tl .tl-fly>.ic{color:var(--lake);}.tl .tl-in>.ic{color:var(--brown);}
+.tl b{display:block;font-weight:400;font-size:17px;line-height:1.5;}
+.tl .tl-go b,.tl .tl-fly b{color:var(--lake);font-weight:700;}
+html body #dayContent .tl li small{display:block;color:var(--ink-soft);font-size:14.5px!important;line-height:1.5;}
+
+/* 日期列：兩側淡出＋箭頭 */
+.ds-more{position:sticky;z-index:5;flex:0 0 0;width:0;height:46px;padding:0;border:0;background:none;color:var(--lake);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;}
+.ds-more.r{right:0;}.ds-more.l{left:0;order:-1;}
+.ds-more .ic{position:absolute;top:0;width:44px;height:48px;padding:12px 8px;box-sizing:border-box;}
+.ds-more.r .ic{right:-10px;background:linear-gradient(90deg,transparent,var(--paper) 45%);}.ds-more.l .ic{left:-10px;background:linear-gradient(270deg,transparent,var(--paper) 45%);}
+#dayScroll.more-l .ds-more.l,#dayScroll.more-r .ds-more.r{opacity:1;pointer-events:auto;}
+
+/* 底部導覽 */
+html body .bottom-nav{border-top:1px solid var(--rule)!important;}
+html body .bottom-nav .nav-btn,html body .bottom-nav .nav-btn.active{min-height:56px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-soft)!important;}
+html body .bottom-nav .nav-btn>.ic{width:26px;height:26px;}
+html body .bottom-nav .nav-btn.active,html body .bottom-nav .nav-btn.active .lb{color:var(--lake)!important;background:none!important;}
+html body .bottom-nav .nav-btn.active .lb{font-weight:700!important;}
+html body .view{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;}
+
+/* 搜尋 */
+html body .ng-search{color:var(--ink-soft);}html body .ng-search .ic{width:22px;height:22px;}
+.gs-filter{display:flex;gap:8px;margin:12px 0 2px;overflow-x:auto;scrollbar-width:none;}.gs-filter::-webkit-scrollbar{display:none;}
+.gs-filter i{flex:none;width:1px;margin:8px 2px;background:var(--rule);}
+.gs-filter button{flex:none;min-height:44px;padding:0 13px;border:1px solid var(--rule);border-radius:12px;background:none;color:var(--ink-soft);font:inherit;font-size:15.500px;cursor:pointer;}
+.gs-filter button.on{background:var(--lake);border-color:var(--lake);color:#fff;}
+html body .global-search-results{max-height:min(60vh,520px);padding:8px 14px;border-radius:14px;}
+.gs-count{margin:6px 0 2px;font-size:14.500px;color:var(--ink-soft);}
+html body .search-result-item{grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:10px 0;border-radius:0;border-bottom:1px solid var(--rule);}
+html body .search-result-item:last-child{border-bottom:0;}
+.search-result-item>.ic{width:22px;height:22px;color:var(--brown);}
+html body .search-result-copy strong{font-size:16.500px;font-weight:400;}html body .search-result-copy small{font-size:14.500px;white-space:normal;}
+.search-result-item mark{background:var(--gold-soft);color:inherit;}
+.gs-book{font-style:normal;font-size:14px;color:var(--brown);}.gs-book.booked{color:var(--lake);font-weight:700;}
+html body .search-empty{font-size:16px;padding:16px;}
+
+/* 天氣 */
+.ap-row{padding:14px 0;border-bottom:1px solid var(--rule);}
+.ap-row:last-child{border-bottom:0;}
+.ap-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;}
+.ap-top b{font-weight:400;font-size:17.500px;line-height:1.4;}
+.ap-t{flex:none;font-size:20px;color:var(--ink-soft);}.ap-t strong{font-size:26px;color:var(--brown);}.ap-t i{font-style:normal;color:var(--rule);}
+.ap-meta{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0;font-size:15px;color:var(--ink-soft);}.ap-meta span{display:inline-flex;align-items:center;gap:5px;}
+.ap-wear{margin:2px 0;font-size:16px;}
+.ap-row small{font-size:14px;color:var(--ink-soft);}
+html body .dw2-wear{background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:0 0 14px!important;}
+.dw2-wear-ic .ic{width:24px;height:24px;color:var(--brown);}
+.lw-box{margin:16px 0 8px;padding:0 16px;border:1px solid var(--rule);border-radius:14px;}
+.lw-box summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:14px 0;cursor:pointer;}.lw-box summary b{font-weight:400;font-size:17px;}.lw-box summary small{color:var(--ink-soft);}
+.lw-row{padding:10px 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:16px;}
+.wx-ic{display:inline-flex!important;width:auto!important;height:auto!important;background:none!important;color:var(--brown);}.wx-ic .ic{width:26px;height:26px;}
+html body .dp-btn{background:var(--lake)!important;color:#fff!important;border-radius:12px!important;font-weight:400!important;}
+/* 交通 */
+html body .tp-live{background:none!important;border:0!important;padding:0!important;}
+html body .tp-live-btn{border-radius:12px!important;font-weight:400!important;color:var(--lake)!important;background:var(--card)!important;border:1px solid var(--rule)!important;gap:8px;}
+html body .transport-alert{background:var(--gold-soft)!important;border:0!important;color:var(--ink)!important;border-radius:14px!important;}
+html body .transport-meta b,html body .transport-meta span{background:none!important;color:var(--ink-soft)!important;font-weight:400!important;padding:0!important;}
+html body .transport-step-no{background:var(--lake)!important;color:#fff!important;}
+html body .tp-go a{border-radius:12px!important;}
+.sheet-head b .ic,.sheet h4 .ic{color:var(--brown);}
+html body .sheet .sheet-btn.primary{background:var(--lake)!important;}
+
+/* 放大字體：由版面自己長高，不靠擠在同一行 */
+html body.large-text .pg-top{grid-template-columns:30% minmax(0,1fr);gap:12px;}
+html body.large-text .pg-title{font-size:min(8vw,32px)!important;}
+html body.large-text .pg-facts>div,html body.large-text .pg .stay-quick-top,html body.large-text .pg .stay-quick-top:has(.stay-quick-btns){grid-template-columns:24px 44px minmax(0,1fr);}
+html body.large-text .pg .stay-quick-btns{grid-column:3;}
+html body.large-text #dayTools{grid-template-columns:repeat(6,minmax(0,1fr))!important;row-gap:5px!important;}
+html body.large-text #dayTools .day-tool{grid-column:span 2;font-size:16px!important;border-radius:10px!important;min-height:46px;}
+html body.large-text #dayTools{border-bottom:0!important;padding:0 18px!important;}
+html body.large-text #dayTools .day-tool:nth-child(n+4){grid-column:span 3;}
+html body.large-text .guide-card .guide-header,html body.large-text .guide-card:nth-of-type(even) .guide-header{grid-template-columns:34% minmax(0,1fr)!important;}
+html body.large-text .guide-card:nth-of-type(even) .gh-thumb{order:0;}
+html body.large-text .guide-card .gh-thumb{height:104px!important;}
+html body.large-text .guide-card:nth-of-type(even) .guide-header>.mark-star,html body.large-text .guide-card:nth-of-type(even) .guide-header>.mark-star.on-cover{right:-12px!important;}
+html body.large-text .spots-pane .guide-card::before{display:none;}
+html body.large-text .guide-card.open>.guide-header{grid-template-columns:56px minmax(0,1fr) auto!important;}
+html body.large-text .tl li{grid-template-columns:52px minmax(0,1fr);gap:2px 10px;padding:9px 0;}
+html body.large-text .tl li>.ic,html body.large-text .tl li::before{display:none;}
+html body.large-text .voucher-card{grid-template-columns:minmax(0,1fr);}
+html body.large-text .voucher-actions{flex-direction:row;justify-content:flex-start;padding-left:38px;}
+html body.large-text .flight-row{flex-wrap:wrap;}
+html body.large-text .ap-top{flex-wrap:wrap;gap:0 14px;}
+html body.large-text .search-result-item{grid-template-columns:22px minmax(0,1fr);}html body.large-text .gs-book{grid-column:2;}
+html body.large-text .road-stop,html body.large-text .road-stop.r{grid-template-columns:40% minmax(0,1fr);}
+html body.large-text .road-stop.r{grid-template-columns:minmax(0,1fr) 40%;}
+html body.large-text .bottom-nav .nav-btn .lb{font-size:16px!important;}
+html body.large-text .view{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important;}
+html body.large-text .weather-error{flex-wrap:wrap;}
+html body.large-text .transport-compact-title{min-width:0;}
+@media(prefers-reduced-motion:reduce){.cs-chev,.ds-more{transition:none;}}
+/* nz18 細修 */
+html body .page-title{justify-content:flex-start!important;text-align:left!important;}
+html body .view .plan-note{text-align:left!important;}
+html body .view .section-card .checklist-group-head{border:0!important;border-radius:0!important;}
+html body .view .section-card :is(.live-link,.weather-error){margin:0!important;padding:12px 0!important;background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;}
+html body .view .section-card .live-link>a,html body .view .section-card .live-link>div:first-child{border:0!important;padding:0!important;}
+html body .weather-error{font-size:15.5px;}html body .weather-error button{min-height:44px;background:none;border:1px solid var(--rule);border-radius:12px;font-weight:400;font-size:14.5px;}
+html body .live-link small,html body .live-rule small{font-size:15px!important;}html body .live-link strong,html body .live-rule strong{font-size:16px!important;color:var(--ink)!important;font-weight:400!important;}
+html body .voucher-section .voucher-card,html body .voucher-section .voucher-card.is-confirmed{grid-template-columns:minmax(0,1fr) auto!important;padding:14px 0!important;border-radius:0!important;}
+html body .voucher-section .voucher-actions{flex-direction:column!important;align-items:flex-end!important;width:auto!important;padding:0!important;gap:2px!important;}
+html body #dayTools .day-tool{flex:1 0 auto!important;padding-left:5px!important;padding-right:5px!important;letter-spacing:.02em!important;}
+.gs-filter{gap:6px;overflow:visible;}.gs-filter button{flex:1 1 0;min-width:0;padding:0;white-space:nowrap;}.gs-filter i{margin:8px 0;}
+html body.large-text .voucher-section .voucher-card,html body.large-text .voucher-section .voucher-card.is-confirmed{grid-template-columns:minmax(0,1fr)!important;}
+html body.large-text .voucher-section .voucher-actions{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;padding-left:38px!important;}
+html body.large-text .compact-section-summary h3,html body.large-text .todo-sum b,html body.large-text .view .section-card>h3,html body.large-text .page-title{font-size:18.5px!important;text-wrap:wrap;}
+html body.large-text .compact-section-summary .sub,html body.large-text .todo-sum small{text-wrap:wrap!important;font-size:14.5px!important;}
+html body.large-text #routeGmapLink{font-size:15px!important;letter-spacing:0;}
+html body.large-text .gs-filter{gap:4px;}html body.large-text .gs-filter button{font-size:14.5px;}
+@media(max-width:375px){.stops button{grid-template-columns:96px minmax(0,1fr);gap:14px;}.stops img{width:96px;height:96px;}.stops li+li::before{left:48px;}}
+html body .stops b{font-size:20px;}
+html body.large-text .stops button{grid-template-columns:76px minmax(0,1fr);}html body.large-text .stops img{width:76px;height:76px;}html body.large-text .stops li+li::before{left:38px;}
+html body.large-text .stops b{font-size:18px;}html body.large-text .stops b small{display:block;margin:0;}
+html body.large-text #routeGmapLink{padding:8px 6px!important;white-space:normal;}
+html body.large-text .map-wrap{padding:20px 14px!important;}
+html body #dayTools{grid-template-columns:1fr 1.5fr 1fr 1.25fr 1.25fr!important;}
+html body.large-text #dayTools{grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+html body .live-link *{border-bottom:0!important;}
+html body.large-text .ng-search input{font-size:15px!important;}
+html body.large-text .compact-section-summary h3{font-size:17px!important;letter-spacing:0!important;}
+html body.large-text .voucher-section .voucher-actions{flex-wrap:nowrap!important;}html body.large-text .voucher-section .voucher-actions>*{width:auto!important;flex:none!important;}
+html body .family-check-button{background:none!important;border:1.5px solid var(--lake)!important;color:var(--lake)!important;box-shadow:none!important;}
+html body.large-text .stops b{letter-spacing:0;}
+html body.large-text .ng-search{padding-left:0!important;padding-right:0!important;gap:8px!important;}
+html body.large-text .ng-search input{letter-spacing:0!important;flex:1;}
+html body.large-text .st-when i{margin:0 0 0 8px;}
+html body.large-text .voucher-section .voucher-upload{white-space:nowrap;font-size:14px!important;letter-spacing:0;}
+html body.large-text .voucher-section .voucher-actions{padding-left:0!important;}
+@media(max-width:340px){html body.large-text .stops b{font-size:16px;}html body.large-text .st-when i{display:block;margin:0;}html body.large-text .stops button{gap:10px;}}
+.desktop-workbench .gs-filter{flex-wrap:wrap;}.desktop-workbench .gs-filter button{flex:1 1 28%;}.desktop-workbench .gs-filter i{display:none;}
+.ng-search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.7;}
+@media(max-width:340px){html body.large-text .road-txt em{white-space:normal;font-size:14px;}}
