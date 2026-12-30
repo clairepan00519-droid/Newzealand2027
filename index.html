@@ -17,8 +17,8 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz26">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz26">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz27">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz27">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -34,9 +34,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz26">
-<link rel="stylesheet" href="book.css?v=nz26">
-<link rel="stylesheet" href="splash.css?v=nz26">
+<link rel="stylesheet" href="style.css?v=nz27">
+<link rel="stylesheet" href="book.css?v=nz27">
+<link rel="stylesheet" href="splash.css?v=nz27">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -52,7 +52,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz26"></script>
+<script src="splash.js?v=nz27"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -93,7 +93,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="header-top">
       <button type="button" class="hd-ctx" id="hdCtx" aria-label="日期與住宿地"></button>
       <div class="header-status">
-        <div class="net-status" id="netStatus"><span class="net-dot online"></span><span class="net-txt">線上</span></div>
+        <div class="net-status" id="netStatus" onclick="openToolsSheet();document.getElementById('offlineSec').scrollIntoView({block:'center'})"><span class="net-dot online"></span><span class="net-txt">線上</span></div>
         <div class="cloud-sync-status" id="cloudSyncStatus">同步中</div>
       </div>
       <div class="header-tools">
@@ -147,12 +147,12 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="section-card">
       <h3><i data-ic="plane"></i> 飛航與主要交通</h3>
       <div id="flightList"></div>
-      <div class="source-note">※ 都是當地時間。點航班可以看完整資料；兩段國內線的班號和時間也在這裡填。</div>
+      <div class="source-note">※ 都是當地時間。點航班可以看完整資料。</div>
     </div>
 
     <!-- Docs -->
     <details class="section-card compact-section voucher-section">
-      <summary class="compact-section-summary"><i data-ic="card"></i><div><h3>行程票券與住宿總匯</h3><div class="sub">點一下看資料，或補上飯店、班號</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
+      <summary class="compact-section-summary"><i data-ic="card"></i><div><h3>行程票券與住宿總匯</h3><div class="sub">點一下看資料；要補飯店、班號請先進編輯模式</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
       <div class="compact-section-body"><div id="docsListWrap" class="voucher-list"></div></div>
     </details>
 
@@ -204,6 +204,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       <div id="todoListWrap"></div>
     </details>
 
+    <section class="section-card emg" id="emergency"><h3><i data-ic="phone"></i> 緊急聯絡</h3><div id="emergencyList"></div></section>
+
     <div class="section-card">
       <h3><i data-ic="suitcase"></i> 行李打包清單</h3>
       <div class="sub">先按最上面的「可以勾」，再點一下就能勾選。</div>
@@ -226,6 +228,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
   <!-- ================= WEATHER VIEW ================= -->
   <div class="view" id="view-weather">
+    <div class="section-card wx-day" id="wxDay"></div>
     <div class="section-card">
       <h3><i data-ic="leaf"></i> 四月平均天氣</h3>
       <div class="sub">出發前先看這裡。白天最高／清晨最低，1991–2020 年 30 年平均。</div>
@@ -244,7 +247,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     </details>
     <div class="section-card">
       <h3><i data-ic="leaf"></i> 秋色與我的地圖</h3>
-      <div class="sub">每年變色的時間不同，出發前再看一次。也可以上傳自己的秋色圖或地圖，點圖即可放大。</div>
+      <div class="sub">每年變色的時間不同，出發前再看一次。點圖可以放大。</div>
       <div class="foliage-links">
         <a href="https://arrowtownautumnfestival.co.nz/" target="_blank" rel="noopener">箭鎮秋天節官網</a>
         <a href="https://www.arrowtown.com/" target="_blank" rel="noopener">箭鎮官方旅遊網</a>
@@ -253,7 +256,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
         <a href="https://www.journeys.nzta.govt.nz/" target="_blank" rel="noopener">NZTA 即時路況</a>
       </div>
       <div id="foliageMapGallery" class="foliage-map-gallery"></div>
-      <button class="foliage-upload-btn" onclick="document.getElementById('foliageMapFile').click()"><i data-ic="camera"></i> 上傳秋色圖／地圖</button>
+      <button class="foliage-upload-btn edit-only" onclick="document.getElementById('foliageMapFile').click()"><i data-ic="camera"></i> 上傳秋色圖／地圖</button>
       <input type="file" id="foliageMapFile" accept="image/*" multiple style="display:none" onchange="handleFoliageMapUpload(event)">
     </div>
     <div class="section-card">
@@ -344,14 +347,14 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz26"></script>
-<script src="storage.js?v=nz26"></script>
-<script src="story.js?v=nz26"></script>
-<script src="icons.js?v=nz26"></script>
-<script src="pages.js?v=nz26"></script>
-<script src="photos.js?v=nz26"></script><script src="plan.js?v=nz26"></script>
-<script src="daymap.js?v=nz26"></script>
-<script src="app.js?v=nz26"></script>
+<script src="config.js?v=nz27"></script>
+<script src="storage.js?v=nz27"></script>
+<script src="story.js?v=nz27"></script>
+<script src="icons.js?v=nz27"></script>
+<script src="pages.js?v=nz27"></script>
+<script src="photos.js?v=nz27"></script><script src="plan.js?v=nz27"></script>
+<script src="daymap.js?v=nz27"></script>
+<script src="app.js?v=nz27"></script>
 
 
 

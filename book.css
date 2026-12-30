@@ -803,3 +803,54 @@ html body #formModal .spot-edit-modal-head{top:-18px;}
 html body .spot-edit-field>span{font-size:15px!important;}
 .fest-pic{display:block;width:100%;margin-top:10px;border-radius:14px;}
 .ph-by a{display:inline-block;min-height:44px;}
+
+/* ===== nz27 ===== */
+.tl-op{display:inline-block;margin-right:7px;padding:0 9px;border:1px solid var(--gold);border-radius:999px;color:var(--brown);font-style:normal;font-size:14px;font-weight:400;line-height:1.6;vertical-align:1px;}
+.tl-op.fly{border-color:var(--lake);color:var(--lake);}
+.tl .tl-opt b{color:var(--ink-soft);}.tl .tl-opt>.ic{opacity:.5;}
+.tl b .bk-chip{margin-left:8px;}
+.sp-when .tl-op{margin-right:0;}
+html body .pg .must .stay-quick-copy .stay-addr{display:block;margin:2px 0 4px;white-space:normal!important;line-height:1.55!important;}
+html body .must .stay-quick-top,html body .must .stay-quick-top:has(.stay-quick-btns){align-items:start!important;}
+html body .must .stay-quick-icon,html body .pg .must .stay-quick-copy>small{padding-top:8px!important;}
+body.mode-travel :is(.btn-note-toggle,.custom-info-add){display:none!important;}
+.mu-meal .mu-then i{display:block;font-style:normal;}
+.mu-link{display:inline-flex;align-items:center;min-height:48px;padding:0 4px 0 0;color:var(--lake);font-size:16px;text-underline-offset:4px;}
+.bk-see{min-height:48px;padding:0 16px;border:1px solid var(--lake);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:16px;cursor:pointer;}
+a.bk-shot{display:inline-flex;align-items:center;gap:6px;min-height:48px;margin:6px 10px 0 0;padding:0 16px;border:1px solid var(--lake);border-radius:12px;color:var(--lake);font-size:16px;text-decoration:none;}
+.rv-as{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;color:var(--ink-soft);}.rv-as button{min-height:48px;padding:0 12px;border:0;background:none;color:var(--lake);font:inherit;text-decoration:underline;}
+.off-list p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink-soft);}.off-list b{display:block;color:var(--ink);}
+#netStatus{cursor:pointer;}
+/* 緊急聯絡 */
+.emg a{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;}.emg a:last-child{border:0;}
+.emg a>.ic{flex:none;width:24px;height:24px;color:var(--brown);}.emg b{font-size:20px;margin-right:10px;color:var(--lake);white-space:nowrap;}.emg strong{font-weight:400;font-size:16.5px;}.emg small{display:block;color:var(--ink-soft);}
+/* 頂端搜尋 */
+.sheet.ss{height:86vh;}html body.large-text .sheet.ss{height:auto;min-height:60%;max-height:100%;}html body .sheet.ss .global-search-results{max-height:none;box-shadow:none;border:0;padding:0;}
+.sheet.ss .ng-search{margin:0 0 6px;}
+/* 天氣：跟著當天 */
+.wx-nav{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;margin-bottom:8px;text-align:center;}
+.wx-nav button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rule);border-radius:14px;background:none;color:var(--lake);cursor:pointer;}.wx-nav button:disabled{opacity:.3;}
+.wx-nav button .ic{width:24px;height:24px;}
+html body .wx-day .wx-nav h3{display:block!important;margin:0!important;}.wx-nav h3 b,.wx-nav h3 span{display:block;}.wx-nav h3 span{font-size:16px;font-weight:400;color:var(--ink-soft);}
+/* 比較好按：日期箭頭、導航、收藏都至少 48 */
+.ds-more{flex:0 0 48px;width:48px;height:56px;}.ds-more.r{margin-left:-48px;}.ds-more.l{margin-right:-54px;}
+.ds-more .ic{width:48px;padding:15px 11px;}.ds-more .ic{width:64px;padding-inline:19px;}.ds-more.r .ic{right:-18px;background:linear-gradient(90deg,transparent,var(--paper) 35%);}.ds-more.l .ic{left:-18px;background:linear-gradient(270deg,transparent,var(--paper) 35%);}
+html body :is(.sp-nav,.sp-acts .sp-nav,.dx .sp-nav,.cands .sp-nav,.dm-list .sp-nav,.near a){min-height:48px!important;min-width:48px;padding:0 12px!important;margin-left:0;border:1px solid var(--rule);border-radius:12px;box-sizing:border-box;}
+html body .near a{display:inline-flex;align-items:center;}
+html body .stay-quick-nav{min-height:48px!important;}
+html body .mark-star{min-width:50px!important;min-height:50px!important;}
+/* 視窗：只有中間捲動，按鈕固定在下面，不會蓋住內容 */
+html body .spot-edit-modal-card{display:flex;flex-direction:column;max-height:88vh;max-height:88dvh;overflow:hidden!important;}
+html body .spot-edit-modal-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:6px;}
+html body .spot-edit-modal-card>:not(.spot-edit-modal-body){flex:none;}
+html body #formModal .spot-edit-modal-head,html body #formModal .spot-edit-modal-actions,html body .spot-edit-modal-head{position:static;margin-bottom:0;}
+html body .spot-edit-modal .spot-edit-modal-actions{margin:0 -18px -18px;padding:12px 18px 16px;background:var(--card);border-top:1px solid var(--rule);}
+html body .spot-edit-modal-actions button{min-height:50px;}
+html body.large-text .spot-edit-modal-card{max-height:calc(88vh / 1.2);max-height:calc(88dvh / 1.2);}
+html body .nz-bk-item a{min-height:48px!important;display:inline-flex;align-items:center;}
+.bk-edit{font-size:15.5px!important;}
+/* 大字：分頁籤跟平常一樣排成一列，不折成兩排 */
+html body.large-text #dayTools{display:flex!important;gap:4px!important;padding:0 10px!important;}
+html body.large-text #dayTools .day-tool,html body.large-text #dayTools .day-tool:nth-child(n+4){flex:1 1 auto;grid-column:auto;min-width:0;padding:0 3px!important;font-size:15px!important;letter-spacing:0!important;white-space:nowrap;}
+@media(max-width:340px){html body.large-text #dayTools{padding:0 5px!important;gap:3px!important;}html body.large-text #dayTools .day-tool{font-size:13px!important;padding:0 1px!important;}}
+html body #dayContent .mu-row p{word-break:normal!important;overflow-wrap:break-word;}

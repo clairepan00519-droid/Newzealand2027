@@ -8,8 +8,8 @@
    時間照機票；國內線的班號和時間由家人在網站上填，填了之後每日時間、交通、總覽一起變。 */
 const FLIGHT_BASE={
   '去程 台北 → 奧克蘭 JX183':{day:'4/4',no:'JX183',dep:'4/4（日）20:50',arr:'4/5（一）16:10',tdep:'桃園機場 第一航廈',tarr:'奧克蘭機場 國際航廈',via:'雪梨 4/5 08:10–11:05，不能走出機場'},
-  '國內線 奧克蘭 → 基督城':{day:'4/5',dom:1,no:'',dep:'',arr:'',tdep:'奧克蘭機場 國內航廈',tarr:'基督城機場（只有一棟航廈）',date:'4/5（一）',plan:'19:00 以後起飛'},
-  '國內線 皇后鎮 → 奧克蘭':{day:'4/17',dom:1,no:'',dep:'',arr:'',tdep:'皇后鎮機場（只有一棟航廈）',tarr:'奧克蘭機場 國內航廈',date:'4/17（六）',plan:'12:00 前起飛'},
+  '國內線 奧克蘭 → 基督城':{day:'4/5',dom:1,no:'NZ569',dep:'20:00',arr:'21:25',tdep:'奧克蘭機場 國內航廈',tarr:'基督城機場（只有一棟航廈）',date:'4/5（一）',plan:'20:00 起飛'},
+  '國內線 皇后鎮 → 奧克蘭':{day:'4/17',dom:1,no:'',dep:'12:15',arr:'14:05',tdep:'皇后鎮機場（只有一棟航廈）',tarr:'奧克蘭機場 國內航廈',date:'4/17（六）',plan:'12:15 起飛'},
   '回程 奧克蘭 → 台北 JX184':{day:'4/17',no:'JX184',dep:'4/17（六）17:30',arr:'4/18（日）04:15',tdep:'奧克蘭機場 國際航廈',tarr:'桃園機場 第一航廈',via:'雪梨 4/17 19:05–20:35'}
 };
 const FLIGHT_FIELDS=['no','dep','arr','tdep','tarr'];
@@ -18,7 +18,7 @@ function flightDoc(re){return docsData.find(d=>FLIGHT_BASE[d.t]&&re.test(d.t))||
 const hhmm=s=>(String(s||'').match(/(\d{1,2}:\d{2})(?!.*\d{1,2}:\d{2})/)||[])[1]?.padStart(5,'0')||'';
 function flightRowsHTML(d){
   const f=flightInfo(d),row=(k,v,miss)=>`<div class="flight-row"><span>${k}</span><span${v?'':' class="is-miss"'}>${escHtml(v||miss)}</span></div>`;
-  return row('航班',f.no?(f.dom?f.no:`星宇 ${f.no}`):'','班號待填')+row('起飛',f.dep?(f.dom?`${f.date} ${f.dep}`:f.dep):'',`${f.date}・時間待填`)+(f.tdep?row('出發航廈',f.tdep):'')+(f.via?row('中途停留',f.via):'')+row('抵達',f.arr?(f.dom?`${f.date} ${f.arr}`:f.arr):'','時間待填')+(f.tarr?row('抵達航廈',f.tarr):'');
+  return row('航班',f.no?(f.dom?f.no:`星宇 ${f.no}`):'','班號待確認，看訂票信')+row('起飛',f.dep?(f.dom?`${f.date} ${f.dep}`:f.dep):'',`${f.date}・時間待填`)+(f.tdep?row('出發航廈',f.tdep):'')+(f.via?row('中途停留',f.via):'')+row('抵達',f.arr?(f.dom?`${f.date} ${f.arr}`:f.arr):'','時間待填')+(f.tarr?row('抵達航廈',f.tarr):'');
 }
 function renderFlights(){
   const el=document.getElementById('flightList');if(!el)return;
@@ -76,7 +76,7 @@ function bookingList(){
     const f=flightInfo(d),st=f?null:stayInfo(d);
     const m=!f&&!st&&String(d.s||'').match(/(\d{1,2}\/\d{1,2})/);
     const day=f?planDays().find(x=>days[x].date===f.day):st?+st.key.match(/\d+/)[0]:m?planDays().find(x=>days[x].date===m[1]):null;
-    const sub=f?[f.no||'班號待填',f.dep?`${f.dom?f.date+' ':''}${f.dep} 起飛`:`${f.date}・${f.plan}`].join('・'):st?[d.s,st.name].filter(Boolean).join('・'):d.s;
+    const sub=f?[f.no||'班號待確認，看訂票信',f.dep?`${f.dom?f.date+' ':''}${f.dep} 起飛`:`${f.date}・${f.plan}`].join('・'):st?[d.s,st.name].filter(Boolean).join('・'):d.s;
     out.push({id:'doc:'+i,kind:f?'flight':st?'stay':/租車/.test(d.t)?'car':'other',icon:f?'plane':st?'bed':'key',title:st&&st.name?st.name:d.t.replace(/（.*優先）/,''),sub,booked:!!d.confirmed,day:day??null,pri:BOOK_FIRST.findIndex(r=>r.test(d.t))});
   });
   const keys=new Set([...Object.keys(SPOT_BOOK).filter(spotShown),...Object.keys(marksStore).filter(k=>marksStore[k].status&&!docForKey(k))]);
@@ -92,7 +92,7 @@ function bookingList(){
 }
 const bkChip=on=>`<em class="bk-chip ${on?'booked':'todo'}">${on?'已訂':'未訂'}</em>`;
 function bkRowHTML(b){
-  return `<div class="bk-row"><button type="button" class="bk-main" onclick="openBooking('${jsQuote(b.id)}')">${ic(b.icon)}<span><b>${escHtml(b.title)}</b>${bkChip(b.booked)}<small>${escHtml(b.sub)}</small></span></button><button type="button" class="bk-set" onclick="setBooking('${jsQuote(b.id)}',${!b.booked})">${b.booked?'改回未訂':'標成已訂'}</button></div>`;
+  return `<div class="bk-row"><button type="button" class="bk-main" onclick="openBooking('${jsQuote(b.id)}')">${ic(b.icon)}<span><b>${escHtml(b.title)}</b>${bkChip(b.booked)}<small>${escHtml(b.sub)}</small></span></button><button type="button" class="bk-set edit-only" onclick="setBooking('${jsQuote(b.id)}',${!b.booked})">${b.booked?'改回未訂':'標成已訂'}</button></div>`;
 }
 let _bkAll=false;
 function bookCardHTML(where){
@@ -113,14 +113,38 @@ function refreshBookings(){
   const p=document.querySelector('#formModal .mk-tab.on');if(p)openMarksPanel(p.dataset.tab);
 }
 function setBooking(id,on){
+  if(currentUiMode()!=='edit')return;
   const doc=id.match(/^doc:(\d+)$/),key=id.replace(/^spot:/,'');
   let undo,name;
   if(doc){const d=docsData[+doc[1]];if(!d)return;const old=!!d.confirmed;d.confirmed=!!on;persistDocs();name=d.t.replace(/（.*優先）/,'');undo=()=>{const x=docsData.find(y=>y.id===d.id&&y.t===d.t)||d;x.confirmed=old;persistDocs();refreshBookings();};}
   else{const old=marksFor(key).status||'';setMark(key,{status:on?'booked':'todo'});name=(SPOT_BOOK[key]||[markLabel(key)])[0];undo=()=>{setMark(key,{status:old});refreshBookings();};}
   refreshBookings();offerUndo(`「${name}」改成${on?'已訂':'未訂'}了`,undo);
 }
-/* 點一筆預約：看得到完整資料，也能直接填 */
+/* 住宿訂好、也填了名稱或地址，才給導航；沒訂的只寫「還沒訂」 */
+function stayReady(key){const d=docForKey(key);return d?!!d.confirmed&&!!(currentFieldValue(key,'mapQuery',null)||cleanStay(currentFieldValue(key,'name',null)||'')):true;}
+const CAR_FIELDS=[['co','租車公司','例：Apex、GO Rentals'],['pick','取車櫃檯（4/6 基督城機場）','例：入境大廳，或要搭接駁車'],['drop','還車櫃檯（4/17 皇后鎮機場）','例：航廈外停車場'],['tel','租車公司電話','訂車信上的號碼']];
+/* 只看模式：看資料，不能改。要改先按「進入編輯模式」並確認 */
+function showBooking(id){
+  const doc=id.match(/^doc:(\d+)$/),key=id.replace(/^spot:/,''),row=(k,v,miss)=>`<div class="flight-row"><span>${k}</span><span${v?'':' class="is-miss"'}>${escHtml(v||miss)}</span></div>`;
+  let title,html;
+  if(doc){
+    const d=docsData[+doc[1]];if(!d)return;const st=flightInfo(d)?null:stayInfo(d),sp=st&&spotByKey(st.key),car=/租車/.test(d.t);
+    title=d.t.replace(/（.*優先）/,'');
+    html=row('狀態',d.confirmed?'已訂':'','還沒訂')+(flightInfo(d)?flightRowsHTML(d):'')+(car?row('日期',d.s)+CAR_FIELDS.map(([k,l])=>row(l.replace(/（.*/,''),d[k],'還沒填')).join(''):'')
+      +(st?row('日期',d.s)+row('飯店',cleanStay(st.name),'還沒填')+row('地址',st.addr,'還沒填')+row('入住',st.cin&&st.cin+' 後','還沒填')+row('退房',st.cout&&st.cout+' 前','還沒填'):'')
+      +(d.note?row('備註',d.note):'')+(d.img?`<button type="button" class="bk-shot" onclick="openAttachModal('${escAttr(d.img)}')">${ic('image')} 看截圖</button>`:'')
+      +(st&&stayReady(st.key)?`<a class="bk-shot" href="${escAttr(navLink(stayNav({key:st.key,nav:st.name}),+st.key.match(/\d+/)[0],st.key))}" target="_blank" rel="noopener">${ic('pin')} 導航</a>`:'')+(sp&&!d.confirmed?candsHTML(sp,st.key):'');
+  }else{
+    const b=bookingList().find(x=>x.id===id),m=marksFor(key);title=b?b.title:markLabel(key);
+    html=row('狀態',bookingStatus(key)==='booked'?'已訂':'','還沒訂')+(b?row('說明',b.sub):'')+(m.remind?row('提醒',[m.remindDate,m.remind].filter(Boolean).join('　')):'')+(b&&b.tel?`<a class="bk-shot" href="tel:${escAttr(b.tel)}">${ic('phone')} 打電話</a>`:'');
+  }
+  openFormModal({title,fields:[{id:'v',type:'custom',label:'',html:`<div class="bk-info">${html}</div>`,noFocus:true}],saveText:'關閉',onSave:()=>true});
+  const a=document.querySelector('#formModal .spot-edit-modal-actions');a.insertAdjacentHTML('afterbegin',`<button type="button" class="spot-edit-reset bk-edit">${ic('edit')} 我要修改</button>`);
+  a.querySelector('.bk-edit').onclick=()=>{toggleUiMode();if(currentUiMode()==='edit')openBooking(id);};
+}
+/* 點一筆預約：只看模式看資料，編輯模式可以填 */
 function openBooking(id){
+  if(currentUiMode()!=='edit'){showBooking(id);return;}
   const doc=id.match(/^doc:(\d+)$/);
   if(!doc){editMarks(id.replace(/^spot:/,''));return;}
   const i=+doc[1],d=docsData[i];if(!d)return;
@@ -129,6 +153,7 @@ function openBooking(id){
   if(f&&f.dom)fields.push({id:'no',label:'航班號碼',value:f.no,placeholder:'例：NZ 開頭加數字'},{id:'dep',label:`起飛時間（${f.date}）`,value:f.dep,placeholder:'例：19:30'},{id:'arr',label:'抵達時間',value:f.arr,placeholder:'例：20:55'},{id:'tdep',label:'出發航廈',value:f.tdep},{id:'tarr',label:'抵達航廈',value:f.tarr});
   else if(f)fields.push({id:'x',type:'custom',label:'',html:`<div class="bk-info">${flightRowsHTML(d)}<p>時間照機票，都是當地時間。航廈出發前再看一次航空公司公告。</p></div>`});
   if(st)fields.push({id:'name',label:'飯店名稱',value:cleanStay(st.name),placeholder:'訂好後填，例：Four Peaks Motel'},{id:'addr',label:'地址（導航會用這個）',value:st.addr,placeholder:'門牌和路名'},{id:'cin',label:'最早入住時間',value:st.cin,placeholder:'例：15:00'},{id:'cout',label:'最晚退房時間',value:st.cout,placeholder:'例：10:00'});
+  if(/租車/.test(d.t))CAR_FIELDS.forEach(([k,l,p])=>fields.push({id:'c_'+k,label:l,value:d[k]||'',placeholder:p}));
   fields.push({id:'note',label:'備註（家人登入後都看得到）',type:'textarea',rows:2,value:d.note||''});
   const sp=st&&spotByKey(st.key);
   fields.push({id:'y',type:'custom',label:'',html:`<div class="bk-info">${d.img?`<button type="button" class="bk-shot" onclick="openAttachModal('${escAttr(d.img)}')">${ic('image')} 看截圖</button>`:''}${sp&&!st.name?candsHTML(sp,st.key):''}</div>`});
@@ -137,6 +162,7 @@ function openBooking(id){
     const ts={};for(const k of ['dep','arr','cin','cout'])if(k in v&&(ts[k]=time(v[k]))===null){alert('時間請寫成 15:00 這樣');return false;}
     const x=docsData.find(y=>y.t===d.t)||d;
     x.confirmed=v.ok==='1';if(v.note)x.note=v.note;else delete x.note;
+    if('c_co' in v)CAR_FIELDS.forEach(([k])=>{if(v['c_'+k])x[k]=v['c_'+k];else delete x[k];});
     if(B&&B.dom){const n={...v,...ts};FLIGHT_FIELDS.forEach(k=>{if(n[k]&&n[k]!==B[k])x[k]=n[k];else delete x[k];});}
     if(st){
       const old=st.name;
@@ -153,12 +179,31 @@ function mustGo(i){
   const r=rows[car>=0&&(go<0||car<go)?car:go>=0?go:0];if(!r)return null;
   return {t:r.t,x:r.x.replace(/^退房出發$/,'退房出發'),n:r.n,icon:{go:'car',fly:'plane',in:'bed',at:'clock'}[r.k],lb:r.k==='go'?'出發':r.k==='fly'?'航班':'最早'};
 }
+/* 下一餐：旅途當天看現在幾點，其他日子列出當天第一餐，後面的寫在下面 */
+function nextMeal(i){
+  const m=timelineRows(i).filter(isMeal),d=new Date(),now=i===tripTodayIndex()?d.getHours()*60+d.getMinutes()-30:-1;
+  const n=m.findIndex(r=>tlMin(r.t)>now);return n<0?{l:[],over:m.length>0}:{l:m.slice(n)};
+}
+const mealCut=x=>x.replace(/^(早餐|午餐|晚餐)：/,'$1　');
+function mealHTML(i){
+  const {l,over}=nextMeal(i),r=l[0],q=l.some(isDinner)&&MEAL_MAP[days[i].date];
+  return `<div class="mu-row mu-meal">${ic('food')}<small>下一餐</small><p>${r?`<b>${r.t}</b>${escHtml(mealCut(r.x))}${r.n?`<span>${escHtml(r.n)}</span>`:''}${l.length>1?`<span class="mu-then">之後　${l.slice(1).map(x=>`<i>${x.t} ${escHtml(mealCut(x.x))}</i>`).join('')}</span>`:''}${q?`<a class="mu-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">看晚餐店家的營業時間</a>`:''}`:over?'今天的三餐都吃完了':'回到台灣再吃'}</p></div>`;
+}
+/* 取車、還車那天：公司和櫃檯 */
+function carHTML(i){
+  const back=days[i].date==='4/17';if(!back&&days[i].date!=='4/6')return '';
+  const n=docsData.findIndex(d=>/租車/.test(d.t)),d=docsData[n];if(!d)return '';
+  const row=timelineRows(i).find(r=>back?/還車/.test(r.x):/取車/.test(r.x));
+  return `<div class="mu-row mu-bk">${ic('key')}<small>${back?'還車':'取車'}</small><div><button type="button" onclick="openBooking('doc:${n}')"><span><b>${row?row.t+'　':''}${escHtml(d.co||'租車公司還沒填')}</b>${bkChip(d.confirmed)}<small>櫃檯：${escHtml(d[back?'drop':'pick']||`${back?'皇后鎮':'基督城'}機場，位置等訂車後填`)}</small><small>${back?'先加滿油，還車後再進航廈':'帶駕照正本、國際駕照；檢查車況、拍照'}</small></span></button></div></div>`;
+}
 function mustHTML(i,stayHTML){
-  const g=mustGo(i),l=bookingList().filter(b=>(b.day===i||b.kind==='car'&&days[i].date==='4/17')&&b.kind!=='stay');
+  const g=mustGo(i),l=bookingList().filter(b=>b.day===i&&b.kind!=='stay'&&b.kind!=='car');
   return `<section class="must"><h3>今日必備</h3>
-    ${g?`<div class="mu-row">${ic(g.icon)}<small>${g.lb}</small><p><b>${g.t}</b>${escHtml(g.x)}${g.n?`<span>${escHtml(g.n)}</span>`:''}</p></div>`:''}
+    <div class="mu-row">${ic(g?g.icon:'clock')}<small>最早</small><p>${g?`<b>${g.t}</b>${escHtml(g.x)}${g.n?`<span>${escHtml(g.n)}</span>`:''}`:'今天沒有排時間'}</p></div>
     ${stayHTML}
-    ${l.length?`<div class="mu-row mu-bk">${ic('bell')}<small>預約</small><div>${l.map(b=>`<button type="button" onclick="openBooking('${jsQuote(b.id)}')"><span><b>${escHtml(b.title.replace(/（.*取.*還）/,days[i].date==='4/17'?'還車':'取車').replace(/ JX\d+$/,''))}</b>${bkChip(b.booked)}<small>${escHtml(b.kind==='car'?(days[i].date==='4/17'?'皇后鎮機場還車，先加滿油':'基督城機場取車，檢查車況、拍照'):b.sub.replace(/\d+\/\d+（.）・?/,''))}</small></span></button>`).join('')}</div></div>`:`<div class="mu-row">${ic('bell')}<small>預約</small><p>今天沒有要預約的</p></div>`}
+    ${mealHTML(i)}
+    ${carHTML(i)}
+    ${l.length?`<div class="mu-row mu-bk">${ic('bell')}<small>預約</small><div>${l.map(b=>`<button type="button" onclick="openBooking('${jsQuote(b.id)}')"><span><b>${escHtml(b.title.replace(/ JX\d+$/,''))}</b>${bkChip(b.booked)}<small>${escHtml(b.sub.replace(/\d+\/\d+（.）・?/,''))}</small></span></button>`).join('')}</div></div>`:''}
   </section>`;
 }
 
@@ -199,12 +244,12 @@ const nearLink=(w,q)=>'https://www.google.com/maps/search/?api=1&query='+encodeU
 /* 停車提醒：只寫查得到的；其他就看地圖上的停車場 */
 const PARK_NOTE={
   'd50-m1':'基督城市政府的舊資料寫，圖書館對面 Selwyn Avenue 的斜格停車位不限時。其他路邊大多限時，看現場牌子。',
-  'd58-m1':'秋天節期間鎮上很難停，10:00 前到。先看 Norfolk Street 一帶，或把車留在 Millbrook。',
-  'd58-m2':'秋天節期間鎮上很難停，10:00 前到。先看 Norfolk Street 一帶，或把車留在 Millbrook。',
-  'd59-m2':'車留在 Millbrook 最輕鬆。要開車就早點到，先看 Norfolk Street 一帶。'
+  'd58-m1':'今天從 Lake Hayes 直接開來，10:00 前到。先看 Norfolk Street 一帶，停好就整天不要動。',
+  'd58-m2':'車子跟早上停同一個地方，不用再找車位。',
+  'd59-m2':'下午才到鎮上，車位多半滿了。車留在 Millbrook，搭計程車約 5 分鐘。'
 };
 function nearHTML(key,spot,q){
-  if(spot.flight||spot.cat==='transport'||/休息$/.test(spot.name)||/^https?:/.test(q))return '';
+  if(spot.flight||spot.cat==='hotel'&&!stayReady(key)||spot.cat==='transport'||/休息$/.test(spot.name)||/^https?:/.test(q))return '';
   const n=currentFieldValue(key,'park',spot.park)||PARK_NOTE[key]||'';
   return `<div class="near"><b>${ic('car')} 停車、加油</b>${n?`<p>${escHtml(n)}</p>`:''}<span><a href="${escAttr(nearLink('parking',q))}" target="_blank" rel="noopener">附近停車場</a><a href="${escAttr(nearLink('petrol station',q))}" target="_blank" rel="noopener">附近加油站</a></span></div>`;
 }
@@ -252,10 +297,21 @@ document.addEventListener('keydown',e=>{
   if(x)x.click();else top.remove();
 },true);
 
+/* ---------- 不要露出完整信箱 ---------- */
+function maskEmail(e){const [a,b]=String(e||'').split('@');return b?a.slice(0,2)+'***@'+b:a;}
+/* 以前沒取名字時會自動用信箱前半段：顯示時遮起來 */
+function dispName(n){n=String(n||'');return n.includes('@')?maskEmail(n):/^(?=.*\d)[\w.+-]{8,}$/.test(n)||n.length>5&&n===(myEmail().split('@')[0]||null)?n.slice(0,2)+'***':n;}
+
+/* ---------- 緊急聯絡 ---------- */
+const EMERGENCY=[['緊急求救','111','警察、消防、救護車都打這支，免費'],['免費健康諮詢 Healthline','0800 611 116','不確定要不要看醫生時先問，24 小時'],['台灣駐紐西蘭代表處','027 449 5300','護照遺失、重大事故；在威靈頓'],['台灣駐奧克蘭辦事處','027 271 2700','在奧克蘭機場轉機時出事打這支']];
+function renderEmergency(){const e=document.getElementById('emergencyList');if(e)e.innerHTML=EMERGENCY.map(([t,n,d])=>`<a href="tel:${n.replace(/ /g,'')}">${ic('phone')}<span><b>${n}</b><strong>${t}</strong><small>${d}</small></span></a>`).join('');}
+document.addEventListener('DOMContentLoaded',renderEmergency);
+window.addEventListener('offline',()=>showToast('沒有網路了。行程、時間、電話照樣看得到；導航和即時天氣要等有網路'));
+
 function lastSyncText(){let t=0;try{t=+localStorage.getItem('nzautumn_last_sync')||0;}catch(e){}return t?fmtTime(t):'還沒同步過';}
 
 /* ---------- 交通分頁 ---------- */
-function flightCardHTML(key){const d=docForKey(key);return d?`<div class="bk-info">${flightRowsHTML(d)}<button type="button" class="bk-set" onclick="openBooking('doc:${docsData.indexOf(d)}')">${flightInfo(d).dom?'填航班資料':'看完整資料'}</button></div>`:'';}
+function flightCardHTML(key){const d=docForKey(key);return d?`<div class="bk-info">${flightRowsHTML(d)}<button type="button" class="bk-see" onclick="openBooking('doc:${docsData.indexOf(d)}')">看完整資料</button></div>`:'';}
 /* 國內線那一段：填了班號和時間就換成真的 */
 function liveLeg(r){
   if(r.mode!=='國內線')return r;
@@ -278,15 +334,16 @@ function dayRouteLink(i){
 const FEST_WEB='https://arrowtownautumnfestival.co.nz/';
 const FEST={
   '4/15':{h:'2026 年週四的節目',rows:[['10:00–17:00','稻草人尋寶','Buckingham Green，要買票'],['11:00–12:00','草地瑜伽','免費'],['12:00–14:00','午間音樂會','Buckingham Green，免費'],['13:00–14:00','兒童彩繪石頭','Library Green，免費'],['14:30–15:30','Arrow Ambles 小鎮散步','從 Lakes District Museum 出發，免費'],['19:00–22:30','80 年代猜謎之夜','滿 18 歲，要買票']],
-    note:'2026 年開幕典禮是第一天 12:00–13:00，在 Buckingham Green。2027 年 4/15 是第一天，開幕和煙火時間等官網公布。'},
+    note:'開幕典禮 2026 年是第一天 12:00–13:00，在 Buckingham Green，時間表先照這個排，典禮完再吃午餐。2027 年 4/15 是第一天，開幕和煙火時間等官網公布。'},
   '4/16':{h:'2026 年週五的節目',rows:[['10:00–17:00','稻草人尋寶','Buckingham Green，要買票'],['12:00 起','午間音樂會','Buckingham Green，免費'],['13:00–14:00','老樹散步導覽','Lakes District Museum'],['13:00–15:00','兒童嘉年華','Butlers Green'],['14:30–15:30','Arrow Ambles 小鎮散步','從 Lakes District Museum 出發'],['15:30','南瓜與果醬比賽','Buckingham Green'],['18:30','戶外電影','Buckingham Green']],
-    note:'下午行程 14:00 開始，剛好接得上小鎮散步和南瓜比賽。'}
+    note:'14:00 到，剛好接得上小鎮散步和南瓜比賽。18:30 的電影是選配：想看就留在鎮上吃晚餐，看完搭計程車回 Millbrook。'}
 };
+const festPark=i=>days[i].date==='4/15'?['今天開車去，10:00 前到。鎮上先看 Norfolk Street 一帶停車，停好整天不要動。']:['今天下午才去，車留在 Millbrook 停好，搭計程車約 5 分鐘，回程先約好車。','上午走 Tobins Track 時還早，步道口在 Ford Street，停一下沒問題。'];
 function festHTML(i){
   const f=FEST[days[i].date];if(!f)return '';
   return `<section class="fest"><h3>${ic('leaf')} 箭鎮秋天節</h3><p>2027 年是 4/15（四）–4/18（日），節目還沒公布。下面是${f.h}，先抓大概時間。</p>
     <ul>${f.rows.map(r=>`<li><time>${r[0]}</time><span><b>${escHtml(r[1])}</b><small>${escHtml(r[2])}</small></span></li>`).join('')}</ul><p>${escHtml(f.note)}</p>
-    <h4>${ic('car')} 停車提醒</h4><ul class="fest-park"><li>10:00 前到。鎮上可以先看 Norfolk Street 一帶。</li><li>2026 年開幕日 Buckingham Street 有一段 10:00–17:00 封路，Nairn Street 16:00–20:00 封路。2027 年開幕日可能就是 4/15。</li><li>4/17（六）是市集和遊行日。2026 年那天主街一帶 07:30–19:00 封路，離開 Millbrook 時不要穿過箭鎮。</li></ul>
+    <h4>${ic('car')} 停車提醒</h4><ul class="fest-park">${festPark(i).map(t=>`<li>${t}</li>`).join('')}<li>2026 年開幕日 Buckingham Street 有一段 10:00–17:00 封路，Nairn Street 16:00–20:00 封路。2027 年開幕日可能就是 4/15。</li><li>4/17（六）是市集和遊行日。2026 年那天主街一帶 07:30–19:00 封路，離開 Millbrook 時不要穿過箭鎮。</li></ul>
     ${PHOTOS.park?`<img class="fest-pic" src="${photoSrc(PHOTOS.park)}" alt="${escAttr(PHOTOS.park.cap)}" loading="lazy" onclick="openAttachModal(this.src)">${photoCreditHTML("",{photo:PHOTOS.park})}`:''}<div class="fest-links"><a href="${FEST_WEB}event-directory/events-schedule/" target="_blank" rel="noopener">官網節目表</a><a href="${FEST_WEB}road-closures/" target="_blank" rel="noopener">封路公告</a><a href="${escAttr(nearLink('parking','Norfolk Street Arrowtown'))}" target="_blank" rel="noopener">找停車場</a></div></section>`;
 }
 

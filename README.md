@@ -6,9 +6,19 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz26`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz27`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz27（2026-12-30）第二次複查修正
+
+- 國內線時間照機票填在 `plan.js` 的 `FLIGHT_BASE`；4/17 班號待確認（截圖上兩段班號相同）。
+- 只看模式不能改訂位、住宿、票券、備份還原；`openBooking` 在只看模式改成 `showBooking`。進編輯模式每次都要確認。
+- 信箱一律用 `maskEmail`；回顧的名字第一次寫才填，存在 `nzautumn_my_name`（只在這支手機）。
+- `DAY_TIMELINE` 補齊三餐與備案；選配、二選一由 `rowOption` 標示；晚餐店家地圖在 `MEAL_MAP`。
+- 今日必備固定三格（最早、今晚住、下一餐），4/6、4/17 加取車／還車。沒訂好的住宿不給導航（`stayReady`）。
+- 頂端搜尋蓋在目前頁面上（`openSearch`）；索引加三餐、停車、加油、待辦、規範、緊急電話、家人筆記。
+- 天氣頁最上面跟著當日（`wxDay`）；指南加緊急聯絡。
 
 ## nz26（2026-12-30）實景照
 

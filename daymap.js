@@ -51,7 +51,7 @@ function dayMapBody(i){
   <div class="dm-box"><div id="dayMap" role="img" aria-label="今日路線地圖"></div><p class="dm-cap" id="dmCap" hidden></p></div>
   <div class="dm-bar"><button type="button" onclick="dayMap.map?.zoomOut()" aria-label="縮小">－</button><button type="button" onclick="dayMap.map?.zoomIn()" aria-label="放大">＋</button><button type="button" class="dm-all" onclick="dmFit()">看整天</button></div>
   <p class="dm-off" id="dmOff" hidden>沒有網路，先用簡單地圖。</p>
-  <ol class="dm-list">${r.s.map((s,n)=>{const t=dmTime(i,s);return `<li><button type="button" class="dm-go" data-n="${n}" onclick="dmSelect(${n})"><i>${n+1}</i><span><b>${escHtml(s[0])}</b>${t?`<small>${t}</small>`:''}</span></button><a class="sp-nav" href="${escAttr(dmNav(r,n,i))}" target="_blank" rel="noopener" aria-label="導航到 ${escAttr(s[0])}">${ic('pin')}導航</a>${r.g[n]?`<p class="dm-leg">${dmMode(r.g[n])}</p>`:''}</li>`;}).join('')}</ol>
+  <ol class="dm-list">${r.s.map((s,n)=>{const t=dmTime(i,s);return `<li><button type="button" class="dm-go" data-n="${n}" onclick="dmSelect(${n})"><i>${n+1}</i><span><b>${escHtml(s[0])}</b>${t?`<small>${t}</small>`:''}</span></button>${dmStayTodo(i,n,s)?'<em class="bk-chip todo">還沒訂</em>':`<a class="sp-nav" href="${escAttr(dmNav(r,n,i))}" target="_blank" rel="noopener" aria-label="導航到 ${escAttr(s[0])}">${ic('pin')}導航</a>`}${r.g[n]?`<p class="dm-leg">${dmMode(r.g[n])}</p>`:''}</li>`;}).join('')}</ol>
   ${g?`<a class="dm-g" href="${escAttr(g)}" target="_blank" rel="noopener">${ic('map')}用 Google 地圖開整天路線</a>`:''}`;
 }
 function dayMapHTML(i){
@@ -139,3 +139,5 @@ function dmSelect(n,fromMap){
   if(t<100)window.scrollTo({top:window.scrollY+t-150,behavior:'smooth'});
 }
 function dmPick(i,n){dayMap.pick[i]=n;dayMap.sel=null;dayMap.view=null;dmDrop();dayMap.day=null;showDayMap(i);}
+/* 還沒訂的住宿：不給導航，寫「還沒訂」。第一站看前一晚，最後一站看當晚 */
+function dmStayTodo(i,n,s){if(!/住宿$|^Millbrook$/.test(s[0]))return false;const st=dayStays(n?i:i-1)[0];return !!st&&!stayReady(st.key);}
