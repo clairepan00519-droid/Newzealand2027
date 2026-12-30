@@ -1,7 +1,7 @@
 /* nz19：剛更新時，瀏覽器可能還拿著舊的 index.html 卻載到新的程式。版本對不上就自動重新載入一次（不清資料、不清離線快取）；
    同一版只試一次，離線時不試，避免一直重整。 */
 (function(){
-  const V='nz27',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
+  const V='nz28',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
   if(page===V||!page||!navigator.onLine)return;
   try{if(sessionStorage.getItem('nzautumn_reload_for')===V)return;sessionStorage.setItem('nzautumn_reload_for',V);if(sessionStorage.getItem('nzautumn_reload_for')!==V)return;}catch(e){return;}
   window.__appReady=true;   /* 正在換版，不要跳出「沒有正常啟動」 */
@@ -1705,6 +1705,7 @@ function transportPlanHTML(dayIdx){
 }
 
 function setActiveDay(i) {
+  document.getElementById('dayContent').style.minHeight='';
   routeTouch();
   if(typeof closeSpotDetail==='function')closeSpotDetail();
   if(typeof i==='number'&&days[i]&&!inPlan(i)){const hit=planDays().find(j=>days[j].date===days[i].date);if(hit!=null)i=hit;}
@@ -2090,7 +2091,7 @@ function renderDayContent(){
   restoreOpenSpotCards();
   /* 背景同步重繪時維持目前閱讀位置，避免畫面突然跳到其他地方。 */
   if(Math.abs(window.scrollY-previousScrollY)>2){
-    requestAnimationFrame(()=>window.scrollTo({top:previousScrollY, behavior:'auto'}));
+    window.scrollTo({top:previousScrollY,behavior:'instant'});
   }
 }
 
@@ -2779,7 +2780,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz27').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz28').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.classList.contains('leaflet-tile'))imageErrorFallback(e.target);},true);
@@ -3354,7 +3355,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz27-2026-12-30';
+const APP_VERSION='nz28-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3791,12 +3792,18 @@ function renderDayTools(){
   const isOn=t=>t==='itinerary'?(numeric&&cur==='main'):(t==='eat'&&!numeric)?true:cur===t;
   el.innerHTML=tools.map(([t,l])=>`<button type="button" class="day-tool t-${t}${isOn(t)?' active':''}" data-type="${t}" aria-pressed="${isOn(t)}" onclick="goDayTool('${t}')">${l}</button>`).join('');
 }
+/* 換分頁籤時畫面留在原地：籤條的位置不動，只換下面的內容 */
 function goDayTool(t){
-  setTab('itinerary');
-  if(typeof activeDay!=='number'){activeDay=lastNumericDay;renderDayChips();renderDayContent();}
-  if(t==='itinerary'){switchSubTab(activeDay,'main');const h=document.getElementById('dayTools');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const top=()=>document.getElementById('dayTools')?.getBoundingClientRect().top;
+  const here=document.getElementById('view-itinerary').classList.contains('active')&&typeof activeDay==='number',y=here?scrollY:0,at=here?top():null;
+  if(!here){setTab('itinerary');if(typeof activeDay!=='number'){activeDay=lastNumericDay;renderDayChips();renderDayContent();}}
+  /* 新內容比較短時頁面會縮短，先撐住高度才不會被往上拉 */
+  const box=document.getElementById('dayContent');
+  if(here)box.style.minHeight=Math.ceil(y+innerHeight-box.getBoundingClientRect().top-scrollY)+'px';
   const cur=activeSubTabStore[activeDay]||'main';
-  switchSubTab(activeDay,cur===t?'main':t);
+  switchSubTab(activeDay,t==='itinerary'||cur===t?'main':t);
+  if(at==null){document.getElementById('dayTools')?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+  const now=top();if(now!=null&&Math.abs(now-at)>1)window.scrollTo({top:scrollY+now-at,behavior:'instant'});
 }
 function toggleDayTool(t){goDayTool(t);}
 
@@ -5022,7 +5029,7 @@ const TODO_SEED=[
   {id:'todo-nz-lindis',text:'4/11 早上：查 Lindis Pass 路況再出發',due:'2027-04-11'}
 ].map(t=>({...t,done:false,note:''}));
 let todoData=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_todos'));return Array.isArray(v)?normalizeStructuredList('nzautumn_todos',v):structuredClone(TODO_SEED);}catch(e){return structuredClone(TODO_SEED);}})();
-/* nz27 新加的四項：舊清單沒有就補一次，刪掉後不會再跑出來 */
+/* nz28 新加的四項：舊清單沒有就補一次，刪掉後不會再跑出來 */
 function addNewTodos(){
   try{if(!localStorage.getItem('nzautumn_todos')||localStorage.getItem('nzautumn_todo27'))return;localStorage.setItem('nzautumn_todo27','1');}catch(e){return;}
   const add=TODO_SEED.filter(t=>/offimg|offmap|shots|dinner/.test(t.id)&&!todoData.some(x=>x.id===t.id));

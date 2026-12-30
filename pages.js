@@ -140,7 +140,7 @@ const MEAL_MAP={'4/6':'Little High Eatery Christchurch','4/7':'Ma Maison Akaroa'
 const isMeal=r=>/早餐|午餐|晚餐|野餐｜|野餐$/.test(r.x);
 const isDinner=r=>/晚餐/.test(r.x);
 /* 選配、二選一：不是一定要走的，時間表上另外標 */
-function rowOption(r){return /二選一/.test(r.x)?'二選一':/^選配|^備案/.test(r.n)?r.n.slice(0,2):'';}
+function rowOption(r){return /二選一/.test(r.x)?'二選一':/^(選配|備案)([，、]|$)/.test(r.n)?r.n.slice(0,2):'';}
 function timelineText(i){return currentFieldValue('day'+i+'-tl','list',null)||timelineWithFlights(DAY_TIMELINE[days[i].date]||'',days[i].date);}
 function timelineRows(i){
   return timelineText(i).split('\n').map(l=>{const m=l.trim().match(/^(\d{1,2}:\d{2})\s*(?:(go|at|fly|in)\s)?\s*([^｜|]+)(?:[｜|](.*))?$/);
