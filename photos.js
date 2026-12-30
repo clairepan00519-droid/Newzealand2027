@@ -1,3 +1,45 @@
-/* 實景照（Wikimedia Commons 自由授權）。鍵＝景點編號；用 tools 以外的方式新增時，記得把檔名也加到 sw.js 的 SHELL。 */
-const PHOTOS={};
+/* 實景照（Wikimedia Commons 自由授權，已裁切縮小）。鍵＝景點編號（d日序-m主要／s住宿採買）。
+   新增照片：放到 images/photo/、在這裡加一行、檔名也要加到 sw.js 的 SHELL。 */
+const PHOTOS={
+  'd48-m0':{"f": "akl-domestic", "cap": "奧克蘭機場國內航廈外面", "by": "Gaurav Vaidya", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Auckland_Airport_Domestic_Terminal.jpg"},
+  'd49-m0':{"f": "botanic", "cap": "植物園的秋天", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Christchurch_Botanic_Gardens_in_autumn.jpg"},
+  'd49-m2':{"f": "punting", "cap": "秋天的 Avon 河撐篙船（4 月）", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Punting_on_the_Avon._Christchurch_NZ_(52897685952).jpg"},
+  'd49-m3':{"f": "cardboard", "cap": "紙教堂外觀", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Cardboard_Cathedral,_Christchurch,_New_Zealand.jpg"},
+  'd49-m4':{"f": "regent", "cap": "New Regent Street 的老街屋", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:New_Regent_Street,_Christchurch,_New_Zealand.jpg"},
+  'd50-m0':{"f": "hilltop", "cap": "從山頂觀景台看 Akaroa 港灣", "by": "grumpylumixuser", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Akaroa_Harbour_from_the_Lookout_on_the_Christchurch_road._-_panoramio.jpg"},
+  'd50-m1':{"f": "akaroa", "cap": "Akaroa 鎮上的山坡", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Akaroa,_Banks_Peninsula,_Canterbury,_New_Zealand_05.jpg"},
+  'd51-m0':{"f": "lighthouse", "cap": "Akaroa 燈塔", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Akaroa_Harbor_and_Lighthouse._(30764797087).jpg"},
+  'd51-m1':{"f": "ashburton", "cap": "Ashburton Domain 公園", "by": "Mike Dickison", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ashburton_Domain_MRD_01.jpg"},
+  'd52-m0':{"f": "fairlie", "cap": "Fairlie Bakehouse 店門口", "by": "Orangesclub", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Fairlie_Bakehouse.jpg"},
+  'd52-m1':{"f": "burkes", "cap": "Burkes Pass 的老加油站", "by": "Ulrich Lange, Bochum, Germany", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Burkes_Pass,_Service_Station.jpg"},
+  'd52-m2':{"f": "mcgregor", "cap": "Lake McGregor 的秋天柳樹（2025 年 4 月）", "by": "Pseudopanax at English Wikipedia", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Golden_willows_reflecting_in_Lake_McGregor.jpg"},
+  'd53-m0':{"f": "kellands", "cap": "Kellands Pond 的倒影（2025 年 4 月）", "by": "Pseudopanax at English Wikipedia", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Willows_in_autumn_colours_reflecting_in_Kellands_Pond.jpg"},
+  'd53-m1':{"f": "poaka", "cap": "Lake Poaka", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Poaka,_New_Zealand_07.jpg"},
+  'd53-m3':{"f": "aviemore", "cap": "Lake Aviemore 的秋天（2025 年 4 月）", "by": "Pseudopanax at English Wikipedia", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Autumn_colours_at_Lake_Aviemore.jpg"},
+  'd53-m4':{"f": "ohau", "cap": "Lake Ohau", "by": "sussexbirder", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Ohau,_Waitaki,_South_Island.jpg"},
+  'd53-m5':{"f": "wairepo", "cap": "Wairepo Arm 的秋天（2025 年 4 月）", "by": "Pseudopanax at English Wikipedia", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Golden_autumn_colours_at_Wairepo_Arm.jpg"},
+  'd54-m0':{"f": "clay", "cap": "早上的 Clay Cliffs（2025 年 4 月）", "by": "Pseudopanax at English Wikipedia", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Clay_Cliffs_in_morning_light.jpg"},
+  'd54-m1':{"f": "lindis", "cap": "Lindis Pass（夏天拍的，4 月沒有魯冰花）", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lindis_Pass,_New_Zealand_(2).JPG"},
+  'd54-m2':{"f": "clyde", "cap": "從高處看 Clyde 小鎮", "by": "Mattinbgn (talk · contribs)", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:Clyde_New_Zealand_October_2013_003.JPG"},
+  'd55-m0':{"f": "ophir", "cap": "Ophir 郵局（4 月）", "by": "Schwede66", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Ophir_Post_Office_666.JPG"},
+  'd55-m1':{"f": "ophir-street", "cap": "Ophir 主街，Pitches Store 在這條街上", "by": "AnnWoolliams", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Main_Street_of_Ophir,_Central_Otago,_South_Island,_New_Zealand.jpg"},
+  'd56-m0':{"f": "shaky", "cap": "Shaky Bridge", "by": "Famartin", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:2025-11-04_12_40_58_View_northwest_across_the_Shaky_Bridge_within_Mahlon_Stacy_Park_in_Trenton,_Mercer_County,_New_Jersey.jpg"},
+  'd56-m3':{"f": "dunstan", "cap": "Lake Dunstan", "by": "Michal Klajban", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Dunstan,_New_Zealand_(2).JPG"},
+  'd57-m0':{"f": "cromwell", "cap": "Cromwell 老街", "by": "AnnWoolliams", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Old_Cromwell_Town,_Central_Otago.jpg"},
+  'd57-m1':{"f": "bannockburn", "cap": "Bannockburn（4 月）", "by": "AnnWoolliams", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Bannockburn_(1),_Central_Otago.jpg"},
+  'd57-m2':{"f": "kawarau", "cap": "Kawarau Bridge 高空彈跳的地方", "by": "Matthias Klappenbach", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Kawarau_Bridge,_New_Zealand-15Jan2010.jpg"},
+  'd57-m3':{"f": "gibbston", "cap": "Gibbston 河谷的葡萄園", "by": "Marek Ślusarczyk (Tupungato) Photo portfolio", "lic": "CC BY 3.0", "page": "https://commons.wikimedia.org/wiki/File:016_Central_Otago_wine_region_-_vineyard_in_Gibbston_Valley_in_South_Island,_New_Zealand.jpg"},
+  'd57-s0':{"f": "millbrook", "cap": "Millbrook 度假村的庭園", "by": "Andre Chalmers", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Millbrook_Country_Club_vista.tif"},
+  'd58-s0':{"f": "millbrook", "cap": "Millbrook 度假村的庭園", "by": "Andre Chalmers", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Millbrook_Country_Club_vista.tif"},
+  'd59-s0':{"f": "millbrook", "cap": "Millbrook 度假村的庭園", "by": "Andre Chalmers", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Millbrook_Country_Club_vista.tif"},
+  'd58-m0':{"f": "hayes", "cap": "Lake Hayes 的秋天", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Lake_Hayes_Otago._NZ_(17803245300).jpg"},
+  'd58-m1':{"f": "chinese", "cap": "華人聚落的石屋（2025 年 4 月）", "by": "Hestia of the Unknown", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Arrowtown_Chinese_Hut_1.jpg"},
+  'd58-m2':{"f": "buckingham", "cap": "Buckingham Street（4 月）", "by": "Sxkcb", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Buckingham_Street,_Arrowtown.jpg"},
+  'd59-m0':{"f": "arrowtown", "cap": "步道下方的箭鎮主街", "by": "lumoplank", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Arrowtown_-_Arrowtown10182.jpg"},
+  'd59-m1':{"f": "cavell", "cap": "Edith Cavell Bridge，這條路線的終點（4 月）", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Edith_Cavell_bridge._Queenstown._(16935395687).jpg"},
+  'd59-m2':{"f": "parade", "cap": "秋天節遊行（2012 年 4 月）", "by": "Bernard Spragg. NZ from Christchurch, New Zealand", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Arrowtown_parade_(8115057088).jpg"},
+  'd60-m0':{"f": "zqn", "cap": "從空中看皇后鎮機場（2026 年）", "by": "FlyingKoala", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Queenstown_Airport_terminal_2026-05-10.jpg"},
+  'd60-m1':{"f": "akl-intl", "cap": "奧克蘭機場國際航廈", "by": "Ingolfson", "lic": "公有領域", "page": "https://commons.wikimedia.org/wiki/File:Auckland_Airport_International_Section.jpg"},
+  'park':{"f": "carpark", "cap": "箭鎮的公共停車場 Ramshaw Lane", "by": "Vincent60030", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Arrowtown_Public_Carpark_Ramshaw_Ln.jpg"}
+};
 const photoSrc=p=>`images/photo/${p.f}.webp`;

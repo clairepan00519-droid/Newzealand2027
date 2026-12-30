@@ -1,7 +1,7 @@
 /* nz19：剛更新時，瀏覽器可能還拿著舊的 index.html 卻載到新的程式。版本對不上就自動重新載入一次（不清資料、不清離線快取）；
    同一版只試一次，離線時不試，避免一直重整。 */
 (function(){
-  const V='nz25',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
+  const V='nz26',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
   if(page===V||!page||!navigator.onLine)return;
   try{if(sessionStorage.getItem('nzautumn_reload_for')===V)return;sessionStorage.setItem('nzautumn_reload_for',V);if(sessionStorage.getItem('nzautumn_reload_for')!==V)return;}catch(e){return;}
   window.__appReady=true;   /* 正在換版，不要跳出「沒有正常啟動」 */
@@ -2773,7 +2773,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz25').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz26').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.classList.contains('leaflet-tile'))imageErrorFallback(e.target);},true);
@@ -3347,7 +3347,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz25-2026-12-30';
+const APP_VERSION='nz26-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
