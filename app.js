@@ -1,7 +1,7 @@
 /* nz19：剛更新時，瀏覽器可能還拿著舊的 index.html 卻載到新的程式。版本對不上就自動重新載入一次（不清資料、不清離線快取）；
    同一版只試一次，離線時不試，避免一直重整。 */
 (function(){
-  const V='nz24',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
+  const V='nz25',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
   if(page===V||!page||!navigator.onLine)return;
   try{if(sessionStorage.getItem('nzautumn_reload_for')===V)return;sessionStorage.setItem('nzautumn_reload_for',V);if(sessionStorage.getItem('nzautumn_reload_for')!==V)return;}catch(e){return;}
   window.__appReady=true;   /* 正在換版，不要跳出「沒有正常啟動」 */
@@ -808,6 +808,7 @@ async function flushCloudPush(){
   }finally{cloudSync.flushing=false;}
   cloudSync.retryDelay=0;
   cloudSync.lastOk=Date.now();updateSyncStatus();setTimeout(pollCloudChanges,500);
+  if(document.getElementById('undoToast').hidden&&!document.body.classList.contains('family-locked')&&navigator.userActivity?.hasBeenActive)showToast('已同步給家人');
 }
 function hasPendingCloudPush(){return Object.keys(cloudSync.pending||{}).length>0;}
 /* 切到背景、關閉 App 或恢復網路時，馬上把還沒送出的變更送出去 */
@@ -860,6 +861,8 @@ function updateSyncStatus(err,state){
   if(err){el.textContent=''+friendlySyncError(err);el.title=String(err&&err.message||err);el.onclick=()=>{if(friendlySyncError(err)===SYNC_NOT_SET){openSyncSetup();return;}if(confirm('同步遇到問題：\n'+friendlySyncError(err)+'\n\n你的資料都還存在這支手機上，不會遺失。\n要現在重新連線嗎？')){cloudSync.ready=false;cloudSync.enabled=false;startFamilyCloud();}};}
   else if(state==='connecting')el.textContent='連線中';else if(state==='saving')el.textContent='同步中';else el.textContent='已同步';
   if(!err)el.onclick=null;
+  document.body.classList.toggle('sync-bad',!!err);
+  if(!err&&!state)try{localStorage.setItem('nzautumn_last_sync',String(Date.now()));}catch(e){}
 }
 /* ============ HEADER IMAGES ============ */
 const headerBgs = [];
@@ -915,7 +918,7 @@ const days = [
     S("台北 → 奧克蘭 JX183","transport","20:50 起飛，經雪梨，明天 16:10 到奧克蘭。",{flight:true,tags:["星宇 JX183","15 小時 20 分"],fullDesc:"4/4（日）20:50 桃園起飛，4/5（一）08:10 到雪梨，停留約 3 小時，11:05 再起飛，16:10 抵達奧克蘭。食物、茶葉、中藥和登山鞋集中放同一袋，入境時好申報。",note:"雪梨轉機：台灣護照 8 小時內轉往第三國免簽證，但要有續程機票，而且不能走出機場。",mapQuery:"Taoyuan International Airport",img:G('suitcase')})
   ],moreSpots:[]},
 /* 48 */ {dayNum:"2",date:"4/5",weekday:"一",region:"雪梨 → 奧克蘭 → 基督城",enRegion:"Sydney → Auckland → Christchurch",drive:"不開車",title:"初見南方的天空",dayDesc:"在基督城安頓旅行的第一個家",wear:"早晚涼，薄外套加長袖",weatherIco:"",spots:[
-    S("國內線飛基督城","transport","另外訂，選 19:00 以後起飛的班次。",{flight:true,tags:["國內線待訂"],fullDesc:"16:10 降落後要入境、領行李、檢疫，再到國內航廈重新報到。飛行約 1 小時 25 分。",note:"避開最末班（約 21:15–21:45），萬一誤點就沒有下一班可以改。",mapQuery:"Auckland Airport Domestic Terminal",img:G('wx-partly-cloudy')}),
+    S("國內線飛基督城","transport","機票訂好了，19:00 以後起飛。",{flight:true,tags:["國內線已訂"],fullDesc:"16:10 降落後要入境、領行李、檢疫，再到國內航廈重新報到。飛行約 1 小時 25 分。",note:"萬一前一段誤點，先到國內線櫃台問能不能改班次。最末班大約 21:15–21:45。",mapQuery:"Auckland Airport Domestic Terminal",img:G('wx-partly-cloudy')}),
     S("早點休息","activity","到基督城約 20:30 天已經黑了，明天早上再取車。",{tags:["輕鬆"],fullDesc:"想當晚取車的話，Europcar、Enterprise 櫃台營業到約 24:00，訂車時要填國內線班號。",img:G('bed')})
   ],moreSpots:[
     hotel(H_CHC,"機場旁，連住 2 晚，明天早上取車方便。",G('wooden-cottage'),{tags:["連住2晚"],mapQuery:'Christchurch Airport',fullDesc:'訂房時註明晚到。第 2 晚也可以改住市區。',cands:CHC_C})
@@ -937,7 +940,7 @@ const days = [
   ]},
 /* 51 */ {dayNum:"5",date:"4/8",weekday:"四",region:"Akaroa 燈塔 → Geraldine",enRegion:"Akaroa → Ashburton → Geraldine",drive:"約 3 小時",title:"穿過一望無際的田野",dayDesc:"從坎特伯里平原到 Geraldine",wear:"車上洋蔥式穿搭，平原早晚溫差大",weatherIco:"",spots:[
     S("Akaroa 燈塔","attraction","1880 年啟用的六角形木造燈塔，看外觀和海景。",{dur:"約20分鐘",hours:"塔內只有週日 13:00–16:00 由志工開放",fullDesc:"4/8 是週四，不能進塔，在外面拍照就好。",mapQuery:"Akaroa Lighthouse",img:G('sheep-photographer')}),
-    S("Ashburton 午餐","food","中途吃午餐、加油，換手開車。",{dur:"約45分鐘",fullDesc:"今天是整趟車程最長的一天，11:00 前離開 Akaroa。",mapQuery:"Ashburton Canterbury",img:G('picnic')}),
+    S("Ashburton 午餐","food","中途吃午餐、加油，換手開車。",{dur:"約45分鐘",hours:"鎮上店家各自不同，到了再選",fullDesc:"今天是整趟車程最長的一天，11:00 前離開 Akaroa。",mapQuery:"Ashburton Canterbury",img:G('picnic')}),
     S("Barker’s Foodstore & Eatery","food","紐西蘭有名的果醬品牌本店，可以試吃、買伴手禮。",{tags:["伴手禮"],dur:"約1.5小時",hours:"每日 08:30–16:30",fullDesc:"71 Talbot Street。今天趕不上的話，明天早上出發前再去。",mapQuery:"Barker's Foodstore & Eatery 71 Talbot Street Geraldine",img:G('breakfast')})
   ],moreSpots:[
     hotel(H_GER,"鎮上住 1 晚，明天到 Fairlie 只要 40 分鐘。",G('wooden-cottage'),{tags:["1晚"],mapQuery:'Geraldine',cands:[['Four Peaks Motel','28 McKenzie Street','+64 3 693 8339'],['ASURE Scenic Route Motor Lodge','28 Waihi Terrace','+64 3 693 9700']]})
@@ -965,12 +968,12 @@ const days = [
     S("Lindis Pass","attraction","滿山金黃色的草丘，跟前幾天的樹林完全不同。",{tags:["先查路況"],dur:"約45分鐘",fullDesc:"最高點約 971 公尺，旁邊有觀景台。早上路面可能結霜，不要急著超車；遇到雪或封路就延後出發。",mapQuery:"Lindis Pass Viewpoint",img:G('drive')}),
     S("Clyde 淘金老街","attraction","19 世紀的石造小鎮，走一圈約 30 分鐘。",{dur:"約1小時",fullDesc:"先入住放行李，再慢慢散步。",mapQuery:"Sunderland Street Clyde",img:G('stone-cottage')})
   ],moreSpots:[
-    S("Olivers Restaurant 晚餐","food","老石屋裡的餐廳，今晚的推薦。",{tags:["先訂位"],hours:"晚餐 18:00 起",fullDesc:"34 Sunderland Street，訂位電話 03 449 2805。早餐可以去同一個院子的 The Merchant of Clyde。",mapQuery:"Olivers Restaurant Clyde",img:G('fireplace')}),
+    S("Olivers Restaurant 晚餐","food","老石屋裡的餐廳，今晚的推薦。",{tags:["先訂位"],hours:"晚餐每天 18:00 起，酒吧 12:00 起",fullDesc:"34 Sunderland Street，訂位電話 03 449 2805。早餐可以去同一個院子的 The Merchant of Clyde，約 08:30–14:00。",mapQuery:"Olivers Restaurant Clyde",img:G('fireplace')}),
     hotel(H_CLY,"淘金老街上，連住 3 晚。",G('stone-cottage'),{tags:["連住3晚","優先預訂"],mapQuery:'Clyde Central Otago',fullDesc:'剛好是學校假期，優先訂可以免費取消的房型。',cands:CLY_C})
   ]},
 /* 55 */ {dayNum:"9",date:"4/12",weekday:"一",region:"Ophir・St Bathans 藍湖",enRegion:"Clyde → Ophir → St Bathans",drive:"約 1.5 小時",title:"時光遺落的小鎮",dayDesc:"St Bathans 藍湖與 Ophir 淘金往事",wear:"內陸早晚很冷、白天太陽大，多層次穿搭",weatherIco:"",spots:[
     S("Ophir 老郵局與吊橋","attraction","1886 年的石造郵局，今天週一剛好可以寄明信片。",{tags:["早上先去"],dur:"約1小時",hours:"郵局只開平日 09:00–12:00",fullDesc:"全國持續營業最久的郵局。旁邊是 1880 年的 Daniel O’Connell 單線吊橋，河岸有秋樹。",mapQuery:"Ophir Post Office",img:G('letter')}),
-    S("Pitches Store 午餐","food","老雜貨店改建的餐廳。",{tags:["先打電話"],dur:"約1小時15分",fullDesc:"沒開的話，去隔壁的 Blacks Hotel。",note:"秋冬每週有公休，午餐不一定有，先打 03 447 3240 確認。",mapQuery:"Pitches Store Ophir",img:G('cooking')}),
+    S("Pitches Store 午餐","food","老雜貨店改建的餐廳。",{tags:["先打電話"],dur:"約1小時15分",fullDesc:"沒開的話，去隔壁的 Blacks Hotel。",note:"秋冬每週有公休，午餐不一定有，先打 03 447 3240 確認。",hours:"4 月的時間查不到，先打電話問",mapQuery:"Pitches Store Ophir",img:G('cooking')}),
     S("St Bathans 藍湖","attraction","礦坑積水成湖，礦物讓湖水變成藍色，四周是白色崖壁。",{tags:["晴天才藍"],dur:"約2小時",fullDesc:"環湖約 2 公里。旁邊有 1882 年的泥磚酒館 Vulcan Hotel。陰天可以和 4/13 對調，週二郵局一樣有開。",mapQuery:"Blue Lake St Bathans",img:G('lake')})
   ],moreSpots:[
     hotel(H_CLY,"第 2 晚，續住。",G('stone-cottage'),{mapQuery:'Clyde Central Otago',cands:CLY_C})
@@ -987,7 +990,7 @@ const days = [
     S("Cromwell 淘金老街","attraction","湖邊的石屋、藝廊和咖啡店，順便買當季蘋果、梨子。",{dur:"約1小時",fullDesc:"正式名稱是 Cromwell Heritage Precinct，離 Clyde 約 20 分鐘。",mapQuery:"Cromwell Heritage Precinct",img:G('market')}),
     S("Bannockburn","attraction","整齊的葡萄園秋葉和淘金留下的土崖。",{dur:"約45分鐘",fullDesc:"離 Cromwell 約 10 分鐘。",mapQuery:"Bannockburn Central Otago",img:G('golden-leaves')}),
     S("Kawarau Gorge 峽谷","attraction","一路是峽谷風景，經過 Kawarau Bungy 可以停下來看高空彈跳。",{dur:"約45分鐘",fullDesc:"公路彎多車多，要拍照一定停進停車區。",mapQuery:"Kawarau Bungy Centre",img:G('photography')}),
-    S("Gibbston Valley Winery","food","午餐加參觀全國最大的地下酒窖。",{tags:["先訂餐廳"],dur:"約2小時",fullDesc:"酒窖導覽含試飲約 30 分鐘，約 28 紐元，價錢以官網為準。",note:"開車的人不要試飲。",mapQuery:"Gibbston Valley Winery",img:G('picnic')})
+    S("Gibbston Valley Winery","food","午餐加參觀全國最大的地下酒窖。",{tags:["先訂餐廳"],dur:"約2小時",hours:"午餐 12:00–15:00；酒莊 10:00–17:00",fullDesc:"酒窖導覽含試飲約 30 分鐘，約 28 紐元，價錢以官網為準。",note:"開車的人不要試飲。",mapQuery:"Gibbston Valley Winery",img:G('picnic')})
   ],moreSpots:[
     hotel(H_MIL,"箭鎮旁的度假莊園，連住 3 晚。",G('millbrook-manor'),{tags:["連住3晚","最高優先"],mapQuery:'Millbrook Resort',link:'https://www.millbrook.co.nz/',linkLabel:'Millbrook 官網',fullDesc:'入口的林蔭大道本身就是秋色景點，15:30 入住後在園區散步拍照。遇上學校假期和箭鎮秋天節，所有住宿裡最先訂。',cands:MIL_C})
   ]},
@@ -1006,19 +1009,21 @@ const days = [
     hotel(H_MIL,"第 3 晚，明天 09:00 前出發。",G('millbrook-manor'),{mapQuery:'Millbrook Resort',fullDesc:'今晚先把行李整理好。',cands:MIL_C})
   ]},
 /* 60 */ {dayNum:"14",date:"4/17",weekday:"六",region:"皇后鎮 → 奧克蘭 → 台灣",enRegion:"Millbrook → Queenstown → Auckland → Sydney",drive:"約 25–55 分",title:"把秋天裝進行李箱",dayDesc:"從皇后鎮帶著回憶返程",wear:"機上薄外套，厚外套收進行李",weatherIco:"",spots:[
-    S("國內線飛奧克蘭","transport","選 12:00 前起飛的班次，約 14:00 到奧克蘭。",{flight:true,tags:["國內線待訂"],fullDesc:"飛行約 1 小時 50 分。到奧克蘭後走路約 10 分鐘，或搭免費接駁車到國際航廈，最晚 14:30 完成報到。",note:"買同一張聯程票最安全，誤點時航空公司會幫忙改班。",mapQuery:"Queenstown Airport",img:G('wx-partly-cloudy')}),
+    S("國內線飛奧克蘭","transport","機票訂好了，12:00 前起飛，約 14:00 到奧克蘭。",{flight:true,tags:["國內線已訂"],fullDesc:"飛行約 1 小時 50 分。到奧克蘭後走路約 10 分鐘，或搭免費接駁車到國際航廈，最晚 14:30 完成報到。",note:"萬一誤點，先找國內線航空公司改班次，再聯絡星宇。",mapQuery:"Queenstown Airport",img:G('wx-partly-cloudy')}),
     S("奧克蘭 → 台北 JX184","transport","17:30 起飛，經雪梨，明天 04:15 到台北。",{flight:true,tags:["星宇 JX184","14 小時 45 分"],fullDesc:"17:30 奧克蘭起飛，19:05 到雪梨，20:35 再起飛，4/18（日）04:15 抵達桃園。",mapQuery:"Auckland Airport International Terminal",img:G('suitcase')})
   ],moreSpots:[]},
 /* 61 */ {dayNum:"15",date:"4/18",weekday:"日",region:"抵達台灣",enRegion:"Home, Taiwan",drive:"04:15 抵達",title:"回家，故事仍在繼續",dayDesc:"那些留在心裡的南方",wear:"台灣比較熱，外套可以收起來了",weatherIco:"",spots:[
     S("回家休息","activity","清晨 04:15 到桃園，今天什麼都不排。",{tags:["到家"],fullDesc:"到得很早，先約好接機。",img:G('sleeping')})
   ],moreSpots:[]}
 ];
+/* 實景照（photos.js）：有照片的景點、住宿用照片，沒有的留插畫 */
+days.forEach((d,i)=>['spots','moreSpots'].forEach((l,k)=>(d[l]||[]).forEach((x,n)=>{const p=PHOTOS[`d${i}-${k?'s':'m'}${n}`];if(p){x.photo=p;x.img=photoSrc(p);}})));
 
 /* 每日交通：車程是估計值，不含停留 */
 const drv=(from,to,time,note='')=>({from,to,mode:'自駕',time,note});
 const transportPlans = byDay([
   {alert:'17:50 前到桃園機場比較從容。',routes:[{from:'台北 TPE',to:'雪梨 SYD',mode:'星宇 JX183',time:'20:50 起飛',note:'4/5 08:10 到雪梨'}]},
-  {alert:'國內線選 19:00 以後起飛的班次，避開最末班。',routes:[{from:'雪梨 SYD',to:'奧克蘭 AKL',mode:'星宇 JX183',time:'11:05 起飛',note:'停留約 3 小時，16:10 到奧克蘭；不能走出機場'},{from:'奧克蘭國際航廈',to:'國內航廈',mode:'免費接駁車',time:'16:10 落地後',note:'先入境、領行李、過農業檢查；走路約 10 分鐘也可以'},{from:'奧克蘭 AKL',to:'基督城 CHC',mode:'國內線待訂',time:'19:00 以後',note:'約 1 小時 25 分'},{from:'基督城機場',to:'住宿',mode:'接駁車或步行',time:'抵達後',note:'車子明天再取'}]},
+  {alert:'國內線 19:00 以後起飛，落地後先去國內航廈報到。',routes:[{from:'雪梨 SYD',to:'奧克蘭 AKL',mode:'星宇 JX183',time:'11:05 起飛',note:'停留約 3 小時，16:10 到奧克蘭；不能走出機場'},{from:'奧克蘭國際航廈',to:'國內航廈',mode:'免費接駁車',time:'16:10 落地後',note:'先入境、領行李、過農業檢查；走路約 10 分鐘也可以'},{from:'奧克蘭 AKL',to:'基督城 CHC',mode:'國內線',time:'19:00 以後',note:'約 1 小時 25 分'},{from:'基督城機場',to:'住宿',mode:'接駁車或步行',time:'抵達後',note:'車子明天再取'}]},
   {alert:'第一天靠左行駛，慢慢來。市區停車後用走的最輕鬆。',routes:[{from:'基督城機場',to:'租車公司',mode:'取車',time:'09:00',note:'檢查車況、拍照；確認保險與碎石路限制'},drv('租車公司','Christchurch Botanic Gardens','約 20 分鐘','停車後走路逛市區'),{from:'植物園',to:'Riverside Market Christchurch',mode:'步行',time:'',note:'午餐'}]},
   {alert:'過了 Little River 是山路，後面有車就找安全處讓他先過。',routes:[drv('基督城','Little River','約 45 分鐘','喝咖啡、上廁所'),drv('Little River','Hilltop Lookout Banks Peninsula','','看海灣'),drv('Hilltop','Akaroa','約 30 分鐘','下坡彎多；全天約 1.5 小時')]},
   {alert:'整趟車程最長的一天，11:00 前離開 Akaroa，中途換手開車。',routes:[drv('Akaroa','Ashburton Canterbury','','午餐、加油'),drv('Ashburton','Geraldine','全天約 3 小時','')]},
@@ -1030,7 +1035,7 @@ const transportPlans = byDay([
   {alert:'峽谷公路彎多車多，拍照停進停車區；開車的人不要試飲。',routes:[drv('Clyde','Cromwell Heritage Precinct','約 20 分鐘',''),drv('Cromwell','Bannockburn Central Otago','約 10 分鐘',''),drv('Bannockburn','Kawarau Bungy Centre','','峽谷公路'),drv('Kawarau Gorge','Gibbston Valley Winery','','午餐'),drv('Gibbston','Millbrook Resort','全天約 1 小時 15 分','15:30 入住')]},
   {alert:'清晨湖邊與橋面可能結霜；箭鎮很難停車，早點到。',routes:[drv('Millbrook','Lake Hayes Reserve','','清晨看倒影'),drv('Lake Hayes','Arrowtown','全天 30 分鐘內','')]},
   {alert:'白楊大道路窄，找安全的地方停車。',routes:[drv('Millbrook','Ford Street Arrowtown','約 5 分鐘','Tobins Track 步道口'),drv('Arrowtown','Speargrass Flat Road Queenstown','',''),drv('Speargrass Flat Road','Edith Cavell Bridge','','走 Littles Road'),drv('Arthurs Point','Arrowtown','全天 45 分鐘內','')]},
-  {alert:'09:00 一定要出發。學校假期加秋天節，多抓 30 分鐘。',routes:[{from:'Millbrook',to:'Queenstown Airport',mode:'自駕',time:'平常約 25 分鐘',note:'先加滿油，再還車'},{from:'皇后鎮 ZQN',to:'奧克蘭 AKL',mode:'國內線待訂',time:'12:00 前起飛',note:'約 1 小時 50 分，約 14:00 抵達'},{from:'奧克蘭國內航廈',to:'國際航廈',mode:'免費接駁車',time:'14:30 前報到',note:'走路約 10 分鐘也可以'},{from:'奧克蘭 AKL',to:'台北 TPE',mode:'星宇 JX184',time:'17:30 起飛',note:'19:05 到雪梨，20:35 再起飛，4/18 04:15 抵達'}]},
+  {alert:'09:00 一定要出發。學校假期加秋天節，多抓 30 分鐘。',routes:[{from:'Millbrook',to:'Queenstown Airport',mode:'自駕',time:'平常約 25 分鐘',note:'先加滿油，再還車'},{from:'皇后鎮 ZQN',to:'奧克蘭 AKL',mode:'國內線',time:'12:00 前起飛',note:'約 1 小時 50 分，約 14:00 抵達'},{from:'奧克蘭國內航廈',to:'國際航廈',mode:'免費接駁車',time:'14:30 前報到',note:'走路約 10 分鐘也可以'},{from:'奧克蘭 AKL',to:'台北 TPE',mode:'星宇 JX184',time:'17:30 起飛',note:'19:05 到雪梨，20:35 再起飛，4/18 04:15 抵達'}]},
   {alert:'',routes:[{from:'桃園機場',to:'家',mode:'回家',time:'04:15 抵達後',note:'先約好接機'}]}
 ]);
 /* 舊版行程的筆記、照片、收藏：搬到新行程的同一個景點（每台裝置開啟時檢查一次，沒有對應的保留不動） */
@@ -1058,6 +1063,7 @@ const transportPlans = byDay([
 });
 /* 待辦、規則、即時連結的預設文字改過：沒被家人改寫的就換成新版 */
 const SEED_FIX={
+  '訂機票：星宇 JX183（4/4 去）、JX184（4/17 回）；再加國內線 奧克蘭→基督城（4/5，19:00 以後）、皇后鎮→奧克蘭（4/17，12:00 前起飛）':['機票都訂好了。把兩段國內線的班號和時間填到「行程票券與住宿總匯」'],
   '每位家人都用自己的手機登入這個網站一次，並在 ⚙️ 下載離線圖片':['每位家人都用自己的手機登入這個網站一次，並在「工具與設定」下載離線圖片'],
   '訂機票：4/3 台灣出發、基督城進；4/18 皇后鎮出、4/19 早上抵台':['訂機票：星宇 JX183（4/4 去）、JX184（4/17 回）；再加國內線 奧克蘭→基督城（4/5 約 20:00）、皇后鎮→奧克蘭（4/17 早上）'],
   '最優先：Millbrook Resort 4/15–4/17（3 晚，撞箭鎮秋季節）':['最優先：Millbrook Resort 4/14–4/16（2 晚，撞箭鎮秋季節）'],
@@ -1135,7 +1141,7 @@ function offerUndo(message,restore){
   if(!toast||!text||!btn)return;
   clearTimeout(undoTimer);text.textContent=message;toast.hidden=false;
   /* 沒有東西可以復原的「提示訊息」不顯示復原鈕；可復原的給 8 秒，長輩來得及按 */
-  btn.hidden=typeof restore!=='function';
+  btn.hidden=typeof restore!=='function';btn.textContent='復原';
   btn.onclick=()=>{clearTimeout(undoTimer);toast.hidden=true;if(typeof restore==='function')restore();};
   undoTimer=setTimeout(()=>{toast.hidden=true;},typeof restore==='function'?8000:3500);
 }
@@ -1587,7 +1593,7 @@ function transportSegmentExtrasHTML(dayIdx,segmentKey){
   const data=transportExtrasFor(dayIdx);
   const notes=data.notes.map((n,i)=>({n,i})).filter(x=>(x.n.segmentKey||'other')===segmentKey);
   const images=data.images.map((img,i)=>({img,i})).filter(x=>(x.img.segmentKey||'other')===segmentKey);
-  const noteHTML=notes.length?`<div class="transport-extra-notes">${notes.map(({n,i})=>`<article><div><strong>${escHtml(n.title)}</strong>${n.detail?`<p>${escHtml(n.detail)}</p>`:''}</div><div class="transport-extra-actions">${n.location?`<a href="${escAttr(mapsLink(n.location))}" target="_blank" rel="noopener">導航</a>`:''}<button class="edit-only" onclick="removeTransportExtra(${dayIdx},${i})">刪除</button></div></article>`).join('')}</div>`:'';
+  const noteHTML=notes.length?`<div class="transport-extra-notes">${notes.map(({n,i})=>`<article><div><strong>${escHtml(n.title)}</strong>${n.detail?`<p>${escHtml(n.detail)}</p>`:''}</div><div class="transport-extra-actions">${n.location?`<a href="${escAttr(navLink(n.location))}" target="_blank" rel="noopener">導航</a>`:''}<button class="edit-only" onclick="removeTransportExtra(${dayIdx},${i})">刪除</button></div></article>`).join('')}</div>`:'';
   const imageHTML=images.length?`<div class="transport-extra-gallery">${images.map(({img,i})=>`<figure><img src="${escAttr(img.url)}" alt="${escAttr(img.title||'交通圖片')}" loading="lazy" onclick="openAttachModal('${escAttr(img.url)}')"><figcaption>${escHtml(img.title||'交通圖片')}</figcaption><div class="edit-only"><button onclick="renameTransportImage(${dayIdx},${i})">改名</button><button onclick="removeTransportImage(${dayIdx},${i})">刪除</button></div></figure>`).join('')}</div>`:'';
   const fieldKey=`${dayIdx}-${segmentKey}`;
   return `<div class="transport-segment-extra">${noteHTML}${imageHTML}<details class="transport-segment-add edit-only"><summary>＋ 補充這一段</summary><div class="transport-extra-form"><input id="transportExtraTitle-${fieldKey}" placeholder="例如：湖邊觀景停車處"><textarea id="transportExtraDetail-${fieldKey}" rows="2" placeholder="班次、出口、集合時間或備註"></textarea><input id="transportExtraLocation-${fieldKey}" placeholder="導航位置（可留空）"><div class="transport-segment-buttons"><button onclick="addTransportExtra(${dayIdx},'${segmentKey}')">儲存文字</button><button class="secondary" onclick="document.getElementById('transportExtraFile-${fieldKey}').click()">上傳圖片</button></div></div></details><input id="transportExtraFile-${fieldKey}" type="file" accept="image/*" multiple hidden onchange="handleTransportImageUpload(event,${dayIdx},'${segmentKey}')"></div>`;
@@ -1642,7 +1648,7 @@ const DAY_BACKUP = byDay([
 ]);
 function dayBackupHTML(i){
   const b=DAY_BACKUP[i];if(!b)return '';
-  const rows=b.p.map(([n,note,q,url])=>`<div class="nz-bk-item"><b>${escHtml(n)}</b><small>${escHtml(note)}</small><span><a href="${escAttr(mapsLink(q))}" target="_blank" rel="noopener">導航</a>${url?`<a href="${escAttr(url)}" target="_blank" rel="noopener">官網</a>`:''}</span></div>`).join('');
+  const rows=b.p.map(([n,note,q,url])=>`<div class="nz-bk-item"><b>${escHtml(n)}</b><small>${escHtml(note)}</small><span><a href="${escAttr(navLink(q,i,null))}" target="_blank" rel="noopener">導航</a>${url?`<a href="${escAttr(url)}" target="_blank" rel="noopener">官網</a>`:''}</span></div>`).join('');
   return `<details class="nz-backup"><summary>${ic('umbrella')}雨天、強風備案</summary><p>${escHtml(b.t)}</p>${rows}${rows?'<em>開放時間出發前再到官網確認。</em>':''}</details>`;
 }
 /* 每日卡片的日落時間：用當晚落腳的地點推算 */
@@ -1691,9 +1697,9 @@ let activeSubTabStore = {}; /* dayIdx -> 'main' | 'transport' | 'more' | 'routem
 function transportPlanHTML(dayIdx){
   const plan=transportPlans[dayIdx];
   if(!plan)return `<section class="transport-plan"><div class="tp-head"><div><small>D${days[dayIdx].dayNum}・${days[dayIdx].date}</small><strong>今日交通</strong></div></div>${tpLiveBarHTML(dayIdx)}${customTransportHTML(dayIdx)}${transportAddBarHTML(dayIdx)}</section>`;
-  const routes=(rows,prefix='route')=>`<div class="transport-steps">${(rows||[]).map((r0,i)=>{const segmentKey=`${prefix}-${i}`;const sk=`tp${dayIdx}-${segmentKey}`;if(currentFieldValue(sk,'hidden',null)==='1')return '';const r={from:currentFieldValue(sk,'from',r0.from)||r0.from,to:currentFieldValue(sk,'to',r0.to)||r0.to,mode:currentFieldValue(sk,'mode',r0.mode)||r0.mode,time:currentFieldValue(sk,'time',r0.time)||r0.time,note:currentFieldValue(sk,'note',r0.note)||r0.note};window._tpOrig=window._tpOrig||{};window._tpOrig[sk]=r0;return `<div class="transport-step"><span class="transport-step-no">${i+1}</span><div class="transport-step-main"><div class="transport-points"><strong>${escHtml(r.from)}</strong><span>→</span><strong>${escHtml(r.to)}</strong></div><div class="transport-meta"><b>${ic(modeIcon(r.mode))} ${escHtml(noEmo(r.mode))}</b>${r.time?`<span>${ic('clock')} ${escHtml(r.time)}</span>`:''}</div>${r.note?`<small>${escHtml(r.note)}</small>`:''}${tpGoButtonsHTML(dayIdx,r,i===(rows||[]).length-1)}<div class="edit-only tp-step-actions"><button type="button" onclick="editTransportStep('${sk}')">${ic('edit')} 修改</button><button type="button" onclick="deleteTransportStep('${sk}')">${ic('trash')} 刪除</button></div>${transportSegmentExtrasHTML(dayIdx,segmentKey)}</div></div>`;}).join('')}</div>`;
+  const routes=(rows,prefix='route')=>`<div class="transport-steps">${(rows||[]).map((r0,i)=>{r0=liveLeg(r0);const segmentKey=`${prefix}-${i}`;const sk=`tp${dayIdx}-${segmentKey}`;if(currentFieldValue(sk,'hidden',null)==='1')return '';const r={from:currentFieldValue(sk,'from',r0.from)||r0.from,to:currentFieldValue(sk,'to',r0.to)||r0.to,mode:currentFieldValue(sk,'mode',r0.mode)||r0.mode,time:currentFieldValue(sk,'time',r0.time)||r0.time,note:currentFieldValue(sk,'note',r0.note)||r0.note};window._tpOrig=window._tpOrig||{};window._tpOrig[sk]=r0;return `<div class="transport-step"><span class="transport-step-no">${i+1}</span><div class="transport-step-main"><div class="transport-points"><strong>${escHtml(r.from)}</strong><span>→</span><strong>${escHtml(r.to)}</strong></div><div class="transport-meta"><b>${ic(modeIcon(r.mode))} ${escHtml(noEmo(r.mode))}</b>${r.time?`<span>${ic('clock')} ${escHtml(r.time)}</span>`:''}</div>${r.note?`<small>${escHtml(r.note)}</small>`:''}${tpGoButtonsHTML(dayIdx,r,i===(rows||[]).length-1)}<div class="edit-only tp-step-actions"><button type="button" onclick="editTransportStep('${sk}')">${ic('edit')} 修改</button><button type="button" onclick="deleteTransportStep('${sk}')">${ic('trash')} 刪除</button></div>${transportSegmentExtrasHTML(dayIdx,segmentKey)}</div></div>`;}).join('')}</div>`;
   const body=plan.choices?`<div class="transport-choice-list">${plan.choices.map((choice,i)=>`<details class="transport-choice"${i===0?' open':''}><summary>${escHtml(choice.name)}<span>展開路線</span></summary>${routes(choice.routes,`choice-${i}`)}</details>`).join('')}</div>`:plan.drive?`<div class="transport-drive-card"><span>${ic('car')}</span><div><strong>今天全程自駕</strong><small>按下方按鈕開啟當日主要地點導航；停車、休息站與道路狀況以當日為準。</small>${transportSegmentExtrasHTML(dayIdx,'drive-0')}</div></div>`:routes(plan.routes);
-  return `<section class="transport-plan"><div class="tp-head"><div><small>D${days[dayIdx].dayNum}・${days[dayIdx].date}</small><strong>今日交通</strong></div></div>${tpLiveBarHTML(dayIdx)}${plan.alert?`<div class="transport-alert">${ic('warn')} ${escHtml(plan.alert)}</div>`:''}${body}${customTransportHTML(dayIdx)}${legacyTransportExtrasHTML(dayIdx)}${transportAddBarHTML(dayIdx)}<div class="transport-actions"${[0,1,DAY_N-2,DAY_N-1].includes(dayIdx-D0)?' hidden style="display:none"':''}><a href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${encodeURIComponent(currentFieldValue('day'+dayIdx+'-nav','mapQuery',null)||navPlace((dayStays(dayIdx)[0]||{}).nav||'Queenstown Airport'))}" target="_blank" rel="noopener">${ic('pin')} 開啟今日導航</a><button type="button" class="edit-only tp-nav-fix" onclick="editSpotField(event,'day${dayIdx}-nav','mapQuery','今日導航目的地（地址、經緯度或關鍵字）')">修正導航</button><button type="button" class="edit-only tp-nav-fix" onclick="restoreTransportSteps(${dayIdx})">↺ 還原本日交通步驟</button></div></section>`;
+  return `<section class="transport-plan"><div class="tp-head"><div><small>D${days[dayIdx].dayNum}・${days[dayIdx].date}</small><strong>今日交通</strong></div></div>${tpLiveBarHTML(dayIdx)}${plan.alert?`<div class="transport-alert">${ic('warn')} ${escHtml(plan.alert)}</div>`:''}${body}${customTransportHTML(dayIdx)}${legacyTransportExtrasHTML(dayIdx)}${transportAddBarHTML(dayIdx)}<div class="transport-actions"${[0,1,DAY_N-2,DAY_N-1].includes(dayIdx-D0)?' hidden style="display:none"':''}><a href="${escAttr(dayRouteLink(dayIdx))}" target="_blank" rel="noopener">${ic('pin')} 看今天整條路線</a><button type="button" class="edit-only tp-nav-fix" onclick="editSpotField(event,'day${dayIdx}-nav','mapQuery','今日導航目的地（地址、經緯度或關鍵字）')">修正導航</button><button type="button" class="edit-only tp-nav-fix" onclick="restoreTransportSteps(${dayIdx})">↺ 還原本日交通步驟</button></div></section>`;
 }
 
 function setActiveDay(i) {
@@ -1743,11 +1749,10 @@ function jumpToSearchResult(dayIdx,key,listType){
     if(p!=null){dayIdx=p;listType='more';}
     else{const sp=spotByKey(key);setTab('itinerary');setActiveDay(sp&&sp.cat==='shopping'?'shop':'eat');setTimeout(()=>openSpotDetail(key),80);return;}
   }
-  setTab('itinerary');
+  routeSave();setTab('itinerary');
   routeTouch();activeDay=dayIdx;activeSubTabStore[dayIdx]=listType;
   renderDayChips();renderDayContent();
-  document.querySelectorAll('#globalSearchDesktop,#globalSearchMobile').forEach(input=>input.value='');
-  searchReset();
+  if(document.getElementById('globalSearchResultsDesktop')?.offsetParent)document.querySelectorAll('.global-search-results').forEach(el=>el.classList.remove('open'));
   setTimeout(()=>{
     const card=document.getElementById('spot-card-'+key);
     if(card){card.classList.add('open');openSpotCardKeys.add(String(key));card.scrollIntoView({behavior:'smooth',block:'center'});}
@@ -1755,9 +1760,9 @@ function jumpToSearchResult(dayIdx,key,listType){
     else if(listType==='transport')document.querySelector('.transport-plan')?.scrollIntoView({behavior:'smooth',block:'start'});
   },80);
 }
-document.addEventListener('keydown',event=>{if(event.key==='Escape')searchReset();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&searchState.q+searchState.type+searchState.book)searchReset();});
 document.addEventListener('click',event=>{
-  if(!event.target.closest?.('.global-search-input-wrap,.global-search-results,.gs-filter')){
+  if(!event.target.closest?.('.global-search-input-wrap,.global-search-results,.gs-filter,.spot-edit-modal,.undo-toast,.nav-btn')){
     document.querySelectorAll('.global-search-results').forEach(el=>el.classList.remove('open'));
   }
 });
@@ -1801,7 +1806,7 @@ function spotCardHTML(spot, key, isMainSpot, customMeta, orderInfo, fixedMeta){
   const displayDesc = currentFieldValue(idx, 'desc', spot.desc) || spot.desc;
   const displayFullDesc = currentFieldValue(idx, 'fullDesc', spot.fullDesc) || displayDesc;
   const navQuery = currentFieldValue(idx, 'mapQuery', null) || spot.mapQuery || displayName;
-  const safeName=escHtml(displayName),safeDesc=escHtml(displayDesc),safeFullDesc=escHtml(displayFullDesc);
+  const safeName=escHtml(spot.cat==='hotel'?cleanStay(displayName):displayName),safeDesc=escHtml(displayDesc),safeFullDesc=escHtml(displayFullDesc);
   const durVal = currentFieldValue(idx, 'dur', spot.dur);
   if(durVal) infoBits.push(`<div class="info-item"><div class="k field-k-row">建議停留<span class="field-edit-actions"><button onclick="event.stopPropagation(); editSpotField(event,'${idx}','dur','建議停留時間')" title="編輯">編輯</button><button onclick="event.stopPropagation(); clearSpotField(event,'${idx}','dur')" title="清空">${ic('close')}</button></span></div><div class="v">${escHtml(durVal)}</div></div>`);
   else infoBits.push(`<div class="info-item is-empty"><div class="k">建議停留</div><div class="v"><button class="field-add-btn" onclick="event.stopPropagation(); editSpotField(event,'${idx}','dur','建議停留時間')">＋ 新增</button></div></div>`);
@@ -1889,10 +1894,10 @@ function spotCardHTML(spot, key, isMainSpot, customMeta, orderInfo, fixedMeta){
     </div>` : '';
 
   if (!isMainSpot) {
-    return `<div class="sub-spot-card sub-spot-${spot.cat || 'other'}" id="spot-card-${idx}"><div class="sub-spot-header${coverUrl?' has-thumb':''}" onclick="toggleSpotDetails('${idx}')">${coverUrl?`<div class="gh-thumb sm">${coverImgHTML('guide-cover-img',coverUrl)}</div>`:''}<div class="sub-spot-header-content"><h4>${safeName} ${statusChipHTML(idx)}</h4><p class="short-desc">${safeDesc}</p>${miniStripHTML}</div>${favBtnHTML(idx,"inline")}<div class="chevron">▼</div></div><div class="sub-spot-details-wrap"><div class="sub-spot-details" onclick="event.stopPropagation()">${photoViewerHTML(idx,spot)}${customBar}${editSpotAreaHTML}<p class="full-desc">${safeFullDesc}</p>${candsHTML(spot)}${marksBoxHTML(idx)}${spot.recDishes ? `<div class="dish-tag">${ic('food')} 必點推薦：${escHtml(spot.recDishes)}</div>` : ''}${reorderableBlocksHTML}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${escAttr(mapsLink(navQuery))}" target="_blank" rel="noopener">導航</a><button class="btn btn-photo edit-only" onclick="event.stopPropagation(); editSpotField(event,'${idx}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字；留空＝用景點名稱）')">修正導航</button>${spot.link ? `<a class="btn btn-photo" href="${escAttr(spot.link)}" target="_blank" rel="noopener">${escHtml(spot.linkLabel)}</a>` : ''}<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">上傳照片</button>${resvButtonsHTML(idx,spot)}${mamaBtnHTML(idx)}${(eatAreaStore[idx]==='none'&&(spot.cat==='food'||spot.cat==='shopping'))?`<button class="btn btn-photo" onclick="event.stopPropagation();restoreEatShopItem('${idx}')">加回${spot.cat==='food'?'吃':'逛'}·旅途</button>`:''}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, '${idx}')">${subSpotsHTML(idx)}${pStrip}${collapseBtnHTML(idx)}</div></div></div>`;
+    return `<div class="sub-spot-card sub-spot-${spot.cat || 'other'}" id="spot-card-${idx}"><div class="sub-spot-header${coverUrl?' has-thumb':''}" onclick="toggleSpotDetails('${idx}')">${coverUrl?`<div class="gh-thumb sm">${coverImgHTML('guide-cover-img',coverUrl)}</div>`:''}<div class="sub-spot-header-content"><h4>${safeName} ${statusChipHTML(idx)}</h4><p class="short-desc">${safeDesc}</p>${miniStripHTML}</div>${favBtnHTML(idx,"inline")}<div class="chevron">▼</div></div><div class="sub-spot-details-wrap"><div class="sub-spot-details" onclick="event.stopPropagation()">${photoViewerHTML(idx,spot)}${photoCreditHTML(idx,spot)}${customBar}${editSpotAreaHTML}<p class="full-desc">${safeFullDesc}</p>${spot.flight?flightCardHTML(idx):''}${candsHTML(spot,idx)}${nearHTML(idx,spot,navQuery)}${marksBoxHTML(idx)}${spot.recDishes ? `<div class="dish-tag">${ic('food')} 必點推薦：${escHtml(spot.recDishes)}</div>` : ''}${reorderableBlocksHTML}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${escAttr(navLink(navQuery,activeDay,idx))}" target="_blank" rel="noopener">導航</a><button class="btn btn-photo edit-only" onclick="event.stopPropagation(); editSpotField(event,'${idx}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字；留空＝用景點名稱）')">修正導航</button>${spot.link ? `<a class="btn btn-photo" href="${escAttr(spot.link)}" target="_blank" rel="noopener">${escHtml(spot.linkLabel)}</a>` : ''}<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">上傳照片</button>${resvButtonsHTML(idx,spot)}${mamaBtnHTML(idx)}${(eatAreaStore[idx]==='none'&&(spot.cat==='food'||spot.cat==='shopping'))?`<button class="btn btn-photo" onclick="event.stopPropagation();restoreEatShopItem('${idx}')">加回${spot.cat==='food'?'吃':'逛'}·旅途</button>`:''}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, '${idx}')">${subSpotsHTML(idx)}${pStrip}${collapseBtnHTML(idx)}</div></div></div>`;
   }
 
-  return `<div class="guide-card${/^images\/gw\/(?!spot-|day)/.test(bg)?' is-art':''}" id="spot-card-${idx}"><div class="guide-header" style="--scrim:${CAT_SCRIM[spot.cat]||'22,34,70'}" onclick="toggleSpotDetails('${idx}')"><div class="gh-thumb"><img class="guide-cover-img" src="${escAttr(bg)}"${photoPosAttr(bg)} alt="" loading="lazy" onerror="imageErrorFallback(this)"><button class="photo-pos-btn edit-only" type="button" data-src="${escAttr(bg)}" onclick="openPhotoPosEditor(event,this)">調整位置</button></div><div class="guide-header-content"><div class="gh-meta"><span class="cat-label ${c.cls}">${c.emoji} ${c.label}</span>${statusChipHTML(idx)}</div>${spotWhenHTML(spot)}<h3>${safeName}</h3><p class="short-desc">${safeDesc}</p></div>${favBtnHTML(idx,"on-cover")}<div class="sp-acts">${spot.flight||/^(早點|回家)休息$/.test(spot.name)?'':`<a class="sp-nav" href="${escAttr(mapsLink(navQuery))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ic('pin')}導航</a>`}<div class="chevron">▼</div></div></div><div class="guide-details-wrap"><div class="guide-details" onclick="event.stopPropagation()">${photoViewerHTML(idx,spot)}${customBar}${editSpotAreaHTML}<p class="full-desc">${safeFullDesc}</p>${candsHTML(spot)}${marksBoxHTML(idx)}${reorderableBlocksHTML}${spot.tip?`<div class="tip-box"><b>${ic('camera')} 拍照與自駕小解密：</b>${escHtml(spot.tip)}</div>`:''}${spot.docMap?`<div class="tip-box" style="background: linear-gradient(120deg,#F6F3EA,#fff); border-color:#F1EADB; color:#4C2C1B;"><b>${ic('map')} 官方步道地圖與狀態：</b><a href="${escAttr(spot.docMap)}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">點此開啟</a></div>`:''}${spot.park?`<div class="park-box"><b>${ic('pin')} 停車＆自駕補給：</b>${escHtml(spot.park)}</div>`:''}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${escAttr(mapsLink(navQuery))}" target="_blank" rel="noopener">導航</a><button class="btn btn-photo edit-only" onclick="event.stopPropagation(); editSpotField(event,'${idx}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字；留空＝用景點名稱）')">修正導航</button>${spot.link ? `<a class="btn btn-photo" href="${escAttr(spot.link)}" target="_blank" rel="noopener">${escHtml(spot.linkLabel)}</a>` : ''}<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">上傳照片</button>${resvButtonsHTML(idx,spot)}${mamaBtnHTML(idx)}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, '${idx}')">${subSpotsHTML(idx)}${pStrip}${collapseBtnHTML(idx)}</div></div></div>`;
+  return `<div class="guide-card${/^images\/gw\/(?!spot-|day)/.test(bg)?' is-art':''}" id="spot-card-${idx}"><div class="guide-header" style="--scrim:${CAT_SCRIM[spot.cat]||'22,34,70'}" onclick="toggleSpotDetails('${idx}')"><div class="gh-thumb"><img class="guide-cover-img" src="${escAttr(bg)}"${photoPosAttr(bg)} alt="" loading="lazy" onerror="imageErrorFallback(this)"><button class="photo-pos-btn edit-only" type="button" data-src="${escAttr(bg)}" onclick="openPhotoPosEditor(event,this)">調整位置</button></div><div class="guide-header-content"><div class="gh-meta"><span class="cat-label ${c.cls}">${c.emoji} ${c.label}</span>${statusChipHTML(idx)}</div>${spotWhenHTML(spot)}<h3>${safeName}</h3><p class="short-desc">${safeDesc}</p>${spotHoursHTML(idx,spot)}</div>${favBtnHTML(idx,"on-cover")}<div class="sp-acts">${spot.flight||/^(早點|回家)休息$/.test(spot.name)?'':`<a class="sp-nav" href="${escAttr(navLink(navQuery,activeDay,idx))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${ic('pin')}導航</a>`}<div class="chevron">▼</div></div></div><div class="guide-details-wrap"><div class="guide-details" onclick="event.stopPropagation()">${photoViewerHTML(idx,spot)}${photoCreditHTML(idx,spot)}${customBar}${editSpotAreaHTML}<p class="full-desc">${safeFullDesc}</p>${spot.flight?flightCardHTML(idx):''}${candsHTML(spot,idx)}${nearHTML(idx,spot,navQuery)}${marksBoxHTML(idx)}${reorderableBlocksHTML}${spot.tip?`<div class="tip-box"><b>${ic('camera')} 拍照與自駕小解密：</b>${escHtml(spot.tip)}</div>`:''}${spot.docMap?`<div class="tip-box" style="background: linear-gradient(120deg,#F6F3EA,#fff); border-color:#F1EADB; color:#4C2C1B;"><b>${ic('map')} 官方步道地圖與狀態：</b><a href="${escAttr(spot.docMap)}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">點此開啟</a></div>`:''}${spot.park?`<div class="park-box"><b>${ic('pin')} 停車＆自駕補給：</b>${escHtml(spot.park)}</div>`:''}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${escAttr(navLink(navQuery,activeDay,idx))}" target="_blank" rel="noopener">導航</a><button class="btn btn-photo edit-only" onclick="event.stopPropagation(); editSpotField(event,'${idx}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字；留空＝用景點名稱）')">修正導航</button>${spot.link ? `<a class="btn btn-photo" href="${escAttr(spot.link)}" target="_blank" rel="noopener">${escHtml(spot.linkLabel)}</a>` : ''}<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">上傳照片</button>${resvButtonsHTML(idx,spot)}${mamaBtnHTML(idx)}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, '${idx}')">${subSpotsHTML(idx)}${pStrip}${collapseBtnHTML(idx)}</div></div></div>`;
 }
 
 /* 讀取檔案並自動壓縮：長邊限制在 1600px、轉存為 JPEG(品質0.82)，
@@ -1994,8 +1999,8 @@ function renderDayContent(){
   const d = days[activeDay];
   const curSubTab = activeSubTabStore[activeDay] || 'main';
   const stayList=dayStays(activeDay);
-  const stayBtns=stayList.length?`<span class="stay-quick-btns"><a class="stay-quick-nav" href="${escAttr(mapsLink(stayList[0].nav))}" target="_blank" rel="noopener">導航</a><button class="stay-quick-fix edit-only" type="button" onclick="editSpotField(event,'${stayList[0].key}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字）')">修正</button><button class="stay-quick-fix edit-only" type="button" onclick="editStayTimes(${activeDay},'${stayList[0].key}')">入住／退房</button></span>`:'';
-  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon">${ic('bed')}</div><div class="stay-quick-copy"><small>今晚</small><strong>${stayList.map(x=>escHtml(x.name)).join('、')}${stayInText(activeDay)}</strong></div>${stayBtns}</div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(x.name)}</em>`:''}${hotelAmenityChips(x.key)}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
+  const stayBtns=stayList.length?`<span class="stay-quick-btns"><a class="stay-quick-nav" href="${escAttr(navLink(stayNav(stayList[0]),activeDay,stayList[0].key))}" target="_blank" rel="noopener">導航</a><button class="stay-quick-fix edit-only" type="button" onclick="editSpotField(event,'${stayList[0].key}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字）')">修正</button><button class="stay-quick-fix edit-only" type="button" onclick="editStayTimes(${activeDay},'${stayList[0].key}')">入住／退房</button></span>`:'';
+  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon">${ic('bed')}</div><div class="stay-quick-copy"><small>今晚住</small><strong>${stayList.map(x=>{const j=docsData.indexOf(docForKey(x.key));return `<button type="button" class="mu-stay" onclick="${j>=0?`openBooking('doc:${j}')`:`editStayTimes(${activeDay},'${x.key}')`}">${escHtml(cleanStay(x.name))}${j>=0?bkChip(docsData[j].confirmed):''}</button>`;}).join('')}${stayInText(activeDay)}</strong></div>${stayBtns}</div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(cleanStay(x.name))}</em>`:''}${hotelAmenityChips(x.key)}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
 
   const lifeList = applyOrder(activeDay, 'life', getNaturalList(activeDay, 'life'));
 
@@ -2005,11 +2010,11 @@ function renderDayContent(){
   else mainSpotsHTML = `<div class="empty">今天以移動為主，沒有排景點。<br>航班、取還車與路線都在「交通」分頁。<br><button type="button" class="dp-link" onclick="switchSubTab(${activeDay},'transport')">看今天的交通 ›</button></div>`;
 
   let secondaryCardsHTML = !lifePane?'':lifeList.map(o=>spotCardHTML(o.spot, o.key, false, o.customMeta, {dayIdx:activeDay, listType:'life'}, o.fixedMeta)).join('');
-  if(!secondaryCardsHTML) secondaryCardsHTML = '<div class="empty">此區域今天暫無排定食衣住項目，歡迎在下方新增您的私房景點。</div>';
+  if(!secondaryCardsHTML) secondaryCardsHTML = '<div class="empty">今天還沒有吃的、住的或要買的，歡迎在下方新增您的私房景點。</div>';
 
   const addSpotFormHTML = `
     <div class="section-card edit-only" style="margin-top:4px;">
-      <h3 style="margin:0 0 10px;">${ic('plus')} 新增景點／食衣住項目</h3>
+      <h3 style="margin:0 0 10px;">${ic('plus')} 新增景點、餐廳或住宿</h3>
       <div style="display:flex; flex-direction:column; gap:8px;">
         <input type="text" id="newSpotName-${activeDay}" placeholder="景點名稱（必填）" style="padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px;">
         <select id="newSpotCat-${activeDay}" style="padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-family:inherit; font-size:13px;">
@@ -2044,36 +2049,37 @@ function renderDayContent(){
           ${d.dayDesc?`<p class="pg-sub">${phraseWrapHTML(d.dayDesc)}</p>`:''}
         </header>
       </div>
+      ${mustHTML(activeDay,stayQuickHTML)}
       ${d.gas?`<p class="pg-gas">${d.gas}</p>`:''}
       <div class="pg-facts">
         <div>${ic('car')}<small>車程</small><b>${escHtml(d.drive)}</b></div>
         ${daySunsetLine(activeDay)}
         <div class="wide">${ic('coat')}<small>穿搭</small><b>${phraseWrapHTML(d.wear)}</b></div>
       </div>
-      ${stayOutHTML(activeDay)}${stayQuickHTML}
+      ${stayOutHTML(activeDay)}
       ${dayBackupHTML(activeDay)}
       <div id="daySnowSlot">${daySnowBannerHTML(activeDay)}</div>
     </article>
     <div class="day-tools" id="dayTools" role="tablist" aria-label="當日工具"></div>
     <div id="day-card-${activeDay}">
       <div class="subtab-content${['weather','transport','routemap','eat'].includes(curSubTab)?'':' active'}" data-type="spots">
-        <div class="spots-pane${curSubTab==='more'?'':' active'}" data-view="main">${dayTimelineHTML(activeDay)}${mainSpotsHTML}${dayExtraHTML(activeDay)}<button onclick="setSpotsView(${activeDay},'life'); setTimeout(()=>document.getElementById('newSpotName-${activeDay}')?.focus(),200)" class="restore-default-btn">＋ 新增景點／食衣住項目</button></div>
+        <div class="spots-pane${curSubTab==='more'?'':' active'}" data-view="main">${dayTimelineHTML(activeDay)}${festHTML(activeDay)}${mainSpotsHTML}${dayExtraHTML(activeDay)}<button onclick="setSpotsView(${activeDay},'life'); setTimeout(()=>document.getElementById('newSpotName-${activeDay}')?.focus(),200)" class="restore-default-btn">＋ 新增景點、餐廳或住宿</button></div>
         <div class="spots-pane${curSubTab==='more'?' active':''}" data-view="life">${secondaryCardsHTML}${addSpotFormHTML}</div>
       </div>
       <div class="subtab-content${curSubTab==='weather'?' active':''}" data-type="weather">${curSubTab==='weather'?dayWeatherPanelHTML(activeDay):''}</div>
-      <div class="subtab-content${curSubTab==='transport'?' active':''}" data-type="transport">${transportHTML}${transportSpotCardsHTML(activeDay)}</div>
+      <div class="subtab-content${curSubTab==='transport'?' active':''}" data-type="transport">${transportHTML}${fuelHTML(activeDay)}${transportSpotCardsHTML(activeDay)}</div>
       <div class="subtab-content${curSubTab==='routemap'?' active':''}" data-type="routemap" style="background:#F6F4F0; border-radius:var(--r-lg); padding:12px; margin-bottom:16px;">${routeMapHTML}</div>
       <div class="subtab-content${curSubTab==='eat'?' active':''}" data-type="eat">${curSubTab==='eat'?dayEatPanelHTML(activeDay):''}</div>
     </div>
   `;
   if(typeof dayReviewHTML==='function')dayContent.insertAdjacentHTML('beforeend',dayReviewHTML(activeDay));
-  dayContent.insertAdjacentHTML('beforeend',`<div class="end-mama">${mamaBtnHTML('day'+activeDay,'wide')}<small>放不進任何景點的資訊，都可以記在這裡</small></div>`);
+  dayContent.insertAdjacentHTML('beforeend',`<div class="end-mama">${mamaBtnHTML('day'+activeDay,'wide')}<small>餐廳文章、交通提醒都可以整篇貼進來，全家都看得到。</small></div>`);
   {
     const _ei=Math.floor(Math.random()*CRITTER_IMGS.length);
     dayContent.insertAdjacentHTML('beforeend','<div class="end-note"><img class="bob" src="'+CRITTER_IMGS[_ei]+'" alt="" loading="lazy"><span>'+escHtml(END_NOTE_QUOTES[_ei%END_NOTE_QUOTES.length])+'</span></div>');
   }
   if(window.Story)Story.day(activeDay);
-  renderDayTools();tlMark();
+  renderDayTools();tlMark();renderCtx();
   if(curSubTab==='routemap')showDayMap(activeDay);
   restoreOpenSpotCards();
   /* 背景同步重繪時維持目前閱讀位置，避免畫面突然跳到其他地方。 */
@@ -2474,7 +2480,7 @@ function renderPackList(){
     const subHTML = subcats.map(sub=>{
       const entries=packData[cat].map((it,i)=>({it,i})).filter(x=>effectivePackSubcat(cat,x.it,subcats)===sub);
       if(!entries.length) return '';
-      return `<div class="pack-subgroup"><div class="pack-subgroup-title">${escHtml(sub)}</div>${entries.map(({it,i})=>`<div class="pack-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="togglePack('${jsQuote(cat)}',${i})"><div class="name shop-item-title">${escHtml(it.name)}</div><div class="qty"><button onclick="changeQty('${jsQuote(cat)}',${i},-1)">－</button><span>${Number(it.qty)||1}</span><button onclick="changeQty('${jsQuote(cat)}',${i},1)">＋</button></div><button class="pack-edit-btn edit-only" onclick="editPackItem('${jsQuote(cat)}',${i})">${ic('edit')}</button><button class="del" onclick="delPack('${jsQuote(cat)}',${i})">${ic('close')}</button></div>`).join('')}</div>`;
+      return `<div class="pack-subgroup"><div class="pack-subgroup-title">${escHtml(sub)}</div>${entries.map(({it,i})=>`<div class="pack-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="togglePack('${jsQuote(cat)}',${i})"><div class="name shop-item-title">${escHtml(it.name)}</div><div class="qty"><button aria-label="少一個" onclick="changeQty('${jsQuote(cat)}',${i},-1)">－</button><span>${Number(it.qty)||1}</span><button aria-label="多一個" onclick="changeQty('${jsQuote(cat)}',${i},1)">＋</button></div><button class="pack-edit-btn edit-only" onclick="editPackItem('${jsQuote(cat)}',${i})">${ic('edit')}</button><button class="del" aria-label="刪除" onclick="delPack('${jsQuote(cat)}',${i})">${ic('close')}</button></div>`).join('')}</div>`;
     }).join('');
     return `<section class="checklist-group pack-group pack-group-${catIdx}"><button class="checklist-group-head" onclick="toggleListSection('pack', '${jsQuote(cat)}')" aria-expanded="${isOpen}"><span>${ic(packIcon(cat))}${escHtml(noEmo(cat))}</span><small>${done}/${packData[cat].length}</small><b>${isOpen?ic('chevup'):ic('chevdown')}</b></button><div class="checklist-group-body ${isOpen?'open':''}">${subHTML || '<div class="empty compact">此分類目前沒有項目。</div>'}</div></section>`;
   }).join('');
@@ -2553,7 +2559,7 @@ function renderRulesList() {
         <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.6;">${escHtml(body)}</div>
         ${ruleImgsHTML(r,i)}
       </div>
-      <button class="del" onclick="delRule(${i})" style="margin-top:2px;">${ic('close')}</button>
+      <button class="del" aria-label="刪除" onclick="delRule(${i})" style="margin-top:2px;">${ic('close')}</button>
     </div>
   `;
   }).join('') + `
@@ -2600,10 +2606,10 @@ function addRuleItem() {
 
 /* ============ DYNAMIC DOCS/VOUCHERS ============ */
 /* 舊版預設的憑證說明：沒動過的換成新版，已附截圖或已確認的保留 */
-const OLD_DOCS={"去程 台灣 → 基督城": "4/3 出發・航班待訂", "租車（基督城取、皇后鎮還）": ["4/4–4/18"], "基督城住宿": ["4/4・1 晚","4/5–4/6・1 晚・機場旁"], "Akaroa 住宿": ["4/5–4/6・2 晚","4/6–4/7・1 晚"], "Geraldine 住宿": ["4/7–4/8・1 晚"], "Geraldine 住宿（備案 Tekapo）": "4/7・1 晚", "Twizel 住宿（優先）": ["4/8–4/11・4 晚","4/8–4/11・3 晚"], "Clyde 住宿（優先）": "4/12–4/14・3 晚", "Millbrook Resort（最高優先）": ["4/15–4/17・3 晚","4/14–4/16・2 晚"], "國內線 奧克蘭 → 基督城": ["4/5 約 20:00・待訂"], "國內線 皇后鎮 → 奧克蘭": ["4/17 早上・待訂"], "Fairlie 住宿（備案 Geraldine）": ["4/8–4/9・1 晚"], "箭鎮住宿（或機場旁）": ["4/16–4/17・1 晚"], "回程 皇后鎮 → 台灣": "4/18 出發・4/19 早上抵台・航班待訂"};
+const OLD_DOCS={"去程 台灣 → 基督城": "4/3 出發・航班待訂", "租車（基督城取、皇后鎮還）": ["4/4–4/18"], "基督城住宿": ["4/4・1 晚","4/5–4/6・1 晚・機場旁"], "Akaroa 住宿": ["4/5–4/6・2 晚","4/6–4/7・1 晚"], "Geraldine 住宿": ["4/7–4/8・1 晚"], "Geraldine 住宿（備案 Tekapo）": "4/7・1 晚", "Twizel 住宿（優先）": ["4/8–4/11・4 晚","4/8–4/11・3 晚"], "Clyde 住宿（優先）": "4/12–4/14・3 晚", "Millbrook Resort（最高優先）": ["4/15–4/17・3 晚","4/14–4/16・2 晚"], "國內線 奧克蘭 → 基督城": ["4/5 約 20:00・待訂","4/5・19:00 以後起飛・待訂"], "國內線 皇后鎮 → 奧克蘭": ["4/17 早上・待訂","4/17・12:00 前起飛・待訂"], "Fairlie 住宿（備案 Geraldine）": ["4/8–4/9・1 晚"], "箭鎮住宿（或機場旁）": ["4/16–4/17・1 晚"], "回程 皇后鎮 → 台灣": "4/18 出發・4/19 早上抵台・航班待訂"};
 const defaultDocsData = [
   {ic:'✈️',t:'去程 台北 → 奧克蘭 JX183',s:'4/4 20:50 起飛・4/5 16:10 抵達・經雪梨',chip:'航班',link:'',img:null,confirmed:false},
-  {ic:'✈️',t:'國內線 奧克蘭 → 基督城',s:'4/5・19:00 以後起飛・待訂',chip:'航班',link:'',img:null,confirmed:false},
+  {ic:'✈️',t:'國內線 奧克蘭 → 基督城',s:'4/5・19:00 以後起飛',chip:'航班',link:'',img:null,confirmed:false},
   {ic:'🚗',t:'租車（基督城取、皇后鎮還）',s:'4/6–4/17',chip:'租車',link:'',img:null,confirmed:false},
   {ic:'🏨',t:'基督城住宿',s:'4/5–4/7・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
   {ic:'🏨',t:'Akaroa 住宿',s:'4/7–4/8・1 晚',chip:'住宿',link:'',img:null,confirmed:false},
@@ -2611,7 +2617,7 @@ const defaultDocsData = [
   {ic:'🏨',t:'Twizel 住宿（優先）',s:'4/9–4/11・2 晚',chip:'住宿',link:'',img:null,confirmed:false},
   {ic:'🏨',t:'Clyde 住宿（優先）',s:'4/11–4/14・3 晚',chip:'住宿',link:'',img:null,confirmed:false},
   {ic:'🏨',t:'Millbrook Resort（最高優先）',s:'4/14–4/17・3 晚',chip:'住宿',link:'',img:null,confirmed:false},
-  {ic:'✈️',t:'國內線 皇后鎮 → 奧克蘭',s:'4/17・12:00 前起飛・待訂',chip:'航班',link:'',img:null,confirmed:false},
+  {ic:'✈️',t:'國內線 皇后鎮 → 奧克蘭',s:'4/17・12:00 前起飛',chip:'航班',link:'',img:null,confirmed:false},
   {ic:'✈️',t:'回程 奧克蘭 → 台北 JX184',s:'4/17 17:30 起飛・4/18 04:15 抵達・經雪梨',chip:'航班',link:'',img:null,confirmed:false}
 ];
 function mergeDocsWithDefaults(value){
@@ -2630,6 +2636,8 @@ function mergeDocsWithDefaults(value){
     const d=map.get(def.t);if(!d?.isNew)return;delete d.isNew;
     const at=out.findIndex(x=>names.indexOf(x.t)>i);at<0?out.push(d):out.splice(at,0,d);
   });
+  /* 四段機票都訂好了（2026-12-30）：只改一次，之後家人改什麼就是什麼 */
+  out.forEach(d=>{if(FLIGHT_BASE[d.t]&&!d.bk){d.bk=1;d.confirmed=true;}});
   return out;
 }
 let docsData = mergeDocsWithDefaults(JSON.parse(localStorage.getItem('nzautumn_docs')||'null'));
@@ -2641,27 +2649,26 @@ function docIconHTML(e){return ic({'🏨':'bed','🚗':'key','🚙':'key','🚕'
 function renderDocsList() {
   const wrap = document.getElementById('docsListWrap');
   if(!wrap) return;
-  wrap.innerHTML = docsData.map((d, i) => `
+  const subs=new Map(bookingList().map(b=>[b.id,b]));
+  wrap.innerHTML = docsData.map((d, i) => {const b=subs.get('doc:'+i)||{title:d.t,sub:d.s};return `
     <article class="voucher-card ${d.confirmed?'is-confirmed':''}">
-      <div class="voucher-main" onclick="handleDocClick(${i})">
-        <div class="voucher-icon">${docIconHTML(d.ic)}</div>
-        <div class="voucher-copy">
-          <div class="voucher-title">${escHtml(d.t)}</div>
-          <div class="voucher-sub">${escHtml(d.s)}</div>
-        </div>
-      </div>
+      <button type="button" class="voucher-main" onclick="openBooking('doc:${i}')">
+        <span class="voucher-icon">${docIconHTML(d.ic)}</span>
+        <span class="voucher-copy">
+          <span class="voucher-title">${escHtml(b.title)}${bkChip(d.confirmed)}</span>
+          <span class="voucher-sub">${escHtml(b.sub)}</span>
+          <span class="voucher-more">${FLIGHT_BASE[d.t]?'看航班資料':stayKeysFor(d).length?(stayInfo(d).name?'看住宿資料':'看候選、填飯店資料'):'看資料'}</span>
+        </span>
+      </button>
       <div class="voucher-actions">
-        <button class="voucher-status" onclick="toggleDocConfirmed(${i})">${d.confirmed?'已訂':'未訂'}</button>
-        ${d.img ? `<button class="voucher-upload has-file" onclick="openAttachModal('${d.img}')">${ic('phone')} 顯示截圖</button>
-                   <button class="voucher-remove" onclick="removeDocImg(${i})">移除截圖</button>`
-                : `<button class="voucher-upload" onclick="document.getElementById('docFile-${i}').click()">${ic('link')} 上傳截圖</button>`}
+        <button type="button" class="bk-set" onclick="setBooking('doc:${i}',${!d.confirmed})">${d.confirmed?'改回未訂':'標成已訂'}</button>
+        ${d.img ? `<button class="voucher-upload has-file" onclick="openAttachModal('${escAttr(d.img)}')">看截圖</button>
+                   <button class="voucher-remove edit-only" onclick="removeDocImg(${i})">移除截圖</button>`
+                : `<button class="voucher-upload" onclick="document.getElementById('docFile-${i}').click()">上傳截圖</button>`}
         <input type="file" id="docFile-${i}" accept="image/*" style="display:none" onchange="handleDocPhoto(event, ${i})">
       </div>
-    </article>
-  `).join('');
+    </article>`;}).join('');
 }
-function toggleDocConfirmed(i){ docsData[i].confirmed=!docsData[i].confirmed; persistDocs(); renderDocsList(); }
-function handleDocClick(i) { const d = docsData[i]; if(d.img) openAttachModal(d.img); else if(d.link) window.open(d.link, '_blank'); }
 async function handleDocPhoto(e,i){const f=e.target.files[0];e.target.value='';if(!f)return;try{docsData[i].img=await uploadMediaFile(f,'documents');persistDocs();renderDocsList();}catch(err){reportUploadError(err);updateSyncStatus(err);}}
 function removeDocImg(i) { const removed=docsData[i].img;docsData[i].img = null; persistDocs(); renderDocsList();offerUndo('已移除憑證截圖',()=>{docsData[i].img=removed;persistDocs();renderDocsList();}); }
 
@@ -2753,6 +2760,7 @@ function updateNetStatus(){
   const el = document.getElementById('netStatus');
   if(!el) return;
   const online = navigator.onLine;
+  document.body.classList.toggle('is-offline',!online);
   el.classList.toggle('online', online);
   el.classList.toggle('offline', !online);
   el.innerHTML = online
@@ -2765,7 +2773,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz24').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz25').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.classList.contains('leaflet-tile'))imageErrorFallback(e.target);},true);
@@ -2773,11 +2781,14 @@ document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.cl
 /* ============ TABS ============ */
 function setTab(tab) {
   routeTouch();
+  if(tab!==document.querySelector('.view.active')?.id.replace('view-',''))document.querySelectorAll('.nav-btn').forEach(b=>b.removeAttribute('aria-current'));
   document.querySelectorAll('.tab-btn, .nav-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll(`[onclick="setTab('${tab}')"]`).forEach(b => b.classList.add('active'));
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-'+tab).classList.add('active');
-  document.body.classList.toggle('at-cover',tab==='cover');
+  document.body.classList.toggle('at-cover',tab==='cover');document.body.dataset.tab=tab;
+  document.querySelector('.nav-btn.active')?.setAttribute('aria-current','page');renderCtx();
+  if(tab==='cover'||tab==='guide')renderBookCards();
   window.scrollTo({top:0, behavior:'auto'});
   if(tab === 'weather'){ setTimeout(refreshRainRadar, 100); renderSnowPanel(); prefetchSnow(false); }
 }
@@ -2848,7 +2859,7 @@ function openFormModal({title,fields,onSave,onDelete,saveText='儲存'}){
     else input=`<input type="text" data-f="${f.id}" value="${escAttr(f.value||'')}" placeholder="${escAttr(f.placeholder||'')}">`;
     return `<label class="spot-edit-field"><span>${escHtml(f.label)}</span>${input}</label>`;
   }).join('');
-  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${escHtml(title)}</h3><button class="spot-edit-modal-close" type="button" data-close>${ic('close')}</button></div><div class="spot-edit-modal-body">${fieldHTML}</div><div class="spot-edit-modal-actions">${onDelete?'<button type="button" class="spot-edit-reset" data-del>刪除</button>':''}<button type="button" class="spot-edit-save" data-save>${saveText}</button></div></div>`;
+  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${escHtml(title)}</h3><button class="spot-edit-modal-close" type="button" data-close aria-label="關閉">${ic('close')}</button></div><div class="spot-edit-modal-body">${fieldHTML}</div><div class="spot-edit-modal-actions">${onDelete?'<button type="button" class="spot-edit-reset" data-del>刪除</button>':''}<button type="button" class="spot-edit-save" data-save>${saveText}</button></div></div>`;
   document.body.appendChild(wrap);
   wrap.querySelector('[data-close]').onclick=()=>closeFormModal();
   wrap.querySelector('[data-save]').onclick=()=>{
@@ -2921,6 +2932,7 @@ function cycleAmenity(event,key,id){
   const next=cur==null?'yes':cur==='yes'?'no':null;
   fieldOverrideStore[fieldOverrideKey(key,'amen_'+id)]=next;
   persistFieldOverrides();
+  {const a=HOTEL_AMENITIES.find(x=>x.id===id);offerUndo(`${a.label}：${next==='yes'?'有':next==='no'?'沒有':'待確認'}`,()=>{fieldOverrideStore[fieldOverrideKey(key,'amen_'+id)]=cur;persistFieldOverrides();renderDayContent();});}
   renderDayContent();
   setTimeout(()=>document.getElementById('spot-card-'+key)?.classList.add('open'),50);
 }
@@ -2951,7 +2963,7 @@ function openPhotoPosEditor(event,btn){
   const fw=Math.min(360,window.innerWidth-56),fh=Math.round(fw*hh/hw);
   document.getElementById('photoPosModal')?.remove();
   const wrap=document.createElement('div');wrap.className='spot-edit-modal active';wrap.id='photoPosModal';
-  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('image')} 調整照片位置</h3><button class="spot-edit-modal-close" type="button" data-close>${ic('close')}</button></div><p class="pp-help">用手指（或滑鼠）在下方畫面上<b>拖曳照片</b>，調整封面要露出哪一段。這裡看到的就是封面實際顯示的樣子。</p><div class="pp-frame" style="width:${fw}px;height:${fh}px;"><img src="${escAttr(url)}" draggable="false" alt=""></div><div class="pp-fit"><button type="button" data-fit="cover">填滿封面（會裁切邊緣）</button><button type="button" data-fit="contain">完整顯示整張照片</button></div><div class="spot-edit-modal-actions"><button type="button" class="spot-edit-reset" data-reset>還原預設</button><button type="button" class="spot-edit-save" data-save>${ic('save')} 儲存位置</button></div></div>`;
+  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('image')} 調整照片位置</h3><button class="spot-edit-modal-close" type="button" data-close aria-label="關閉">${ic('close')}</button></div><p class="pp-help">用手指（或滑鼠）在下方畫面上<b>拖曳照片</b>，調整封面要露出哪一段。這裡看到的就是封面實際顯示的樣子。</p><div class="pp-frame" style="width:${fw}px;height:${fh}px;"><img src="${escAttr(url)}" draggable="false" alt=""></div><div class="pp-fit"><button type="button" data-fit="cover">填滿封面（會裁切邊緣）</button><button type="button" data-fit="contain">完整顯示整張照片</button></div><div class="spot-edit-modal-actions"><button type="button" class="spot-edit-reset" data-reset>還原預設</button><button type="button" class="spot-edit-save" data-save>${ic('save')} 儲存位置</button></div></div>`;
   document.body.appendChild(wrap);
   const frame=wrap.querySelector('.pp-frame'),img=frame.querySelector('img');
   const apply=()=>{img.style.objectFit=st.fit;img.style.objectPosition=`${st.x}% ${st.y}%`;wrap.querySelectorAll('[data-fit]').forEach(b=>b.classList.toggle('active',b.dataset.fit===st.fit));frame.classList.toggle('no-drag',st.fit==='contain');};
@@ -3315,7 +3327,7 @@ async function showSnapshots(){
   if(!list.length){alert('這台裝置目前沒有快照。網站每天第一次開啟時會自動保留最近 5 份。');return;}
   const wrap=document.createElement('div');wrap.className='spot-edit-modal active';wrap.id='formModal';
   wrap.addEventListener('click',e=>{if(e.target===wrap)closeFormModal();});
-  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('clock')} 本機快照</h3><button class="spot-edit-modal-close" type="button" data-close>${ic('close')}</button></div><div class="spot-edit-modal-body">${list.map(x=>`<div class="snap-row"><div><strong>${escHtml(x.label)}</strong><small>${new Date(x.at).toLocaleString('zh-TW',{hour12:false})}</small><small>${escHtml(backupSummary(x.backup))}</small></div><button type="button" data-snap="${x.id}">還原</button></div>`).join('')}</div></div>`;
+  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('clock')} 本機快照</h3><button class="spot-edit-modal-close" type="button" data-close aria-label="關閉">${ic('close')}</button></div><div class="spot-edit-modal-body">${list.map(x=>`<div class="snap-row"><div><strong>${escHtml(x.label)}</strong><small>${new Date(x.at).toLocaleString('zh-TW',{hour12:false})}</small><small>${escHtml(backupSummary(x.backup))}</small></div><button type="button" data-snap="${x.id}">還原</button></div>`).join('')}</div></div>`;
   document.body.appendChild(wrap);
   wrap.querySelector('[data-close]').onclick=()=>closeFormModal();
   wrap.querySelectorAll('[data-snap]').forEach(b=>b.onclick=()=>{const x=list.find(s=>s.id===b.dataset.snap);closeFormModal(true);if(x)restoreBackupFromObject(x.backup,x.label+' '+new Date(x.at).toLocaleDateString('zh-TW'));});
@@ -3323,7 +3335,7 @@ async function showSnapshots(){
 document.addEventListener('keydown',e=>{
   if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')&&!document.activeElement?.isContentEditable){
     const el=document.getElementById(window.innerWidth>=1050?'globalSearchDesktop':'globalSearchMobile');
-    if(el){e.preventDefault();setTab('itinerary');el.focus();}
+    if(el){e.preventDefault();if(window.innerWidth<1050)setTab('cover');el.focus();}
   }
 });
 setTimeout(()=>{try{saveSnapshot();}catch(e){}},4000);
@@ -3335,12 +3347,12 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz24-2026-12-30';
+const APP_VERSION='nz25-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
 function persistMarks(){safeSetItem('nzautumn_marks',marksStore);}
-const BOOK_STATUS={todo:{label:'待訂',cls:'todo'},booked:{label:'已訂',cls:'booked'},paid:{label:'已付款',cls:'paid'}};
+const BOOK_STATUS={todo:{label:'未訂',cls:'todo'},booked:{label:'已訂',cls:'booked'},paid:{label:'已付款',cls:'paid'}};
 function marksFor(key){return marksStore[key]||{};}
 function setMark(key,patch){
   const m={...marksFor(key),...patch};
@@ -3358,7 +3370,7 @@ function toggleFav(event,key){
   if(typeof activeDay==='string'&&window._eatFavOnly)renderDayContent();
 }
 function favBtnHTML(key,extra=''){const on=!!marksFor(key).fav;return `<button type="button" class="mark-star ${extra} ${on?'on':''}" data-fav="${escAttr(key)}" aria-pressed="${on}" aria-label="收藏" onclick="toggleFav(event,'${jsQuote(key)}')">${on?ic('starfill'):ic('star')}</button>`;}
-function statusChipHTML(key){const m=marksFor(key),s=BOOK_STATUS[m.status];return s?`<span class="book-chip ${s.cls}">${s.label}</span>`:'';}
+function statusChipHTML(key){const m=marksFor(key),s=BOOK_STATUS[m.status==='paid'&&!docForKey(key)?'paid':bookingStatus(key)];return s?`<span class="book-chip ${s.cls}">${s.label}</span>`:'';}
 function marksBoxHTML(key){
   const m=marksFor(key),s=BOOK_STATUS[m.status];
   const has=!!(s||m.info||m.remind);
@@ -3372,14 +3384,15 @@ function marksBoxHTML(key){
 function editMarks(key){
   const m=marksFor(key);
   openFormModal({title:'預約／提醒：'+markLabel(key),fields:[
-    {id:'status',label:'預約狀態',type:'select',value:m.status||'',options:[{value:'',label:'（不需要預約／未設定）'},{value:'todo',label:'待訂'},{value:'booked',label:'已訂'},{value:'paid',label:'已付款'}]},
+    {id:'status',label:'預約狀態',type:'select',value:m.status||(docForKey(key)||SPOT_BOOK[key]?bookingStatus(key):''),options:[{value:'',label:'（不需要預約／未設定）'},{value:'todo',label:'未訂'},{value:'booked',label:'已訂'},{value:'paid',label:'已付款'}]},
     {id:'info',label:'預約資訊（時間、人數、確認碼、電話…）',type:'textarea',rows:3,value:m.info||''},
     {id:'remindDate',label:'提醒日期（選填，格式 2026-12-01；當天會在行程頁最上方提醒）',value:m.remindDate||'',placeholder:'2026-12-01'},
     {id:'remind',label:'提醒內容（例如：出發前 3 天要打電話確認）',type:'textarea',rows:2,value:m.remind||''}],
     onSave:v=>{
       if(v.remindDate&&!/^\d{4}-\d{2}-\d{2}$/.test(v.remindDate)){alert('提醒日期格式請填 2026-12-01 這樣的年-月-日');return false;}
-      setMark(key,{status:v.status,info:v.info,remindDate:v.remindDate,remind:v.remind});
-      renderMarksBar();safeRenderDayContent();
+      const doc=docForKey(key);if(doc&&v.status){doc.confirmed=v.status!=='todo';persistDocs();}
+      setMark(key,{status:doc?'':v.status,info:v.info,remindDate:v.remindDate,remind:v.remind});
+      refreshBookings();safeRenderDayContent();
     },
     onDelete:()=>{setMark(key,{status:'',info:'',remindDate:'',remind:''});renderMarksBar();safeRenderDayContent();}});
 }
@@ -3392,10 +3405,8 @@ function markTargets(){
 }
 function marksCounts(){
   const t=markTargets(),c={fav:0,todo:0,booked:0,remind:0};
-  Object.entries(marksStore).forEach(([k,m])=>{
-    if(!t.has(k))return;
-    if(m.fav)c.fav++;if(m.status==='todo')c.todo++;if(m.status==='booked'||m.status==='paid')c.booked++;if(m.remind)c.remind++;
-  });
+  Object.entries(marksStore).forEach(([k,m])=>{if(!t.has(k))return;if(m.fav)c.fav++;if(m.remind)c.remind++;});
+  bookingList().forEach(b=>c[b.booked?'booked':'todo']++);
   return c;
 }
 /* (v49 已改寫，見檔案後段) */
@@ -3492,7 +3503,7 @@ async function forceRefreshApp(){
 }
 async function syncNowManual(){
   if(!cloudSync.enabled){if(cloudSync.lastError&&friendlySyncError(cloudSync.lastError)===SYNC_NOT_SET){closeToolsSheet();openSyncSetup();return;}alert('目前沒有連上雲端同步。請確認網路與登入狀態。');return;}
-  try{await flushCloudPush();await pollCloudChanges();cloudSync.lastOk=Date.now();renderDeviceStatus();alert('已同步。');}
+  try{await flushCloudPush();await pollCloudChanges();cloudSync.lastOk=Date.now();renderDeviceStatus();updateOfflineRow();showToast('同步完成，和雲端一致了');}
   catch(e){alert('同步失敗：'+String(e.message||e));}
 }
 async function diagnoseCloud(){
@@ -3511,7 +3522,7 @@ async function diagnoseCloud(){
   closeFormModal(true);
   const wrap=document.createElement('div');wrap.className='spot-edit-modal active';wrap.id='formModal';
   wrap.addEventListener('click',e=>{if(e.target===wrap)closeFormModal();});
-  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('search')} 這台 vs 雲端</h3><button class="spot-edit-modal-close" type="button" data-close>${ic('close')}</button></div><div class="spot-edit-modal-body"><p class="pp-help">${diffs.length?`有 ${diffs.length} 項不一致。通常按「立即同步」就會自動合併；若仍不一致，可選擇以哪一邊為準（系統會先自動存一份快照，可救回）。`:'這台與雲端完全一致。'}</p>${res.map(x=>`<div class="ds-row"><span>${escHtml(x.k.replace('nzautumn_',''))}</span><b>${label[x.st]}</b></div>`).join('')}${diffs.length?('<div class="pp-fit"><button type="button" data-pull>'+ic('cloud')+' 以雲端為準（覆蓋這台）</button><button type="button" data-push>'+ic('phone')+' 以這台為準（覆蓋雲端）</button></div>'):''}</div></div>`;
+  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>${ic('search')} 這台 vs 雲端</h3><button class="spot-edit-modal-close" type="button" data-close aria-label="關閉">${ic('close')}</button></div><div class="spot-edit-modal-body"><p class="pp-help">${diffs.length?`有 ${diffs.length} 項不一致。通常按「立即同步」就會自動合併；若仍不一致，可選擇以哪一邊為準（系統會先自動存一份快照，可救回）。`:'這台與雲端完全一致。'}</p>${res.map(x=>`<div class="ds-row"><span>${escHtml(syncName(x.k))}</span><b>${label[x.st]}</b></div>`).join('')}${diffs.length?('<div class="pp-fit"><button type="button" data-pull>'+ic('cloud')+' 以雲端為準（覆蓋這台）</button><button type="button" data-push>'+ic('phone')+' 以這台為準（覆蓋雲端）</button></div>'):''}</div></div>`;
   document.body.appendChild(wrap);
   wrap.querySelector('[data-close]').onclick=()=>closeFormModal();
   const pull=wrap.querySelector('[data-pull]'),push=wrap.querySelector('[data-push]');
@@ -3588,7 +3599,7 @@ function toggleUiMode(){
 function toggleTextSize(){setTextSize(document.body.classList.contains('large-text')?0:1);}
 function syncHeaderControls(){
   const t=document.getElementById('sizeBtn');
-  if(t){const big=document.body.classList.contains('large-text');t.textContent='Aa';t.classList.toggle('on',big);t.setAttribute('aria-label',big?'把字縮回標準大小':'把字放大');}
+  if(t){const big=document.body.classList.contains('large-text');t.classList.toggle('on',big);t.setAttribute('aria-label',big?'把字縮回標準大小':'把字放大');}
   let bar=document.getElementById('editModeBar');
   if(!bar&&document.querySelector('.app')){bar=document.createElement('div');bar.id='editModeBar';bar.className='edit-mode-bar';bar.innerHTML=('<span>'+ic('edit')+' 編輯模式中：可以修改、新增、刪除</span><button type="button" onclick="setUiMode(\'travel\')">完成編輯</button>');document.querySelector('.app').prepend(bar);}
 }
@@ -3602,7 +3613,7 @@ function renderMarksBar(){
 }
 function openMarksPanel(filter){
   filter=filter||'fav';
-  const names={fav:'收藏',todo:'待訂',booked:'已訂',remind:'提醒'};
+  const names={fav:'收藏',todo:'未訂',booked:'已訂',remind:'提醒'};
   const t=markTargets(),c=marksCounts();
   const rows=Object.entries(marksStore).filter(([k,m])=>t.has(k)&&(filter==='fav'?m.fav:filter==='todo'?m.status==='todo':filter==='booked'?(m.status==='booked'||m.status==='paid'):m.remind)).map(([k,m])=>({k,m,t:t.get(k)}));
   rows.sort((a,b)=>(a.t.dayIdx??99)-(b.t.dayIdx??99));
@@ -3610,8 +3621,9 @@ function openMarksPanel(filter){
   const wrap=document.createElement('div');wrap.className='spot-edit-modal active';wrap.id='formModal';
   wrap.addEventListener('click',e=>{if(e.target===wrap)closeFormModal();});
   const tabs=Object.keys(names).map(f=>`<button type="button" class="mk-tab ${f===filter?'on':''}" data-tab="${f}">${names[f]} <b>${c[f]}</b></button>`).join('');
-  const body=rows.length?rows.map(({k,m,t:x})=>`<div class="snap-row"><div><strong>${escHtml(x.name)}</strong><small>${x.dayIdx!=null?`D${days[x.dayIdx].dayNum}・${days[x.dayIdx].date}`:(x.kind==='eat'?'吃·旅途 我的收藏':'逛·旅途 我的收藏')}</small>${statusChipHTML(k)}${m.info?`<small>${escHtml(m.info)}</small>`:''}${m.remind?`<small>${ic('bell')} ${m.remindDate?escHtml(m.remindDate)+' ':''}${escHtml(m.remind)}</small>`:''}</div><button type="button" data-go="${escAttr(k)}">前往</button></div>`).join(''):`<div class="empty-art"><img src="images/sheep-yellow.webp" alt="" loading="lazy"><p>目前沒有項目。<br>在景點或餐廳卡片點 ${ic('star')} 收藏，<br>或在編輯模式設定預約／提醒。</p></div>`;
-  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>收藏與預約</h3><button class="spot-edit-modal-close" type="button" data-close>${ic('close')}</button></div><div class="mk-tabs">${tabs}</div><div class="spot-edit-modal-body">${body}</div></div>`;
+  const bk=filter==='todo'||filter==='booked';
+  const body=bk?bookingList().filter(b=>b.booked===(filter==='booked')).map(bkRowHTML).join('')||`<p class="bk-none">${filter==='todo'?'全部都訂好了！':'還沒有訂好的項目'}</p>`:rows.length?rows.map(({k,m,t:x})=>`<div class="snap-row"><div><strong>${escHtml(x.name)}</strong><small>${x.dayIdx!=null?`D${days[x.dayIdx].dayNum}・${days[x.dayIdx].date}`:(x.kind==='eat'?'吃·旅途 我的收藏':'逛·旅途 我的收藏')}</small>${statusChipHTML(k)}${m.info?`<small>${escHtml(m.info)}</small>`:''}${m.remind?`<small>${ic('bell')} ${m.remindDate?escHtml(m.remindDate)+' ':''}${escHtml(m.remind)}</small>`:''}</div><button type="button" data-go="${escAttr(k)}">前往</button></div>`).join(''):`<div class="empty-art"><img src="${G('holding-leaf')}" alt="" loading="lazy"><p>目前沒有項目。<br>在景點或餐廳卡片點 ${ic('star')} 收藏，<br>或在編輯模式設定預約／提醒。</p></div>`;
+  wrap.innerHTML=`<div class="spot-edit-modal-card"><div class="spot-edit-modal-head"><h3>收藏與預約</h3><button class="spot-edit-modal-close" type="button" data-close aria-label="關閉">${ic('close')}</button></div><div class="mk-tabs">${tabs}</div><div class="spot-edit-modal-body">${body}</div></div>`;
   document.body.appendChild(wrap);
   wrap.querySelector('[data-close]').onclick=()=>closeFormModal();
   wrap.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openMarksPanel(b.dataset.tab));
@@ -3770,7 +3782,7 @@ function renderDayTools(){
   if(typeof activeDay==='number')lastNumericDay=activeDay;
   const numeric=typeof activeDay==='number';
   const cur=numeric?(activeSubTabStore[activeDay]||'main'):'';
-  const tools=[['itinerary','景點'],['weather','當日天氣'],['transport','交通'],['routemap','路線圖'],['more','食衣住']];
+  const tools=[['itinerary','景點'],['weather','當日天氣'],['transport','交通'],['routemap','路線圖'],['more','吃住買']];
   const isOn=t=>t==='itinerary'?(numeric&&cur==='main'):(t==='eat'&&!numeric)?true:cur===t;
   el.innerHTML=tools.map(([t,l])=>`<button type="button" class="day-tool t-${t}${isOn(t)?' active':''}" data-type="${t}" aria-pressed="${isOn(t)}" onclick="goDayTool('${t}')">${l}</button>`).join('');
 }
@@ -3785,7 +3797,7 @@ function toggleDayTool(t){goDayTool(t);}
 
 /* ---------- MaMa 按鈕（放在導航等按鈕同一區，帶線條圖示） ---------- */
 const MAMA_SVG='<svg class="mama-ic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9h6M9 13h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-function mamaInner(n){return `${MAMA_SVG}<span>MaMa</span>${n?`<b>${n}</b>`:''}`;}
+function mamaInner(n){return `${MAMA_SVG}<span>家人筆記</span>${n?`<b>${n}</b>`:''}`;}
 function mamaBtnHTML(key,variant){
   const n=mamaCount(key);
   return `<button type="button" class="btn btn-mama${variant==='wide'?' wide':''}" data-mama="${escAttr(key)}" onclick="event.stopPropagation();openMama('${jsQuote(key)}')">${mamaInner(n)}</button>`;
@@ -3992,7 +4004,8 @@ function leafBurst(x,y){
   }
 }
 function spawnPeek(){
-  if(critterBusy())return false;
+  /* 只在封面出現，才不會遮到行程的字 */
+  if(critterBusy()||!document.body.classList.contains('at-cover'))return false;
   const l=critterLayer();if(l.querySelector('.critter-peek'))return false;
   const side=Math.random()<.5?'left':'right';
   const el=document.createElement('div');el.className='critter-peek '+side;
@@ -4084,7 +4097,7 @@ function afterPlanChange(){
 function openPlanModal(key){
   const cur=planOf(key);
   const name=(spotByKey(key)||{}).name||key;
-  openFormModal({title:'排入哪一天：'+name,fields:[{id:'day',label:'日期（排入後，會出現在該日的「食衣住」）',type:'select',value:cur==null?'':String(cur),options:[{value:'',label:'不排入行程'},...days.map((d,i)=>({value:String(i),label:`D${d.dayNum}・${d.date}（週${d.weekday}）${d.title}`})).filter(o=>inPlan(o.value))]}],
+  openFormModal({title:'排入哪一天：'+name,fields:[{id:'day',label:'日期（排入後，會出現在該日的「吃住買」）',type:'select',value:cur==null?'':String(cur),options:[{value:'',label:'不排入行程'},...days.map((d,i)=>({value:String(i),label:`D${d.dayNum}・${d.date}（週${d.weekday}）${d.title}`})).filter(o=>inPlan(o.value))]}],
     onSave:v=>{eatPlanStore[key]=v.day===''?'none':Number(v.day);persistEatPlan();afterPlanChange();}});
 }
 function unplanItem(key){
@@ -4197,7 +4210,7 @@ function shopGalleryHTML(){
 function shopItemEditHTML(it,i){
   const imgs=shopImgs(it);
   const photosHTML=imgs.length?`<div class="shop-photo-row">${imgs.map((src,pi)=>`<div class="shop-photo"><img src="${escAttr(src)}" data-src="${escAttr(src)}" onclick="openAttachModal(this.dataset.src)"><button onclick="removeShopImg(${i},${pi})">${ic('close')}</button></div>`).join('')}</div>`:'';
-  return `<div class="pack-item shop-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="toggleShop(${i})"><div class="name shop-item-title">${escHtml(it.name)}</div><div class="qty"><button onclick="document.getElementById('shopFile-${i}').click()" class="camera-btn">照片</button><button onclick="changeShopQty(${i},-1)">－</button><span>${Number(it.qty)||1}</span><button onclick="changeShopQty(${i},1)">＋</button></div><button class="pack-edit-btn" onclick="editShopItem(${i})" title="修改名稱、分類與說明">${ic('edit')}</button><button class="del" onclick="delShop(${i})">${ic('close')}</button><input type="file" id="shopFile-${i}" accept="image/*" multiple style="display:none" onchange="handleShopPhoto(event, ${i})">${it.location?`<div class="shop-note">${escHtml(it.location)}</div>`:''}<div class="shop-extra edit-only"><textarea rows="2" placeholder="說明：品牌、規格、想買的店…（旅行模式會顯示在圖片下方）" onchange="setShopLocation(${i}, this.value)">${escHtml(it.location||'')}</textarea></div>${photosHTML}</div>`;
+  return `<div class="pack-item shop-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="toggleShop(${i})"><div class="name shop-item-title">${escHtml(it.name)}</div><div class="qty"><button onclick="document.getElementById('shopFile-${i}').click()" class="camera-btn">照片</button><button aria-label="少一個" onclick="changeShopQty(${i},-1)">－</button><span>${Number(it.qty)||1}</span><button aria-label="多一個" onclick="changeShopQty(${i},1)">＋</button></div><button class="pack-edit-btn" onclick="editShopItem(${i})" title="修改名稱、分類與說明">${ic('edit')}</button><button class="del" aria-label="刪除" onclick="delShop(${i})">${ic('close')}</button><input type="file" id="shopFile-${i}" accept="image/*" multiple style="display:none" onchange="handleShopPhoto(event, ${i})">${it.location?`<div class="shop-note">${escHtml(it.location)}</div>`:''}<div class="shop-extra edit-only"><textarea rows="2" placeholder="說明：品牌、規格、想買的店…（旅行模式會顯示在圖片下方）" onchange="setShopLocation(${i}, this.value)">${escHtml(it.location||'')}</textarea></div>${photosHTML}</div>`;
 }
 function renderShopList(){
   const wrap=document.getElementById('shopListWrap');if(!wrap)return;
@@ -4229,6 +4242,7 @@ const IMAGE_CACHE_NAME='nzautumn-images-persist';
 function collectAllImageUrls(){
   const set=new Set();
   const isImg=v=>typeof v==='string'&&/^https?:\/\//i.test(v);
+  (window._siteImages||[]).forEach(u=>set.add(u));
   const walk=v=>{if(!v)return;if(isImg(v)){set.add(v);return;}if(Array.isArray(v))v.forEach(walk);else if(typeof v==='object')Object.values(v).forEach(walk);};
   days.forEach(d=>[...(d.spots||[]),...(d.moreSpots||[])].forEach(s=>{if(isImg(s.img))set.add(s.img);}));
   [photoStore,coverStore,routeMapStore,foliageMapStore,transportExtrasStore].forEach(walk);
@@ -4240,16 +4254,23 @@ function collectAllImageUrls(){
   return [...set];
 }
 const precacheState={done:0,failed:0,total:0,running:false};
+/* 網站自己的圖（插圖、實景照）由 Service Worker 給清單，和家人上傳的一起算 */
+async function loadSiteImages(){
+  if(window._siteImages)return;
+  try{const t=await(await (await caches.match('./sw.js')||fetch('sw.js',{cache:'no-store'}))).text();window._siteImages=[...new Set(t.match(/\.\/images\/[^"]+\.(?:webp|png|jpg)/g)||[])].map(u=>new URL(u,location.href).href);}catch(e){}
+}
 async function offlineImageStatus(){
+  if(window.caches)await loadSiteImages();
   const urls=collectAllImageUrls();
   if(!window.caches)return {cached:0,total:urls.length,supported:false};
   const c=await caches.open(IMAGE_CACHE_NAME);let cached=0;
-  for(const u of urls){if(await c.match(u))cached++;}
+  for(const u of urls){if(await c.match(u)||(u.startsWith(location.origin)&&await caches.match(u,{ignoreSearch:true})))cached++;}
   return {cached,total:urls.length,supported:true};
 }
 async function startOfflinePrecache(manual){
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){if(manual)alert('離線功能需要「重新整理一次」後才會啟用。請重新整理再試。');return;}
   if(!navigator.onLine){if(manual)alert('目前離線，無法下載。');return;}
+  await loadSiteImages();
   const urls=collectAllImageUrls();
   precacheState.running=true;precacheState.done=0;precacheState.failed=0;precacheState.total=urls.length;
   updateOfflineRow();
@@ -4259,7 +4280,8 @@ async function updateOfflineRow(){
   const el=document.getElementById('offlineStatusRow');if(!el)return;
   if(precacheState.running){el.textContent=`下載中… ${precacheState.done + precacheState.failed} / ${precacheState.total}`;return;}
   const st=await offlineImageStatus();
-  el.textContent=st.supported?`圖片已存 ${st.cached} / ${st.total} 張（沒網路也看得到）`:'這個瀏覽器不支援離線圖片';
+  let at=0;try{at=+localStorage.getItem('nzautumn_precache_at')||0;}catch(e){}
+  el.innerHTML=st.supported?`圖片已存 <b>${st.cached}</b> / ${st.total} 張${st.cached>=st.total&&st.total?'，沒網路也看得到':'，按下面下載其他的'}<br>上次下載圖片：${at?fmtTime(at):'還沒下載過'}<br>上次同步資料：${cloudSync.lastOk?fmtTime(cloudSync.lastOk):lastSyncText()}`:'這個瀏覽器不支援離線圖片';
 }
 if(navigator.serviceWorker){
   navigator.serviceWorker.addEventListener('message',e=>{
@@ -4536,7 +4558,7 @@ function openMama(key){
   mamaUI.key=key;mamaUI.editing=null;mamaUI.open=new Set();
   const wrap=document.createElement('div');wrap.id='mamaModal';wrap.className='mama-page';
   const name=markLabel(key);
-  wrap.innerHTML=`<div class="mama-top"><button type="button" class="mama-back" data-close>‹ 返回</button><div class="mama-title"><span>MaMa 的筆記</span><b>${escHtml(name)}</b></div></div>
+  wrap.innerHTML=`<div class="mama-top"><button type="button" class="mama-back" data-close>‹ 返回</button><div class="mama-title"><span>家人筆記</span><b>${escHtml(name)}</b></div></div>
     <div class="mama-body"><div class="mama-compose"><input id="mamaTitleInput" class="mama-title-input" type="text" maxlength="60" placeholder="標題（選填，例如：餐廳心得、交通提醒）"><textarea id="mamaText" rows="6" placeholder="在這裡貼上或輸入資訊（可以整篇部落格文章直接貼上）"></textarea><div class="mama-compose-row"><small id="mamaCount">0 字</small><button type="button" class="mama-cancel" id="mamaCancel" hidden>取消編輯</button><button type="button" class="mama-save" id="mamaSave">儲存</button></div></div><div id="mamaList"></div></div>`;
   document.body.appendChild(wrap);
   document.body.classList.add('mama-open');
@@ -4686,7 +4708,7 @@ function gallCardHTML(o){
   if(o.planDay!=null)planBtn=(p===o.planDay)?`<button type="button" class="on" onclick="unplanItem('${q}')">移出今天</button>`:`<button type="button" class="pri" onclick="planTodayQuick('${q}',${o.planDay})">排入今天</button>`;
   else planBtn=`<button type="button" class="${p!=null?'on':'pri'}" onclick="openPlanModal('${q}')">${p!=null?'改日期':'排入日期'}</button>`;
   const edit=o.editId?`<button type="button" class="edit-only" onclick="editEatShop('${o.editId}')">修改</button><button type="button" class="edit-only" onclick="deleteEatShop('${o.editId}')">刪除</button>`:(o.areaKey?`<button type="button" class="edit-only" onclick="editEatArea('${o.areaKey}')">區域</button>`:'');
-  return `<article class="gall-card"><div class="gall-img" onclick="openSpotDetail('${q}')">${cover}${favBtnHTML(o.key,'on-cover')}${planTag}</div><div class="gall-body"><strong>${escHtml(o.name)}${statusChipHTML(o.key)}</strong>${hoursHTML}${o.desc?`<p>${escHtml(o.desc)}</p>`:''}<div class="gall-actions"><a href="${escAttr(mapsLink(o.nav))}" target="_blank" rel="noopener">導航</a>${walk}<button type="button" onclick="openSpotDetail('${q}')">詳情</button>${resv}${planBtn}${edit}</div></div></article>`;
+  return `<article class="gall-card"><div class="gall-img" onclick="openSpotDetail('${q}')">${cover}${favBtnHTML(o.key,'on-cover')}${planTag}</div><div class="gall-body"><strong>${escHtml(o.name)}${statusChipHTML(o.key)}</strong>${hoursHTML}${o.desc?`<p>${escHtml(o.desc)}</p>`:''}<div class="gall-actions"><a href="${escAttr(navLink(o.nav))}" target="_blank" rel="noopener">導航</a>${walk}<button type="button" onclick="openSpotDetail('${q}')">詳情</button>${resv}${planBtn}${edit}</div></div></article>`;
 }
 /* ---------- 照片：大圖＋縮圖列（點縮圖換大圖，可左右切換），管理按鈕在編輯模式 ---------- */
 function photoViewerHTML(idx,spot){
@@ -4748,6 +4770,8 @@ function tpDestination(dayIdx,toText,isLast){
     if(st)return {name:st.name,nav:st.nav};
   }
   if(!core)return null;
+  if(core==='國際航廈'||core==='國內航廈')return {name:core,nav:`Auckland Airport ${core==='國際航廈'?'International':'Domestic'} Terminal`};
+  if(core==='Little River')return {name:core,nav:core}; /* 和 Hilltop 寫在同一張卡，不能導到山頂去 */
   const list=[...getNaturalList(dayIdx,'main'),...getNaturalList(dayIdx,'life'),...(prevPlanDay(dayIdx)>=0?getNaturalList(prevPlanDay(dayIdx),'life').filter(o=>o.spot.cat==='hotel'):[])].filter(o=>o.spot&&!o.spot.pool&&o.spot.cat!=='transport');
   const hit=list.find(o=>{const n=currentFieldValue(o.key,'name',o.spot.name)||o.spot.name;return n===core||n.includes(core)||core.includes(n);});
   if(hit){const n=currentFieldValue(hit.key,'name',hit.spot.name)||hit.spot.name;return {name:n,nav:currentFieldValue(hit.key,'mapQuery',null)||hit.spot.mapQuery||n};}
@@ -4760,16 +4784,16 @@ function tpTravelMode(mode){
   if(/計程車|自駕|開車/.test(m))return 'driving';
   return 'transit';
 }
-function tpDirLink(nav,travelmode){
+function tpDirLink(nav,travelmode,from){
   const v=String(nav||'').trim();
   if(/^https?:\/\//i.test(v))return v;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(/^[-+]?\d/.test(v)?v:navPlace(v))}&travelmode=${travelmode}`;
+  return `https://www.google.com/maps/dir/?api=1${from?`&origin=${encodeURIComponent(gmPlace(from))}`:''}&destination=${encodeURIComponent(/^[-+]?\d/.test(v)?v:navPlace(v))}&travelmode=${travelmode}`;
 }
 function tpGoButtonsHTML(dayIdx,r,isLast){
   if(/航空|飛機|航班|星宇|國內線|回家|取車/.test(String(r.mode||'')))return '';
   const dest=tpDestination(dayIdx,r.to,isLast);if(!dest)return '';
   const tm=tpTravelMode(r.mode);
-  return `<div class="tp-go"><a href="${escAttr(tpDirLink(dest.nav,tm))}" target="_blank" rel="noopener">導航到 ${escHtml(dest.name)}</a></div>`;
+  return `<div class="tp-go"><a href="${escAttr(tpDirLink(dest.nav,tm,dayIdx===tripTodayIndex()?'':legFrom(r.from)))}" target="_blank" rel="noopener">導航到 ${escHtml(dest.name)}</a></div>`;
 }
 function transportAddBarHTML(dayIdx){
   return `<div class="tp-add edit-only"><button type="button" onclick="addTransportStep(${dayIdx})">＋ 新增交通步驟</button></div>${transportSegmentExtrasHTML(dayIdx,'panel')}`;
@@ -4896,7 +4920,7 @@ function removeSubSpotImg(key,id,i){
 function subSpotsHTML(idx){
   const list=subSpotsFor(idx);
   const q=jsQuote(idx);
-  const items=list.map(r=>`<div class="sub2"><div class="sub2-main"><b>${escHtml(r.name)}</b>${r.dur?`<span class="sub2-dur">${escHtml(r.dur)}</span>`:''}${r.note?`<p>${escHtml(r.note)}</p>`:''}${subSpotImgsHTML(idx,r)}</div><div class="sub2-acts"><a class="sub2-nav" href="${escAttr(mapsLink(r.nav||r.name))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航</a><span class="edit-only sub2-edit"><button type="button" onclick="event.stopPropagation();editSubSpot('${q}','${r.id}')">編輯</button><button type="button" class="del" onclick="event.stopPropagation();deleteSubSpot('${q}','${r.id}')">刪除</button></span></div></div>`).join('');
+  const items=list.map(r=>`<div class="sub2"><div class="sub2-main"><b>${escHtml(r.name)}</b>${r.dur?`<span class="sub2-dur">${escHtml(r.dur)}</span>`:''}${r.note?`<p>${escHtml(r.note)}</p>`:''}${subSpotImgsHTML(idx,r)}</div><div class="sub2-acts"><a class="sub2-nav" href="${escAttr(navLink(r.nav||r.name))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航</a><span class="edit-only sub2-edit"><button type="button" onclick="event.stopPropagation();editSubSpot('${q}','${r.id}')">編輯</button><button type="button" class="del" onclick="event.stopPropagation();deleteSubSpot('${q}','${r.id}')">刪除</button></span></div></div>`).join('');
   if(!items)return `<div class="subspots edit-only" onclick="event.stopPropagation()"><button type="button" class="subspots-add" onclick="event.stopPropagation();addSubSpot('${q}')">＋ 新增副景點</button></div>`;
   return `<div class="subspots" onclick="event.stopPropagation()"><div class="subspots-head"><b>副景點</b><em>${list.length}</em></div>${items}<button type="button" class="subspots-add edit-only" onclick="event.stopPropagation();addSubSpot('${q}')">＋ 新增副景點</button></div>`;
 }
@@ -4971,7 +4995,7 @@ function openSpotDayModal(key){
 
 /* ============ hk19（移植京丹雅行 v85）：出發前待辦（全家共用，誰勾的會顯示名字） ============ */
 const TODO_SEED=[
-  {id:'todo-nz-flight',text:'訂機票：星宇 JX183（4/4 去）、JX184（4/17 回）；再加國內線 奧克蘭→基督城（4/5，19:00 以後）、皇后鎮→奧克蘭（4/17，12:00 前起飛）',due:'2027-01-10'},
+  {id:'todo-nz-flight',text:'機票都訂好了。把兩段國內線的班號和時間填到「行程票券與住宿總匯」',due:'2027-01-10'},
   {id:'todo-nz-millbrook',text:'最優先：Millbrook Resort 4/14–4/17（3 晚，撞箭鎮秋天節）',due:'2027-01-10'},
   {id:'todo-nz-twizel',text:'優先：Twizel 4/9–4/11（2 晚，會遇到學校假期，選可免費取消）',due:'2027-01-15'},
   {id:'todo-nz-clyde',text:'優先：Clyde 4/11–4/14（3 晚，整棟選擇少）',due:'2027-01-15'},
@@ -5099,7 +5123,7 @@ function dayReviewHTML(i){
   const card=([k,r])=>{const ms=moodList(r.mood).map(moodInfo);const mi=ms[0];return `<div class="rv-item${k===me?' mine':''}"><div class="rv-head">${mi?`<img class="rv-deer" src="${mi.img}" alt="${escAttr(mi.label)}" width="56" height="56">`:`<span class="rv-av">${escHtml(String(r.name||'?').slice(0,1).toUpperCase())}</span>`}<div class="rv-who"><b>${escHtml(r.name||'家人')}${k===me?'<em>（我）</em>':''}</b></div></div>${ms.length?`<div class="rv-moods">${ms.map((x,n)=>`<span class="rv-mood" style="--mc:${x.color}" title="${escAttr(x.label)}">${n?`<img src="${x.img}" alt="" width="26" height="26">`:''}<b>${escHtml(x.title)}</b><small>${escHtml(x.label)}</small></span>`).join('')}</div>`:''}${r.text?`<p>${brText(r.text)}</p>`:''}${r.img?`<img class="rv-img" src="${escAttr(r.img)}" data-src="${escAttr(r.img)}" alt="" loading="lazy" onclick="openAttachModal(this.dataset.src)">`:''}${k===me?`<div class="rv-acts"><button type="button" onclick="editMyReview(${i})">修改</button><button type="button" class="rv-del" onclick="deleteMyReview(${i})">刪除</button></div>`:''}</div>`;};
   const mine=day[me]&&(day[me].text||day[me].img||day[me].mood);
   const email=myEmail();
-  return `<section class="day-review"><img class="ng-deco ng-deco-review" src="images/gw/golden-leaves.webp" alt="" aria-hidden="true"><h3><img src="images/gw/sheep-photographer.webp" alt="" width="40" height="40">今日回顧</h3><p class="rv-sub">今天過得怎麼樣呀？選幾隻小羊代表你的心情，再說說今天最喜歡的瞬間～全家都看得到喔</p>${entries.map(card).join('')||'<div class="rv-empty">還沒有人寫喔～<br>睡前來跟小羊說說今天吧！</div>'}${mine?'':`<button type="button" class="rv-add" onclick="editMyReview(${i})">＋ 寫我的回顧</button>`}${CLOUD_CONFIGURED?'':'<!--'}<p class="rv-acct">${email?`目前用 <b>${escHtml(email)}</b> 寫`:'目前沒有登入'}・<button type="button" class="rv-switch" onclick="logoutFamily()">不是你？換帳號</button></p>${CLOUD_CONFIGURED?'':'-->'}</section>`;
+  return `<section class="day-review"><h3><img src="images/gw/sheep-photographer.webp" alt="" width="40" height="40">今日回顧</h3><p class="rv-sub">今天過得怎麼樣呀？選幾隻小羊代表你的心情，再說說今天最喜歡的瞬間～全家都看得到喔</p>${entries.map(card).join('')||'<div class="rv-empty">還沒有人寫喔～<br>睡前來跟小羊說說今天吧！</div>'}${mine?'':`<button type="button" class="rv-add" onclick="editMyReview(${i})">＋ 寫我的回顧</button>`}${CLOUD_CONFIGURED?'':'<!--'}<p class="rv-acct">${email?`目前用 <b>${escHtml(email)}</b> 寫`:'目前沒有登入'}・<button type="button" class="rv-switch" onclick="logoutFamily()">不是你？換帳號</button></p>${CLOUD_CONFIGURED?'':'-->'}</section>`;
 }
 function moodPickerHTML(cur){
   const sel=moodList(cur);
@@ -5273,6 +5297,6 @@ if(!CLOUD_CONFIGURED&&'caches' in window){
 (function(){const d=document.querySelector('.route-timeline-card');if(!d)return;
   try{if(localStorage.getItem('nzautumn_rt_open')==='0')d.open=false;}catch(e){}
   d.addEventListener('toggle',()=>{try{localStorage.setItem('nzautumn_rt_open',d.open?'1':'0')}catch(e){}});})();
-renderApril();fillIcons();routeInit();
+renderApril();renderFlights();renderBookCards();renderCtx();fillIcons();routeInit();
 /* hk14：主程式跑完的記號（給 index.html 的啟動檢查用） */
 window.__appReady=true;

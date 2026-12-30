@@ -212,7 +212,7 @@ button, .tab-btn, .day-chip, .btn, .guide-header, .sub-spot-header{
 .pack-item{ display:flex; align-items:center; gap:8px; background:#F8F6F2; border-radius:var(--r-sm); padding:8px 10px; margin-bottom:6px; position:relative; }
 .pack-item input[type=checkbox]{width:18px; height:18px; accent-color:var(--blue); flex:none;}
 .pack-item .name{flex:1; font-size:13px;}
-.pack-item.checked .name{text-decoration:line-through; color:#AFA49F;}
+.pack-item.checked .name{text-decoration:line-through; color:#5E4F45;}
 .qty{display:flex; align-items:center; gap:6px;}
 .qty button{ width:22px; height:22px; border-radius:50%; border:none; background:var(--pale); font-weight:700; cursor:pointer; font-size:13px; color:var(--ink); }
 .qty span{font-size:12px; font-weight:700; min-width:14px; text-align:center;}
@@ -1924,7 +1924,7 @@ body.large-text .sub2-main p{font-size:15.5px!important;}
 .gate-check-result ul{margin:0;padding:0;list-style:none;}
 .gate-check-result li{padding:6px 0;border-bottom:1px dashed #F1ECE2;}
 .gate-check-result li.bad{color:#8A1F1F;font-weight:700;}
-.gate-version{display:block;margin-top:10px;font-size:12px;color:#988981;}
+.gate-version{display:block;margin-top:10px;font-size:12px;color:#5E4F45;}
 
 /* ===== hk12：雪雀天氣圖、體感溫度、細分地點、雪況可收合 ===== */
 .wx-img{display:block;width:100%;height:100%;object-fit:contain;}
@@ -1942,7 +1942,7 @@ body.large-text .sub2-main p{font-size:15.5px!important;}
 .wsp-t b{font-size:17px;color:#28180F;}
 .wsp-t em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#475C3D;}
 .wsp-w{font-size:11.5px;color:#5F5049;text-align:right;white-space:nowrap;min-width:42px;}
-.wsp-na{grid-column:2 / -1;font-size:12px;color:#988981;}
+.wsp-na{grid-column:2 / -1;font-size:12px;color:#5E4F45;}
 .wsp:has(.wsp-na){grid-template-columns:minmax(0,1fr) auto;}
 body.large-text .wsp-name{font-size:16px;}
 body.large-text .wsp-t em,body.large-text .wsp-w{font-size:13px;}
@@ -2011,7 +2011,7 @@ body.has-sync .header .net-status{padding:4px 7px!important;min-width:0;}
 .td-check input:focus-visible+.td-box{outline:3px solid rgba(214,124,79,.4);}
 .td-main{flex:1;min-width:0;}
 .td-text{font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink);}
-.td-item.done .td-text{color:#988981;text-decoration:line-through;}
+.td-item.done .td-text{color:#5E4F45;text-decoration:line-through;}
 .td-note{margin-top:4px;font-size:13.5px;line-height:1.6;color:#5F5049;white-space:pre-line;word-break:break-word;}
 .td-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
 .td-due{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:#F9F6F0;color:#824B2F;}
@@ -2041,7 +2041,7 @@ details.todo-section>summary.todo-sum::-webkit-details-marker{display:none;}
 .todo-sum b{display:block;font-size:17px;color:var(--blue);}
 .todo-sum small{display:block;margin-top:2px;font-size:13px;color:#5F5049;}
 .todo-sum small.alert{color:#B0412F;font-weight:700;}
-.todo-sum i{font-style:normal;color:#988981;transition:transform .2s;}
+.todo-sum i{font-style:normal;color:#5E4F45;transition:transform .2s;}
 details.todo-section[open]>summary.todo-sum i{transform:rotate(180deg);}
 details.todo-section[open]>summary.todo-sum{margin-bottom:8px;}
 
@@ -2144,7 +2144,7 @@ html body #dayScroll .day-chip.is-today .m{color:#3E8E61!important;font-weight:7
 html body #dayScroll .ng-today .d{font-family:inherit!important;font-size:15px!important;color:var(--mustard-deep)!important;font-weight:700!important;}
 /* ---------- 底部導覽：選中的項目淡紫底 ---------- */
 html body .bottom-nav .nav-btn.active{background:#FDF2E2!important;border-radius:22px!important;}
-html body .bottom-nav .nav-btn.active .lb{color:#A47132!important;font-weight:700!important;}
+html body .bottom-nav .nav-btn.active .lb{color:#7A4A14!important;font-weight:700!important;}
 /* ---------- 心情：彩色手寫標題（挪威 nw10） ---------- */
 html body .mood-opt{gap:1px;background:linear-gradient(180deg,color-mix(in srgb,var(--mc,#A47132) 9%,#fff) 0,#fff 100%)!important;border-color:color-mix(in srgb,var(--mc,#A47132) 28%,#fff)!important;}
 html body .mood-opt .mood-title{font-family:var(--title)!important;font-weight:400!important;font-size:21px!important;line-height:1.25;color:var(--mc,#475B3D)!important;letter-spacing:.04em;margin-top:2px;-webkit-text-stroke:.35px currentColor;}

@@ -17,8 +17,8 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz24">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz24">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz25">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz25">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -34,9 +34,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz24">
-<link rel="stylesheet" href="book.css?v=nz24">
-<link rel="stylesheet" href="splash.css?v=nz24">
+<link rel="stylesheet" href="style.css?v=nz25">
+<link rel="stylesheet" href="book.css?v=nz25">
+<link rel="stylesheet" href="splash.css?v=nz25">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -52,7 +52,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz24"></script>
+<script src="splash.js?v=nz25"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -79,8 +79,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <button type="button" data-preview-width="430" onclick="setPreviewWidth(430)">430</button>
   </div>
   <label class="desktop-search-label" for="globalSearchDesktop">搜尋全部行程</label>
-  <div class="global-search-input-wrap">
-    <i data-ic="search"></i><input id="globalSearchDesktop" type="search" placeholder="景點、餐廳、住宿…" oninput="runGlobalSearch(this.value)">
+  <div class="global-search-input-wrap" onclick="if(!event.target.closest('button'))this.querySelector('input').focus()">
+    <i data-ic="search"></i><input id="globalSearchDesktop" type="search" placeholder="景點、餐廳、住宿…" aria-label="搜尋" oninput="runGlobalSearch(this.value)"><button type="button" class="gs-x" onclick="searchReset();document.getElementById('globalSearchDesktop').focus()" aria-label="清除搜尋" hidden><i data-ic="close"></i></button>
   </div>
   <div class="gs-filter" role="group" aria-label="篩選"><button type="button" data-t="spot" onclick="searchFilter(this)">景點</button><button type="button" data-t="stay" onclick="searchFilter(this)">住宿</button><button type="button" data-t="move" onclick="searchFilter(this)">交通</button><button type="button" data-t="shop" onclick="searchFilter(this)">採買</button><i></i><button type="button" data-b="booked" onclick="searchFilter(this)">已訂</button><button type="button" data-b="todo" onclick="searchFilter(this)">未訂</button></div>
   <div id="globalSearchResultsDesktop" class="global-search-results"></div>
@@ -90,20 +90,21 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
   <!-- Header -->
   <div class="header ng-hero2" id="main-header">
-    <img class="cv-img" src="images/gw/cover.webp" alt="" width="1300" height="503" decoding="async">
-    <button type="button" class="hd-home" onclick="setTab('cover')" aria-label="回封面"><img src="images/gw/logo-s.webp" alt="" width="64" height="42"></button>
     <div class="header-top">
+      <button type="button" class="hd-ctx" id="hdCtx" aria-label="日期與住宿地"></button>
       <div class="header-status">
         <div class="net-status" id="netStatus"><span class="net-dot online"></span><span class="net-txt">線上</span></div>
         <div class="cloud-sync-status" id="cloudSyncStatus">同步中</div>
       </div>
       <div class="header-tools">
-        <button type="button" class="ht-btn ht-search" onclick="openSearch()" aria-label="搜尋行程與景點"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-        <button type="button" class="ht-btn ht-fav" id="favCorner" onclick="openMarksPanel('fav')" aria-label="收藏與預約"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg><span class="ht-badge" id="favBadge" style="display:none"></span></button>
-        <button type="button" class="ht-btn" id="sizeBtn" onclick="toggleTextSize()" aria-label="把字放大">Aa</button>
-        <button type="button" class="ht-btn" onclick="openToolsSheet()" aria-label="工具與設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+        <button type="button" class="ht-btn ht-today" onclick="setTab('itinerary');goToToday()"><i data-ic="calendar"></i><span class="ht-lb">今天</span></button>
+        <button type="button" class="ht-btn ht-search" onclick="openSearch()" aria-label="搜尋行程與景點"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="ht-lb">搜尋</span></button>
+        <button type="button" class="ht-btn ht-fav" id="favCorner" onclick="openMarksPanel('fav')" aria-label="收藏與預約"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg><span class="ht-lb">收藏</span><span class="ht-badge" id="favBadge" style="display:none"></span></button>
+        <button type="button" class="ht-btn" id="sizeBtn" onclick="toggleTextSize()" aria-label="把字放大"><b>Aa</b><span class="ht-lb">大字</span></button>
+        <button type="button" class="ht-btn" onclick="openToolsSheet()" aria-label="工具與設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span class="ht-lb">設定</span></button>
       </div>
     </div>
+    <img class="cv-img" src="images/gw/cover.webp" alt="" width="1300" height="503" decoding="async">
     <div class="header-title">
       <div class="eyebrow">Where the Golden Wind Takes Us</div>
       <h1>沿著金色的風旅行</h1>
@@ -118,10 +119,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- ================= COVER ================= -->
   <div class="view active" id="view-cover">
     <div class="mobile-global-search">
-      <div class="global-search-input-wrap ng-search"><i data-ic="search"></i><input id="globalSearchMobile" type="search" placeholder="搜尋行程與景點" oninput="runGlobalSearch(this.value)"></div>
+      <div class="global-search-input-wrap ng-search" onclick="if(!event.target.closest('button'))this.querySelector('input').focus()"><i data-ic="search"></i><input id="globalSearchMobile" type="search" placeholder="搜尋行程與景點" aria-label="搜尋行程與景點" oninput="runGlobalSearch(this.value)"><button type="button" class="gs-x" onclick="searchReset();document.getElementById('globalSearchMobile').focus()" aria-label="清除搜尋" hidden><i data-ic="close"></i></button></div>
       <div class="gs-filter" role="group" aria-label="篩選"><button type="button" data-t="spot" onclick="searchFilter(this)">景點</button><button type="button" data-t="stay" onclick="searchFilter(this)">住宿</button><button type="button" data-t="move" onclick="searchFilter(this)">交通</button><button type="button" data-t="shop" onclick="searchFilter(this)">採買</button><i></i><button type="button" data-b="booked" onclick="searchFilter(this)">已訂</button><button type="button" data-b="todo" onclick="searchFilter(this)">未訂</button></div>
       <div id="globalSearchResultsMobile" class="global-search-results"></div>
     </div>
+    <section class="bk-card" id="coverBook"></section>
     <h2 class="road-h">15 天，沿著這條路走</h2>
     <div id="routeTimeline" class="road"></div>
   </div>
@@ -144,16 +146,13 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <!-- Flights -->
     <div class="section-card">
       <h3><i data-ic="plane"></i> 飛航與主要交通</h3>
-      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 去程 台北 TPE → 奧克蘭 AKL</div><div class="flight-row"><span>航班</span><span>星宇 JX183（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.04（日）20:50</span></div><div class="flight-row"><span>雪梨停留</span><span>04.05（一）08:10–11:05</span></div><div class="flight-row"><span>抵達</span><span>04.05（一）16:10</span></div></div>
-      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 國內線 奧克蘭 → 基督城</div><div class="flight-row"><span>日期</span><span>04.05（一）19:00 以後起飛</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 國內線 皇后鎮 → 奧克蘭</div><div class="flight-row"><span>日期</span><span>04.17（六）12:00 前起飛</span></div><div class="flight-row"><span>航班</span><span>待訂</span></div></div>
-      <div class="flight-box"><div class="ftitle"><i data-ic="plane"></i> 回程 奧克蘭 AKL → 台北 TPE</div><div class="flight-row"><span>航班</span><span>星宇 JX184（經雪梨）</span></div><div class="flight-row"><span>起飛</span><span>04.17（六）17:30</span></div><div class="flight-row"><span>雪梨停留</span><span>04.17（六）19:05–20:35</span></div><div class="flight-row"><span>抵達</span><span>04.18（日）04:15</span></div></div>
-      <div class="source-note">※ 都是當地時間。兩段國內線訂好後再補上航班號碼。</div>
+      <div id="flightList"></div>
+      <div class="source-note">※ 都是當地時間。點航班可以看完整資料；兩段國內線的班號和時間也在這裡填。</div>
     </div>
 
     <!-- Docs -->
     <details class="section-card compact-section voucher-section">
-      <summary class="compact-section-summary"><i data-ic="card"></i><div><h3>行程票券與住宿總匯</h3><div class="sub">住宿、航班與租車憑證</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
+      <summary class="compact-section-summary"><i data-ic="card"></i><div><h3>行程票券與住宿總匯</h3><div class="sub">點一下看資料，或補上飯店、班號</div></div><i data-ic="chevdown" class="cs-chev"></i></summary>
       <div class="compact-section-body"><div id="docsListWrap" class="voucher-list"></div></div>
     </details>
 
@@ -196,6 +195,8 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- ================= GUIDE VIEW ================= -->
   <div class="view" id="view-guide">
     <p class="trip-count"></p>
+    <div class="gm-seg" role="group" aria-label="清單模式"><button type="button" class="on" aria-pressed="true" onclick="setGuideMode(false)">只看</button><button type="button" aria-pressed="false" onclick="setGuideMode(true)">可以勾</button></div>
+    <section class="section-card bk-card" id="guideBook"></section>
 
     <details class="section-card todo-section" id="todoSection" ontoggle="try{localStorage.setItem('nzautumn_todo_open',this.open?'1':'0')}catch(e){}">
       <summary class="todo-sum"><span class="todo-sum-ic"><i data-ic="list"></i></span><span><b>出發前待辦</b><small id="todoSumLine">全家共用的準備清單</small></span><i aria-hidden="true">▾</i></summary>
@@ -205,7 +206,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
     <div class="section-card">
       <h3><i data-ic="suitcase"></i> 行李打包清單</h3>
-      <div class="sub">點一下就能勾選完成。</div>
+      <div class="sub">先按最上面的「可以勾」，再點一下就能勾選。</div>
       <div id="packListWrap"></div>
     </div>
 
@@ -282,7 +283,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <!-- Modal for Images -->
 <div class="attach-modal" id="attachModal" onclick="closeAttachModal()">
-  <button class="attach-modal-close" onclick="event.stopPropagation(); closeAttachModal()"><i data-ic="close"></i></button>
+  <button class="attach-modal-close" aria-label="關閉圖片" onclick="event.stopPropagation(); closeAttachModal()"><i data-ic="close"></i></button>
   <img id="attachModalImg" src="" onclick="event.stopPropagation()">
 </div>
 
@@ -291,7 +292,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <div class="spot-edit-modal-card" onclick="event.stopPropagation()">
     <div class="spot-edit-modal-head">
       <h3>編輯景點資訊</h3>
-      <button class="spot-edit-modal-close" onclick="closeSpotEditModal()"><i data-ic="close"></i></button>
+      <button class="spot-edit-modal-close" aria-label="關閉" onclick="closeSpotEditModal()"><i data-ic="close"></i></button>
     </div>
     <div class="spot-edit-modal-body">
       <label class="spot-edit-field">
@@ -343,13 +344,14 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz24"></script>
-<script src="storage.js?v=nz24"></script>
-<script src="story.js?v=nz24"></script>
-<script src="icons.js?v=nz24"></script>
-<script src="pages.js?v=nz24"></script>
-<script src="daymap.js?v=nz24"></script>
-<script src="app.js?v=nz24"></script>
+<script src="config.js?v=nz25"></script>
+<script src="storage.js?v=nz25"></script>
+<script src="story.js?v=nz25"></script>
+<script src="icons.js?v=nz25"></script>
+<script src="pages.js?v=nz25"></script>
+<script src="photos.js?v=nz25"></script><script src="plan.js?v=nz25"></script>
+<script src="daymap.js?v=nz25"></script>
+<script src="app.js?v=nz25"></script>
 
 
 

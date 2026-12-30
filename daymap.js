@@ -38,6 +38,11 @@ function dmGmaps(r){
   const u=pts.filter((p,n)=>p!==pts[n-1]);
   return u.length<2?'':'https://www.google.com/maps/dir/'+u.slice(0,10).join('/')+'/data=!4m2!4m1!3e0';
 }
+/* 從前一站到這一站；旅途當天從現在的位置出發 */
+function dmNav(r,n,i){
+  const p=r.s[n-1],q=r.s[n],same=p&&p[4]===q[4]&&p[5]===q[5],walk=r.g[n-1]&&r.g[n-1][0]==='w';
+  return 'https://www.google.com/maps/dir/?api=1'+(p&&!same&&i!==tripTodayIndex()&&!(r.g[n-1]&&r.g[n-1][0]==='f')?`&origin=${p[4]},${p[5]}`:'')+'&destination='+encodeURIComponent(gmPlace(q[3]))+'&travelmode='+(walk?'walking':'driving');
+}
 function dayMapBody(i){
   const r=dmRoute(i),v=window.DAY_ROUTES[days[i].date];
   if(!r)return '<div class="empty">今天沒有排路線。</div>';
@@ -46,7 +51,7 @@ function dayMapBody(i){
   <div class="dm-box"><div id="dayMap" role="img" aria-label="今日路線地圖"></div><p class="dm-cap" id="dmCap" hidden></p></div>
   <div class="dm-bar"><button type="button" onclick="dayMap.map?.zoomOut()" aria-label="縮小">－</button><button type="button" onclick="dayMap.map?.zoomIn()" aria-label="放大">＋</button><button type="button" class="dm-all" onclick="dmFit()">看整天</button></div>
   <p class="dm-off" id="dmOff" hidden>沒有網路，先用簡單地圖。</p>
-  <ol class="dm-list">${r.s.map((s,n)=>{const t=dmTime(i,s);return `<li><button type="button" class="dm-go" data-n="${n}" onclick="dmSelect(${n})"><i>${n+1}</i><span><b>${escHtml(s[0])}</b>${t?`<small>${t}</small>`:''}</span></button><a class="sp-nav" href="${escAttr(mapsLink(s[3]))}" target="_blank" rel="noopener" aria-label="導航到 ${escAttr(s[0])}">${ic('pin')}導航</a>${r.g[n]?`<p class="dm-leg">${dmMode(r.g[n])}</p>`:''}</li>`;}).join('')}</ol>
+  <ol class="dm-list">${r.s.map((s,n)=>{const t=dmTime(i,s);return `<li><button type="button" class="dm-go" data-n="${n}" onclick="dmSelect(${n})"><i>${n+1}</i><span><b>${escHtml(s[0])}</b>${t?`<small>${t}</small>`:''}</span></button><a class="sp-nav" href="${escAttr(dmNav(r,n,i))}" target="_blank" rel="noopener" aria-label="導航到 ${escAttr(s[0])}">${ic('pin')}導航</a>${r.g[n]?`<p class="dm-leg">${dmMode(r.g[n])}</p>`:''}</li>`;}).join('')}</ol>
   ${g?`<a class="dm-g" href="${escAttr(g)}" target="_blank" rel="noopener">${ic('map')}用 Google 地圖開整天路線</a>`:''}`;
 }
 function dayMapHTML(i){

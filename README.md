@@ -6,9 +6,17 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz24`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz25`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz25（2026-12-30）逐一點擊檢查後的修正
+
+- `plan.js`（新）：航班、住宿資料、預約清單（封面、星星面板、指南共用 `bookingList()`）、今日必備、頂端日期與住宿地、路線導航、停車加油、秋天節節目表。
+- 四段機票改為已訂。國內線班號與時間、飯店名稱地址在「總覽 → 行程票券與住宿總匯」填，時間表、交通、今日必備會跟著改。
+- 秋天節 2027 節目未公布，先放官網 2026 年的節目與封路時間；公布後改 `plan.js` 的 `FEST`。
+- 搜尋列出全部結果；上一頁保留關鍵字、篩選、位置。指南分「只看／可以勾」。改訂位狀態可以復原。
+- `photos.js`：實景照清單（來源與授權寫在裡面）。照片放 `images/photo/`，檔名要加到 `sw.js` 的 `SHELL`。
 
 ## nz24（健檢修正＋從北海道搬來的功能）
 - 午餐、採買依時間排進「今天的安排」（`dayPlanList`，資料仍屬「食衣住」）；時間表每行可點（`tlTarget`），旅途當天標「現在／下一站」（`tlMark`）。

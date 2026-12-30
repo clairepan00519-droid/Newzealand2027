@@ -13,7 +13,7 @@ const DAY_TIMELINE={
 11:05 fly 雪梨起飛
 16:10 fly 抵達奧克蘭｜入境、領行李、過農業檢查
 18:00 at 到國內航廈報到｜免費接駁車，或走路約 10 分鐘
-19:00 fly 國內線起飛｜待訂，19:00 以後都可以
+19:00 fly 國內線起飛
 20:30 fly 抵達基督城｜飛行約 1 小時 25 分
 21:00 in 入住機場旁｜車子明天早上再取`,
 '4/6':`09:00 at 機場取車｜檢查車況、拍照
@@ -97,7 +97,7 @@ const DAY_TIMELINE={
 17:00 in 回到 Millbrook｜晚上整理行李`,
 '4/17':`09:00 go Millbrook 出發｜一定要準時，多抓 30 分鐘
 09:55 at 加油、還車、報到
-12:00 fly 國內線最晚起飛時間｜待訂
+12:00 fly 國內線最晚起飛時間
 14:00 fly 抵達奧克蘭｜走路或接駁到國際航廈
 14:30 at 國際線報到
 17:30 fly JX184 起飛
@@ -106,7 +106,7 @@ const DAY_TIMELINE={
 '4/18':`04:15 fly 抵達桃園
 05:15 go 出關，搭車回家｜先約好接機`
 };
-function timelineText(i){return currentFieldValue('day'+i+'-tl','list',null)||DAY_TIMELINE[days[i].date]||'';}
+function timelineText(i){return currentFieldValue('day'+i+'-tl','list',null)||timelineWithFlights(DAY_TIMELINE[days[i].date]||'',days[i].date);}
 function timelineRows(i){
   return timelineText(i).split('\n').map(l=>{const m=l.trim().match(/^(\d{1,2}:\d{2})\s*(?:(go|at|fly|in)\s)?\s*([^｜|]+)(?:[｜|](.*))?$/);
     if(!m)return null;const x=m[3].trim();
@@ -181,6 +181,11 @@ function spotWhenHTML(spot){
   const t=spotTime(activeDay,spot),d=String(spot.dur||'').replace(/^約(?=\d)/,'約 ').replace(/(\d)(?=[小分])/g,'$1 ');
   return t||d?`<p class="sp-when">${t?`<b>${t}</b>`:''}${d?`<span>${escHtml(d)}</span>`:''}</p>`:'';
 }
+/* 餐廳和店家：營業時間直接寫在卡片上 */
+function spotHoursHTML(key,spot){
+  const h=['food','shopping'].includes(spot.cat)&&currentFieldValue(key,'hours',spot.hours);
+  return h?`<p class="sp-hours">${ic('clock')}${escHtml(h)}</p>`:'';
+}
 /* ---------- 補充與避雷：想多玩一點，或要避開的事 ---------- [標題, 說明, 地圖搜尋字] */
 const DAY_EXTRA={
 '4/7':[['The Giant’s House 巨人之家','68 Rue Balguerie，滿園的馬賽克雕塑。風格強烈、門票不便宜，開放時間常變，想去先上網確認。','The Giants House Akaroa'],['Hilltop Tavern','Google 地圖顯示已經歇業，不要排在這裡吃午餐。','']],
@@ -191,12 +196,12 @@ const DAY_EXTRA={
 };
 function dayExtraHTML(i){
   const x=DAY_EXTRA[days[i].date];if(!x)return '';
-  return `<section class="spot-list day-extra" id="dayExtra"><h3 class="spot-list-h">補充與避雷</h3>${x.map(([t,d,q])=>`<div class="dx"><b>${escHtml(t)}</b><p>${escHtml(d)}</p>${q?`<a class="sp-nav" href="${escAttr(mapsLink(q))}" target="_blank" rel="noopener">${ic('pin')}導航</a>`:''}</div>`).join('')}</section>`;
+  return `<section class="spot-list day-extra" id="dayExtra"><h3 class="spot-list-h">補充與避雷</h3>${x.map(([t,d,q])=>`<div class="dx"><b>${escHtml(t)}</b><p>${escHtml(d)}</p>${q?`<a class="sp-nav" href="${escAttr(navLink(q,i,null))}" target="_blank" rel="noopener">${ic('pin')}導航</a>`:''}</div>`).join('')}</section>`;
 }
 /* 還沒訂的住宿：候選旅館，可以直接導航或打電話 */
-function candsHTML(spot){
+function candsHTML(spot,key){
   if(!spot.cands)return '';
-  return `<div class="cands"><b class="cands-h">候選住宿</b>${spot.cands.map(([n,a,p])=>`<div class="dx"><b>${escHtml(n)}</b><p>${escHtml(a)}</p><span class="cand-acts"><a class="sp-nav" href="${escAttr(mapsLink(n.replace(/（.*）/,'')+' '+a))}" target="_blank" rel="noopener">${ic('pin')}導航</a><a class="sp-nav" href="tel:${p.replace(/ /g,'')}">${ic('phone')}${escHtml(p)}</a></span></div>`).join('')}</div>`;
+  return `<div class="cands"><b class="cands-h">候選住宿</b>${spot.cands.map(([n,a,p])=>`<div class="dx"><b>${escHtml(n)}</b><p>${escHtml(a)}</p><span class="cand-acts"><a class="sp-nav" href="${escAttr(navLink(n.replace(/（.*）/,'')+' '+(/旁|附近/.test(a)?'':a),spotDayOf(key),key))}" target="_blank" rel="noopener">${ic('pin')}導航</a><a class="sp-nav" href="tel:${p.replace(/ /g,'')}">${ic('phone')}${escHtml(p)}</a></span></div>`).join('')}</div>`;
 }
 function editTimeline(i){
   const plain=timelineText(i).split('\n').map(l=>l.replace(/^(\d{1,2}:\d{2}) (go|at|fly|in) /,'$1 ')).join('\n');
@@ -241,12 +246,20 @@ function routeApply(hash){
     routeTitle();
   }finally{_routeQuiet=false;}
 }
+/* 目前捲到哪、搜尋了什麼，記在這一頁的瀏覽紀錄裡，按上一頁才回得來 */
+function routeState(){const s=searchState;return {y:Math.round(scrollY),...(s.q||s.type||s.book?{s:{q:s.q,type:s.type,book:s.book}}:{})};}
+function routeSave(){clearTimeout(_routeSaveT);try{history.replaceState(routeState(),'');}catch(e){}}
+function routeSearch(st){
+  const s=st&&st.s,at=document.body.classList.contains('at-cover');if(!at&&!s)return;
+  Object.assign(searchState,s||{q:'',type:'',book:''});if(at)runGlobalSearch(searchState.q);
+}
 function routeScroll(y){const go=()=>window.scrollTo({top:y||0,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(go));if(y)setTimeout(()=>{if(Math.abs(scrollY-y)>40)go();},350);}
 /* 有視窗開著時，按上一頁先關視窗 */
 function routeCloseSheet(){
   if(document.getElementById('toolsSheet')){closeToolsSheet();return true;}
   if(document.getElementById('attachModal').classList.contains('active')){closeAttachModal();return true;}
   if(document.getElementById('spotEditModal').classList.contains('active')){closeSpotEditModal();return true;}
+  for(const id of ['photoPosModal','storagePanel'])if(document.getElementById(id)){document.getElementById(id).remove();return true;}
   if(document.getElementById('formModal')){closeFormModal();return true;}
   if(document.getElementById('mamaModal')){closeMama();return true;}
   return false;
@@ -254,14 +267,14 @@ function routeCloseSheet(){
 let _routeLast='';
 function routeInit(){
   history.scrollRestoration='manual';
-  if(/^#(day-|cover$|overview$|guide$|weather$)/.test(location.hash)){const y=(history.state&&history.state.y)||0;routeApply(location.hash);routeScroll(y);}
+  if(/^#(day-|cover$|overview$|guide$|weather$)/.test(location.hash)){const y=(history.state&&history.state.y)||0;routeApply(location.hash);routeSearch(history.state);routeScroll(y);}
   _routeLast=location.hash;
   addEventListener('popstate',e=>{
     if(location.hash===_routeLast)return;
     if(routeCloseSheet()){history.pushState(null,'',_routeLast||'#cover');return;}
-    _routeLast=location.hash;routeApply(location.hash);routeScroll(e.state&&e.state.y);
+    _routeLast=location.hash;routeApply(location.hash);routeSearch(e.state);routeScroll(e.state&&e.state.y);
   });
-  addEventListener('scroll',()=>{clearTimeout(_routeSaveT);_routeSaveT=setTimeout(()=>{try{_routeLast=location.hash;history.replaceState({y:Math.round(scrollY)},'');}catch(e){}},180);},{passive:true});
+  addEventListener('scroll',()=>{clearTimeout(_routeSaveT);_routeSaveT=setTimeout(()=>{try{_routeLast=location.hash;history.replaceState(routeState(),'');}catch(e){}},180);},{passive:true});
 }
 
 /* ---------- 搜尋：比對名稱→簡介與標籤→內文，附類型與預約篩選 ----------
@@ -270,10 +283,7 @@ const SEARCH_ALIAS=[['箭鎮','arrowtown'],['皇后鎮','queenstown'],['基督�
 const SEARCH_TYPES=[['spot','景點'],['stay','住宿'],['move','交通'],['shop','採買']],SEARCH_BOOK=[['booked','已訂'],['todo','未訂']];
 const searchState={q:'',type:'',book:''};
 function docForItem(it){
-  const n=it.name;
-  if(it.flight)return docsData.find(d=>/JX\d+/.test(n)?d.t.includes((n.match(/JX\d+/)||[])[0]):/國內線/.test(n)&&/國內線/.test(d.t)&&(/基督城/.test(n)?/基督城$/.test(d.t):/奧克蘭$/.test(d.t)))||null;
-  if(it.cat==='hotel'){const w=(n.match(/基督城|Akaroa|Geraldine|Twizel|Clyde|Millbrook/)||[])[0];return w?docsData.find(d=>d.t.startsWith(w))||null:null;}
-  return null;
+  return docForKey(it.key);
 }
 function searchItems(){
   const seen=new Set(),out=[];
@@ -281,9 +291,8 @@ function searchItems(){
     if(/^transport-\d+$/.test(it.key))return;
     const type=it.flight||it.listType==='transport'?'move':it.cat==='hotel'?'stay':it.cat==='shopping'?'shop':'spot';
     if(type==='stay'){if(seen.has(it.name))return;seen.add(it.name);}
-    const mark=marksFor(it.key).status,doc=docForItem(it);
-    const book=mark==='booked'||mark==='paid'||(doc&&doc.confirmed)?'booked':mark==='todo'||doc?'todo':'';
-    out.push({...it,type,book,name:book==='booked'?it.name.replace('（待訂）',''):it.name,f:[it.name,[it.desc,...(it.tags||[])].join(' '),it.more||'']});
+    const book=bookingStatus(it.key);
+    out.push({...it,type,book,name:it.cat==='hotel'?cleanStay(it.name):it.name,f:[it.name,[it.desc,...(it.tags||[])].join(' '),it.more||'']});
   });
   /* 每段車程一筆，只列真的有提到的那一段 */
   planDays().forEach(i=>((transportPlans[i]||{}).routes||[]).forEach(r=>{if(!/航|星宇|國內線/.test(r.mode))out.push({dayIdx:i,key:'transport-'+i,listType:'transport',type:'move',book:'',name:`${r.from} → ${r.to}`,desc:[noEmo(r.mode),r.time,r.note].filter(Boolean).join('・'),f:[`${r.from} ${r.to}`,`${r.mode} ${r.note}`,'']});}));
@@ -311,12 +320,14 @@ function searchMark(t){
 }
 function searchRender(){
   const {q,type,book}=searchState,on=!!(q||type||book);
+  document.querySelectorAll('.gs-x').forEach(b=>b.hidden=!on);
   document.querySelectorAll('.gs-filter button').forEach(b=>{const a=b.dataset.t?b.dataset.t===type:b.dataset.b===book;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a);});
   const targets=document.querySelectorAll('.global-search-results');
   if(!on){targets.forEach(el=>{el.classList.remove('open');el.innerHTML='';});return;}
   const list=searchRun(),IC={spot:'pin',stay:'bed',move:'car',shop:'cart'};
-  const html=(list.length?`<p class="gs-count">${list.length} 筆</p>`:'')+(list.slice(0,40).map(it=>`<button class="search-result-item" type="button" onclick="${it.doc?'searchGoDocs()':`jumpToSearchResult(${it.dayIdx},'${it.key}','${it.listType}')`}">${ic(it.flight?'plane':it.doc?'key':IC[it.type])}<span class="search-result-copy"><strong>${searchMark(it.name)}</strong><small>${it.doc?'':`${days[it.dayIdx].date}（${days[it.dayIdx].weekday}）　`}${searchMark(it.desc||'')}</small></span>${it.book?`<em class="gs-book ${it.book}">${it.book==='booked'?'已訂':'未訂'}</em>`:''}</button>`).join('')||`<div class="search-empty">${q?`找不到「${escHtml(q)}」`:'沒有符合的項目'}${type||book?'，試試取消篩選':''}</div>`);
+  const html=(list.length?`<p class="gs-count">${list.length} 筆</p>`:'')+(list.map(it=>`<button class="search-result-item" type="button" onclick="${it.doc?'searchGoDocs()':`jumpToSearchResult(${it.dayIdx},'${it.key}','${it.listType}')`}">${ic(it.flight?'plane':it.doc?'key':IC[it.type])}<span class="search-result-copy"><strong>${searchMark(it.name)}</strong><small>${it.doc?'':`${days[it.dayIdx].date}（${days[it.dayIdx].weekday}）　`}${searchMark(it.desc||'')}</small></span>${it.book?`<em class="gs-book ${it.book}">${it.book==='booked'?'已訂':'未訂'}</em>`:''}</button>`).join('')||`<div class="search-empty">${q?`找不到「${escHtml(q)}」`:'沒有符合的項目'}${type||book?'，試試取消篩選':''}</div>`);
   targets.forEach(el=>{el.innerHTML=html;el.classList.add('open');});
+  clearTimeout(_routeSaveT);_routeSaveT=setTimeout(()=>{if(document.body.classList.contains('at-cover'))routeSave();},180);
 }
 function runGlobalSearch(raw){
   searchState.q=String(raw||'').trim();
@@ -325,7 +336,7 @@ function runGlobalSearch(raw){
 }
 function searchFilter(b){const k=b.dataset.t?'type':'book',v=b.dataset.t||b.dataset.b;searchState[k]=searchState[k]===v?'':v;searchRender();}
 function searchReset(){searchState.type=searchState.book='';runGlobalSearch('');}
-function searchGoDocs(){searchReset();setTab('route');const s=document.querySelector('.voucher-section');s.open=true;setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),80);}
+function searchGoDocs(){routeSave();setTab('route');const s=document.querySelector('.voucher-section');s.open=true;setTimeout(()=>s.scrollIntoView({behavior:'smooth',block:'start'}),80);}
 
 /* ---------- 四月歷史平均（NIWA 1991–2020，2026-12-29 查 Figure.NZ 上的 NIWA 資料） ----------
    只有這五個地方有官方測站，其他地點用最近的測站參考。 */
