@@ -287,7 +287,7 @@ function festHTML(i){
   return `<section class="fest"><h3>${ic('leaf')} 箭鎮秋天節</h3><p>2027 年是 4/15（四）–4/18（日），節目還沒公布。下面是${f.h}，先抓大概時間。</p>
     <ul>${f.rows.map(r=>`<li><time>${r[0]}</time><span><b>${escHtml(r[1])}</b><small>${escHtml(r[2])}</small></span></li>`).join('')}</ul><p>${escHtml(f.note)}</p>
     <h4>${ic('car')} 停車提醒</h4><ul class="fest-park"><li>10:00 前到。鎮上可以先看 Norfolk Street 一帶。</li><li>2026 年開幕日 Buckingham Street 有一段 10:00–17:00 封路，Nairn Street 16:00–20:00 封路。2027 年開幕日可能就是 4/15。</li><li>4/17（六）是市集和遊行日。2026 年那天主街一帶 07:30–19:00 封路，離開 Millbrook 時不要穿過箭鎮。</li></ul>
-    <div class="fest-links"><a href="${FEST_WEB}event-directory/events-schedule/" target="_blank" rel="noopener">官網節目表</a><a href="${FEST_WEB}road-closures/" target="_blank" rel="noopener">封路公告</a><a href="${escAttr(nearLink('parking','Norfolk Street Arrowtown'))}" target="_blank" rel="noopener">找停車場</a></div></section>`;
+    ${PHOTOS.park?`<img class="fest-pic" src="${photoSrc(PHOTOS.park)}" alt="${escAttr(PHOTOS.park.cap)}" loading="lazy" onclick="openAttachModal(this.src)">${photoCreditHTML("",{photo:PHOTOS.park})}`:''}<div class="fest-links"><a href="${FEST_WEB}event-directory/events-schedule/" target="_blank" rel="noopener">官網節目表</a><a href="${FEST_WEB}road-closures/" target="_blank" rel="noopener">封路公告</a><a href="${escAttr(nearLink('parking','Norfolk Street Arrowtown'))}" target="_blank" rel="noopener">找停車場</a></div></section>`;
 }
 
 /* ===== 實景照：來源與授權 ===== */

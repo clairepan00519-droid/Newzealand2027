@@ -801,3 +801,4 @@ html body .spot-edit-modal label{font-size:15px!important;}
 html body #formModal .spot-edit-modal-actions{position:sticky;bottom:-18px;z-index:6;margin:12px -18px -18px;padding:10px 18px 14px;background:var(--card);border-top:1px solid var(--rule);}
 html body #formModal .spot-edit-modal-head{top:-18px;}
 html body .spot-edit-field>span{font-size:15px!important;}
+.fest-pic{display:block;width:100%;margin-top:10px;border-radius:14px;}
