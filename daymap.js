@@ -7,13 +7,13 @@ function loadDayMap(){
   if(_dmLoad)return _dmLoad;
   const js=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(src));};document.head.appendChild(s);});
   if(!document.getElementById('leafletCss')){const l=document.createElement('link');l.id='leafletCss';l.rel='stylesheet';l.href='leaflet.css?'+DM_V;document.head.insertBefore(l,document.head.querySelector('link[rel=stylesheet]'));}
-  _dmLoad=Promise.all([js('leaflet.js?'+DM_V),js('routes.js?'+DM_V)]).catch(e=>{_dmLoad=null;throw e;});
+  _dmLoad=Promise.all([js('leaflet.js?'+DM_V),js('routes.js?'+DM_V),js('basemap.js?'+DM_V)]).catch(e=>{_dmLoad=null;throw e;});
   return _dmLoad;
 }
-function dmDecode(s){
+function dmDecode(s,k=1e5){
   const o=[];let i=0,a=0,b=0;
   const next=()=>{let r=0,h=0,c;do{c=s.charCodeAt(i++)-63;r|=(c&31)<<h;h+=5;}while(c>=32);return r&1?~(r>>1):r>>1;};
-  while(i<s.length){a+=next();b+=next();o.push([a/1e5,b/1e5]);}
+  while(i<s.length){a+=next();b+=next();o.push([a/k,b/k]);}
   return o;
 }
 function dmRoute(i){const v=window.DAY_ROUTES?.[days[i].date];return v?v[Math.min(dayMap.pick[i]||0,v.length-1)]:null;}
@@ -45,7 +45,7 @@ function dayMapBody(i){
   return `${v.length>1?`<div class="dm-pick" role="group" aria-label="下午路線">${v.map((x,n)=>`<button type="button" aria-pressed="${r===x}" onclick="dmPick(${i},${n})">下午 ${escHtml(x.l)}</button>`).join('')}</div>`:''}
   <div class="dm-box"><div id="dayMap" role="img" aria-label="今日路線地圖"></div><p class="dm-cap" id="dmCap" hidden></p></div>
   <div class="dm-bar"><button type="button" onclick="dayMap.map?.zoomOut()" aria-label="縮小">－</button><button type="button" onclick="dayMap.map?.zoomIn()" aria-label="放大">＋</button><button type="button" class="dm-all" onclick="dmFit()">看整天</button></div>
-  <p class="dm-off" id="dmOff" hidden>沒有網路，底圖載不到；路線和順序還是看得到。</p>
+  <p class="dm-off" id="dmOff" hidden>沒有網路，先用簡單地圖。</p>
   <ol class="dm-list">${r.s.map((s,n)=>{const t=dmTime(i,s);return `<li><button type="button" class="dm-go" data-n="${n}" onclick="dmSelect(${n})"><i>${n+1}</i><span><b>${escHtml(s[0])}</b>${t?`<small>${t}</small>`:''}</span></button><a class="sp-nav" href="${escAttr(mapsLink(s[3]))}" target="_blank" rel="noopener" aria-label="導航到 ${escAttr(s[0])}">${ic('pin')}導航</a>${r.g[n]?`<p class="dm-leg">${dmMode(r.g[n])}</p>`:''}</li>`;}).join('')}</ol>
   ${g?`<a class="dm-g" href="${escAttr(g)}" target="_blank" rel="noopener">${ic('map')}用 Google 地圖開整天路線</a>`:''}`;
 }
@@ -67,6 +67,13 @@ async function showDayMap(i){
   const m=dayMap.map=L.map(host,{scrollWheelZoom:false,zoomSnap:.25,zoomControl:false});
   m.attributionControl.setPrefix('');
   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,crossOrigin:true,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+  /* 內建簡單底圖墊在下面：沒網路時還看得到湖、海岸、主要公路和地名 */
+  const B=window.DAY_BASE;if(B){
+    const pane=m.createPane('base');pane.style.zIndex=150;const cv=L.canvas({pane:'base',padding:.5}),o={pane:'base',renderer:cv,interactive:false};
+    B.w.forEach(p=>L.polygon(p.map(x=>dmDecode(x,1e4)),{...o,stroke:false,fillColor:'#C3D3CB',fillOpacity:1}).addTo(m));
+    B.r.forEach(x=>L.polyline(dmDecode(x,1e4),{...o,color:'#D8C7A6',weight:3}).addTo(m));
+    B.p.forEach(([n,a,b])=>L.marker([a,b],{pane:'base',interactive:false,keyboard:false,icon:L.divIcon({className:'dm-town',html:n,iconSize:null})}).addTo(m));
+  }
   let ok=false;const off=h=>{const o=document.getElementById('dmOff');if(o)o.hidden=h;};
   tiles.on('tileload',()=>{ok=true;off(true);}).on('tileerror',()=>{if(!ok)off(false);}).addTo(m);
   dayMap.layer=L.layerGroup().addTo(m);

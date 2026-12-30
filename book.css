@@ -615,3 +615,44 @@ html body.large-text :is(.dm-go b,.dm-g){font-size:19px;}html body.large-text :i
 html body.large-text .dm-list li{grid-template-columns:minmax(0,1fr);}html body.large-text .dm-list .sp-nav{margin-left:42px;justify-self:start;}
 @media(max-width:340px){.dm-list li{grid-template-columns:minmax(0,1fr);}.dm-list .sp-nav{margin-left:42px;justify-self:start;}}
 .dm-up{margin-top:14px;}
+
+/* nz24｜時間表可以點、標出現在與下一站 */
+.tl-to{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:8px;width:100%;margin:-7px 0;padding:7px 0;min-height:44px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;}
+.tl-to i{width:8px;height:8px;border:solid #B9A58A;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);justify-self:center;}
+.tl li>:is(time,.ic){margin-top:0;}
+.tl-now{display:grid;gap:0;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--gold-soft);color:var(--ink);}
+.tl-now[hidden]{display:none;}
+html body #dayContent .tl-now small{font-size:15px!important;color:var(--brown);}.tl-now b{font-size:18px;font-weight:400;line-height:1.45;}.tl-now span{font-size:15.500px;color:var(--ink-soft);}
+.tl-tag{display:inline-block;margin:0 0 2px;padding:1px 10px;border-radius:999px;background:var(--gold-soft);color:var(--brown);font-style:normal;font-size:15px;line-height:1.5;}
+.tl .is-now .tl-tag{background:var(--lake);color:#fff;}
+.tl .is-past :is(time,b,small){opacity:.55;}
+/* 車程不斷行；放不下就整組換行 */
+html body .pg .pg-facts{display:flex;flex-wrap:wrap;gap:4px 20px;}
+html body .pg .pg-facts>div{grid-template-columns:24px 34px auto;}
+html body .pg .pg-facts>div:not(.wide) b{white-space:nowrap;}
+html body .pg .pg-facts>.wide{flex:0 0 100%;grid-template-columns:24px 34px minmax(0,1fr);}
+html body.large-text .pg .pg-facts>div,html body.large-text .pg .pg-facts>.wide{flex:0 0 100%;grid-template-columns:24px 44px minmax(0,1fr);}
+html body.large-text .pg .pg-facts>div:not(.wide) b{white-space:normal;}
+.pg-out{display:grid;grid-template-columns:24px 34px minmax(0,1fr);gap:8px;align-items:center;min-height:40px;margin-top:6px;}
+.pg-out .ic{width:22px;height:22px;color:var(--brown);}.pg-out small{font-size:15px;color:var(--ink-soft);}.pg-out b{font-weight:400;font-size:17px;line-height:1.5;}
+html body.large-text .pg-out{grid-template-columns:24px 44px minmax(0,1fr);}html body.large-text .pg-out small{font-size:18px;}html body.large-text .pg-out b{font-size:20px;}
+html body .pg .stay-in{display:block;font-size:15px!important;color:var(--ink-soft)!important;}
+html body.mode-edit .pg .stay-quick-btns{grid-column:3/-1;flex-wrap:wrap;}
+/* 小字與按鈕放大 */
+html body .info-item .k{font-size:15px!important;font-weight:400!important;}
+html body .guide-details .info-item .k,html body .sub-spot-details .info-item .k{font-size:15px!important;}
+html body .info-item .v{font-size:16px!important;}
+html body .amen-chip{min-height:44px!important;padding:0 6px!important;font-size:16px!important;}
+/* 左右滑動換日期 */
+@keyframes dayInR{from{transform:translateX(26px);opacity:.3}}@keyframes dayInL{from{transform:translateX(-26px);opacity:.3}}
+.day-in-r{animation:dayInR .26s ease-out;}.day-in-l{animation:dayInL .26s ease-out;}
+@media(prefers-reduced-motion:reduce){.day-in-r,.day-in-l{animation:none;}}
+.dm-town{white-space:nowrap;font-size:14px;color:#6B5A49;transform:translate(8px,-50%);}
+#foliageMapGallery:empty{display:none;}
+/* 全站最小字 15px、按鈕至少 44px */
+html body :is(.preview-note *,.plan-note *,.source-note,.source-note a,.empty-art p,.sheet-body h4,.sheet-note,.sheet-row button,.ds-row *,.mama-title span,.mama-compose-row small,.undo-toast span,.undo-toast button,.spot-list .badge,.sub-spot-card .badge,.custom-info-add,.custom-info-box *){font-size:15px!important;}
+html body .mk-tab{font-size:15px!important;min-height:44px;}
+html body .source-note a{display:inline-flex;align-items:center;min-height:44px;}
+html body :is(.sheet-row button,.undo-toast button){min-height:44px;}
+html body .spot-edit-modal-close{min-width:44px;min-height:44px;}
+html body.large-text .spot-list .guide-card.open>.guide-header{grid-template-columns:minmax(0,1fr)!important;}

@@ -1,7 +1,7 @@
 /* nz19：剛更新時，瀏覽器可能還拿著舊的 index.html 卻載到新的程式。版本對不上就自動重新載入一次（不清資料、不清離線快取）；
    同一版只試一次，離線時不試，避免一直重整。 */
 (function(){
-  const V='nz23',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
+  const V='nz24',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
   if(page===V||!page||!navigator.onLine)return;
   try{if(sessionStorage.getItem('nzautumn_reload_for')===V)return;sessionStorage.setItem('nzautumn_reload_for',V);if(sessionStorage.getItem('nzautumn_reload_for')!==V)return;}catch(e){return;}
   window.__appReady=true;   /* 正在換版，不要跳出「沒有正常啟動」 */
@@ -1226,8 +1226,9 @@ function saveSpotEditModal(){
   const idx = _spotEditModalIdx;
   if(!idx) return;
   const setField = (field, val) => {
-    const v = (val || '').trim();
-    fieldOverrideStore[fieldOverrideKey(idx, field)] = v || null;
+    const v = (val || '').trim(), k = fieldOverrideKey(idx, field), base = String((window._spotFieldOriginals[idx]||{})[field] || '').trim();
+    /* 沒改的欄位不存，之後網站更新內容才會跟著換 */
+    if(v === base) delete fieldOverrideStore[k]; else fieldOverrideStore[k] = v || null;
   };
   setField('name', document.getElementById('editSpotName').value);
   setField('desc', document.getElementById('editSpotDesc').value);
@@ -1239,7 +1240,7 @@ function saveSpotEditModal(){
   setField('mapQuery', document.getElementById('editSpotMapQuery').value);
   persistFieldOverrides();
   const infoVal = document.getElementById('editSpotInfo').value.trim();
-  infoOverrideStore[idx] = infoVal || null;
+  if(infoVal === String(window._spotCustomInfoOriginals[idx] || '').trim()) delete infoOverrideStore[idx]; else infoOverrideStore[idx] = infoVal || null;
   persistInfoOverrides();
   document.getElementById('spotEditModal').classList.remove('active');
   _spotEditModalIdx = null;
@@ -1993,17 +1994,17 @@ function renderDayContent(){
   const d = days[activeDay];
   const curSubTab = activeSubTabStore[activeDay] || 'main';
   const stayList=dayStays(activeDay);
-  const stayBtns=stayList.length?`<span class="stay-quick-btns"><a class="stay-quick-nav" href="${escAttr(mapsLink(stayList[0].nav))}" target="_blank" rel="noopener">導航</a><button class="stay-quick-fix edit-only" type="button" onclick="editSpotField(event,'${stayList[0].key}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字）')">修正</button></span>`:'';
-  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon">${ic('bed')}</div><div class="stay-quick-copy"><small>今晚</small><strong>${stayList.map(x=>escHtml(x.name)).join('、')}</strong></div>${stayBtns}</div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(x.name)}</em>`:''}${hotelAmenityChips(x.key)}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
+  const stayBtns=stayList.length?`<span class="stay-quick-btns"><a class="stay-quick-nav" href="${escAttr(mapsLink(stayList[0].nav))}" target="_blank" rel="noopener">導航</a><button class="stay-quick-fix edit-only" type="button" onclick="editSpotField(event,'${stayList[0].key}','mapQuery','導航位置（Google Maps 網址、地址、經緯度或關鍵字）')">修正</button><button class="stay-quick-fix edit-only" type="button" onclick="editStayTimes(${activeDay},'${stayList[0].key}')">入住／退房</button></span>`:'';
+  const stayQuickHTML=stayList.length?`<div class="stay-quick-card"><div class="stay-quick-top"><div class="stay-quick-icon">${ic('bed')}</div><div class="stay-quick-copy"><small>今晚</small><strong>${stayList.map(x=>escHtml(x.name)).join('、')}${stayInText(activeDay)}</strong></div>${stayBtns}</div>${stayList.map((x,i)=>`<div class="stay-quick-amen">${stayList.length>1?`<em>${escHtml(x.name)}</em>`:''}${hotelAmenityChips(x.key)}</div>`).join('')}</div>`:emptyStayCardHTML(activeDay);
 
-  const mainList = applyOrder(activeDay, 'main', getNaturalList(activeDay, 'main'));
   const lifeList = applyOrder(activeDay, 'life', getNaturalList(activeDay, 'life'));
 
-  let mainSpotsHTML = mainList.map(o=>spotCardHTML(o.spot, o.key, true, o.customMeta, {dayIdx:activeDay, listType:'main'}, o.fixedMeta)).join('');
-  if(mainSpotsHTML) mainSpotsHTML=`<section class="spot-list"><h3 class="spot-list-h">${mainList.some(o=>o.spot.flight||/休息$/.test(o.spot.name)&&!/午餐/.test(o.spot.name))?'今天的安排':'今天的景點'}</h3>${mainSpotsHTML}</section>`;
+  const lifePane=curSubTab==='more';
+  let mainSpotsHTML = lifePane?'':dayPlanList(activeDay).map(o=>spotCardHTML(o.spot, o.key, true, o.customMeta, o.extra?null:{dayIdx:activeDay, listType:'main'}, o.fixedMeta)).join('');
+  if(mainSpotsHTML) mainSpotsHTML=`<section class="spot-list"><h3 class="spot-list-h">${dayPlanList(activeDay).some(o=>o.extra||o.spot.flight||/休息$/.test(o.spot.name)&&!/午餐/.test(o.spot.name))?'今天的安排':'今天的景點'}</h3>${mainSpotsHTML}</section>`;
   else mainSpotsHTML = `<div class="empty">今天以移動為主，沒有排景點。<br>航班、取還車與路線都在「交通」分頁。<br><button type="button" class="dp-link" onclick="switchSubTab(${activeDay},'transport')">看今天的交通 ›</button></div>`;
 
-  let secondaryCardsHTML = lifeList.map(o=>spotCardHTML(o.spot, o.key, false, o.customMeta, {dayIdx:activeDay, listType:'life'}, o.fixedMeta)).join('');
+  let secondaryCardsHTML = !lifePane?'':lifeList.map(o=>spotCardHTML(o.spot, o.key, false, o.customMeta, {dayIdx:activeDay, listType:'life'}, o.fixedMeta)).join('');
   if(!secondaryCardsHTML) secondaryCardsHTML = '<div class="empty">此區域今天暫無排定食衣住項目，歡迎在下方新增您的私房景點。</div>';
 
   const addSpotFormHTML = `
@@ -2049,7 +2050,7 @@ function renderDayContent(){
         ${daySunsetLine(activeDay)}
         <div class="wide">${ic('coat')}<small>穿搭</small><b>${phraseWrapHTML(d.wear)}</b></div>
       </div>
-      ${stayQuickHTML}
+      ${stayOutHTML(activeDay)}${stayQuickHTML}
       ${dayBackupHTML(activeDay)}
       <div id="daySnowSlot">${daySnowBannerHTML(activeDay)}</div>
     </article>
@@ -2072,7 +2073,7 @@ function renderDayContent(){
     dayContent.insertAdjacentHTML('beforeend','<div class="end-note"><img class="bob" src="'+CRITTER_IMGS[_ei]+'" alt="" loading="lazy"><span>'+escHtml(END_NOTE_QUOTES[_ei%END_NOTE_QUOTES.length])+'</span></div>');
   }
   if(window.Story)Story.day(activeDay);
-  renderDayTools();
+  renderDayTools();tlMark();
   if(curSubTab==='routemap')showDayMap(activeDay);
   restoreOpenSpotCards();
   /* 背景同步重繪時維持目前閱讀位置，避免畫面突然跳到其他地方。 */
@@ -2764,7 +2765,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz23').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz24').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.classList.contains('leaflet-tile'))imageErrorFallback(e.target);},true);
@@ -3334,7 +3335,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz23-2026-12-30';
+const APP_VERSION='nz24-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -3684,7 +3685,11 @@ function switchSubTab(dayIdx,tabType){
     const cities=DAY_CITIES[dayIdx]||['Twizel'];
     if(navigator.onLine&&cities.some(k=>!(liveWeatherCache[k]&&liveWeatherCache[k].data))){Promise.all(cities.map(k=>fetchWeatherFor(k,0))).then(()=>{if(activeDay===dayIdx&&activeSubTabStore[dayIdx]==='weather')renderDayContent();}).catch(()=>{});}
   }
-  if(!isTool)applySpotsView(container,tabType==='more'?'life':'main');
+  if(!isTool){
+    applySpotsView(container,tabType==='more'?'life':'main');
+    /* 同一張卡片在「景點」和「食衣住」都會出現，一次只畫一邊，避免編號重複 */
+    if(!container.querySelector('.spots-pane.active .guide-card,.spots-pane.active .sub-spot-card'))renderDayContent();
+  }
 }
 
 /* ---------- MaMa 專頁（可貼上整篇部落格文章） ---------- */
@@ -4199,6 +4204,7 @@ function renderShopList(){
   const edit=Object.keys(SHOP_CATS).map(catKey=>{
     const meta=SHOP_CATS[catKey];
     const entries=shopData.map((it,i)=>({it,i})).filter(x=>(x.it.cat||'supermarket')===catKey);
+    if(!entries.length)return ''; /* 沒東西的分類不佔位置；新增後就會出現 */
     const isOpen=listSectionOpen.shop[catKey]===true;
     const done=entries.filter(x=>x.it.checked).length;
     const itemsHTML=entries.length?entries.map(({it,i})=>shopItemEditHTML(it,i)).join(''):'<div class="empty compact">此清單目前沒有項目。</div>';
@@ -4497,7 +4503,7 @@ function toggleFoliageFeatured(i){
 }
 function renderFoliageMaps(){
   const el=document.getElementById('foliageMapGallery');if(!el)return;
-  if(!foliageMapStore.length){el.innerHTML='<div class="empty">尚未上傳秋色或會場地圖。</div>';return;}
+  if(!foliageMapStore.length){el.innerHTML='';return;}
   const feat=[],rest=[];
   foliageMapStore.forEach((m,i)=>(foliageIsFeatured(m,i)?feat:rest).push({m,i}));
   const actions=i=>`<div class="foliage-map-actions"><button onclick="editFoliageMap(${i})" aria-label="改名">${ic('edit')}</button><button onclick="document.getElementById('foliageReplace-${i}').click()" aria-label="更換">↻</button><button onclick="removeFoliageMap(${i})" aria-label="刪除">${ic('close')}</button></div><input type="file" id="foliageReplace-${i}" accept="image/*" style="display:none" onchange="replaceFoliageMap(event,${i})">`;

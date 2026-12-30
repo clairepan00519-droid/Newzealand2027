@@ -6,9 +6,14 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz23`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz24`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz24（健檢修正＋從北海道搬來的功能）
+- 午餐、採買依時間排進「今天的安排」（`dayPlanList`，資料仍屬「食衣住」）；時間表每行可點（`tlTarget`），旅途當天標「現在／下一站」（`tlMark`）。
+- 左右滑動換日期（`swipeDay`）、入住／退房時間（`cin`／`cout`）、編輯景點只存改過的欄位。
+- 路線圖離線底圖 `basemap.js`；`style.css` 清掉用不到的規則、圖片延後載入。
 
 ## nz23（今日路線圖）
 - `daymap.js` 畫地圖（Leaflet，開分頁才載入），`routes.js` 是事先算好的每日道路路線（OpenStreetMap 資料，ODbL）。

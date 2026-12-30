@@ -116,19 +116,67 @@ function dayTimelineHTML(i){
   const rows=timelineRows(i);
   if(!rows.length)return '';
   const IC={go:'car',at:'pin',fly:'plane',in:'bed'};
-  return `<section class="tl"><div class="tl-head"><h3>今天的時間</h3><small>航班以外都是建議時間</small><button type="button" class="edit-only" onclick="editTimeline(${i})">修改</button></div><ol>${rows.map(r=>`<li class="tl-${r.k}"><time>${r.t}</time>${ic(IC[r.k])}<span><b>${escHtml(r.x)}</b>${r.n?`<small>${escHtml(r.n)}</small>`:''}</span></li>`).join('')}</ol></section>`;
+  return `<section class="tl"><div class="tl-head"><h3>今天的時間</h3><small>航班以外都是建議時間</small><button type="button" class="edit-only" onclick="editTimeline(${i})">修改</button></div><p class="tl-now" hidden></p><ol>${rows.map(r=>{const to=tlTarget(i,r),q=`<span><b>${escHtml(r.x)}</b>${r.n?`<small>${escHtml(r.n)}</small>`:''}</span>`;return `<li class="tl-${r.k}"><time>${r.t}</time>${ic(IC[r.k])}${to?`<button type="button" class="tl-to" onclick="tlGo(${i},'${to}')">${q}<i aria-hidden="true"></i></button>`:q}</li>`;}).join('')}</ol></section>`;
 }
 /* 景點清單上的時間：從當天時間軸找最像的那一行，改了時間軸這裡會跟著變；找不到就不寫 */
 function spotTime(i,spot){
-  if(spot.flight)return '';
-  const cut=t=>[...new Set([...(String(t).match(/[A-Za-zĀ-ſ]{3,}/g)||[]),...(String(t).match(/[\u4e00-\u9fff]+/g)||[]).flatMap(w=>[...w].slice(1).map((c,n)=>w[n]+c))])];
-  const name=cut(spot.name),desc=cut(spot.desc||'');let best=null,top=0;
-  timelineRows(i).filter(r=>r.k==='at').forEach(r=>{
-    const x=r.x+r.n,hit=(l,w)=>l.reduce((n,t)=>n+(x.includes(t)?(/[A-Za-z]/.test(t)?1:1.5)*w:0),0);
-    const main=hit(name,1),sc=main+hit(desc,.2);if(main>=1&&sc>top){top=sc;best=r;}
-  });
-  return best?best.t:'';
+  return spotRow(i,spot)?.t||'';
 }
+const tlCut=t=>[...new Set([...(String(t).match(/[A-Za-zĀ-ſ]{3,}/g)||[]),...(String(t).match(/[\u4e00-\u9fff]+/g)||[]).flatMap(w=>[...w].slice(1).map((c,n)=>w[n]+c))])];
+function tlScore(spot,r){
+  const x=r.x+r.n,hit=(l,w)=>l.reduce((n,t)=>n+(x.includes(t)?(/[A-Za-z]/.test(t)?1:1.5)*w:0),0),main=hit(tlCut(spot.name),1);
+  return main>=1?main+hit(tlCut(spot.desc||''),.2):0;
+}
+function spotRow(i,spot){
+  if(spot.flight)return null;
+  let best=null,top=0;
+  timelineRows(i).filter(r=>r.k==='at').forEach(r=>{const sc=tlScore(spot,r);if(sc>top){top=sc;best=r;}});
+  return best;
+}
+/* 當天一份清單：景點照原本順序，午餐、採買照時間插進去（資料還是在「食衣住」，兩邊同一份） */
+function dayPlanList(i){
+  const base=applyOrder(i,'main',getNaturalList(i,'main')),min=o=>{const t=spotTime(i,o.spot);return t?tlMin(t):null;};
+  const out=base.slice();
+  applyOrder(i,'life',getNaturalList(i,'life')).filter(o=>['food','shopping'].includes(o.spot.cat)).forEach(o=>{
+    const t=min(o);let at=out.length;
+    if(t!=null){const n=out.findIndex(b=>{const m=min(b);return m!=null&&m>t;});if(n>=0)at=n;}
+    out.splice(at,0,{...o,extra:true});
+  });
+  return out;
+}
+const tlMin=t=>{const [h,m]=t.split(':');return h*60+ +m;};
+/* 點時間表的一行：景點→打開那張卡；開車、飛行→交通；入住→住宿卡 */
+function tlTarget(i,r){
+  if(r.k==='go'||r.k==='fly')return 'transport';
+  if(r.k==='in')return dayStays(i)[0]?'stay':'';
+  let best='',top=0;dayPlanList(i).forEach(o=>{if(o.spot.flight)return;const sc=tlScore(o.spot,r);if(sc>top){top=sc;best=o.key;}});
+  /* 名稱對不到，再看是不是寫在某個景點的介紹裡（例如 Edith Cavell Bridge） */
+  if(!best){const x=r.x.replace(/^抵達\s*/,'');if(/^[A-Za-z][\w ’']{7,}$/.test(x))best=dayPlanList(i).find(o=>(o.spot.fullDesc||'').includes(x))?.key||'';}
+  return best;
+}
+function tlGo(i,to){
+  if(to==='transport'){switchSubTab(i,'transport');document.getElementById('dayTools').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(to==='stay'){const s=dayStays(i)[0];if(s)jumpToSearchResult(i,s.key,'more');return;}
+  const c=document.getElementById('spot-card-'+to);if(!c)return;
+  c.classList.add('open');openSpotCardKeys.add(to);
+  const bar=document.getElementById('dayScroll')?.getBoundingClientRect().bottom||0;
+  window.scrollTo({top:scrollY+c.getBoundingClientRect().top-Math.max(bar,60)-30,behavior:'smooth'});
+}
+/* 旅途當天：標出「現在」和「下一站」 */
+function tlMark(){
+  const el=document.querySelector('.tl');if(!el||typeof activeDay!=='number')return;
+  const li=[...el.querySelectorAll('li')],box=el.querySelector('.tl-now');
+  li.forEach(x=>{x.classList.remove('is-now','is-next','is-past');x.querySelector('.tl-tag')?.remove();});
+  const on=activeDay===tripTodayIndex();box.hidden=!on;if(!on)return;
+  const d=new Date(),now=d.getHours()*60+d.getMinutes(),rows=timelineRows(activeDay),nx=rows.findIndex(r=>tlMin(r.t)>now),cur=nx<0?rows.length:nx-1;
+  const tag=(n,c,t)=>{li[n]?.classList.add(c);li[n]?.querySelector('b')?.insertAdjacentHTML('beforebegin',`<em class="tl-tag">${t}</em>`);};
+  li.forEach((x,n)=>x.classList.toggle('is-past',n<cur));
+  if(cur>=0&&nx>=0)tag(cur,'is-now','現在');
+  if(nx>=0){tag(nx,'is-next','下一站');const m=tlMin(rows[nx].t)-now;box.innerHTML=`<small>下一站</small><b>${rows[nx].t}　${escHtml(rows[nx].x)}</b><span>還有 ${m>=60?Math.floor(m/60)+' 小時'+(m%60?' '+m%60+' 分':''):m+' 分'}</span>`;}
+  else box.innerHTML='<b>今天的行程都走完了</b>';
+}
+setInterval(()=>{if(!document.hidden)tlMark();},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tlMark();});
 function spotWhenHTML(spot){
   const t=spotTime(activeDay,spot),d=String(spot.dur||'').replace(/^約(?=\d)/,'約 ').replace(/(\d)(?=[小分])/g,'$1 ');
   return t||d?`<p class="sp-when">${t?`<b>${t}</b>`:''}${d?`<span>${escHtml(d)}</span>`:''}</p>`:'';
@@ -308,8 +356,7 @@ function renderApril(){
 }
 function dayWeatherPanelHTML(i){
   const d=days[i],fly=['4/4','4/18'].includes(d.date),cities=fly?[]:DAY_CITIES[i]||[],note=liveWeatherNote();
-  const wear=`<div class="dw2-wear"><span class="dw2-wear-ic">${ic('coat')}</span><div><small>建議穿搭</small><span>${escHtml(d.wear||'')}</span></div></div>`;
-  if(fly)return `<div class="day-panel dw2">${wear}<p class="dp-note">今天人在台灣或飛機上，出門前看台灣的天氣就好。</p></div>`;
+  if(fly)return `<div class="day-panel dw2"><p class="dp-note">今天人在台灣或飛機上，出門前看台灣的天氣就好。</p></div>`;
   const avg=cities.map(k=>{const a=aprilFor(k),sm=(daySunText(i,k)||'').match(/日出\s*(\d{1,2}:\d{2}).*日落\s*(\d{1,2}:\d{2})/);
     return `<div class="ap-row"><div class="ap-top"><b>${escHtml(CITIES[k].label)}</b><span class="ap-t"><strong>${Math.round(a.hi)}°</strong><i>／</i>${Math.round(a.lo)}°</span></div><p class="ap-meta">${sm?`<span>${ic('sunrise')}日出 ${sm[1]}</span><span>${ic('sunset')}日落 ${sm[2]}</span>`:''}</p><small>四月平均，${stName(a.st)}</small></div>`;}).join('');
   const live=cities.map(k=>{
@@ -318,7 +365,7 @@ function dayWeatherPanelHTML(i){
     const when=e.fetchedAt?new Date(e.fetchedAt).toLocaleString('zh-TW',{hour12:false,month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
     return `<div class="lw-row"><b>${escHtml(CITIES[k].label)}</b><span>${wxImgHTML(cw.weather_code,cw.wind_speed_10m)} ${Math.round(cw.temperature_2m)}°　${wmoInfo(cw.weather_code)[1]}　風 ${Math.round(cw.wind_speed_10m)} km/h</span>${yr}${when?`<small>${when} 更新</small>`:''}</div>`;
   }).join('');
-  return `<div class="day-panel dw2">${wear}${avg}<details class="lw-box"${note.near?' open':''}><summary><b>現在的即時天氣</b><small>${note.text}</small></summary>${live}<button type="button" class="dp-btn" onclick="refreshDayWeather()">更新即時天氣</button></details><button type="button" class="dp-link" onclick="setTab('weather')">看全部地點的天氣</button></div>`;
+  return `<div class="day-panel dw2">${avg}<details class="lw-box"${note.near?' open':''}><summary><b>現在的即時天氣</b><small>${note.text}</small></summary>${live}<button type="button" class="dp-btn" onclick="refreshDayWeather()">更新即時天氣</button></details><button type="button" class="dp-link" onclick="setTab('weather')">看全部地點的天氣</button></div>`;
 }
 
 /* ---------- 日期列：左右還有日期時，邊緣淡出並出現箭頭 ---------- */
@@ -331,3 +378,51 @@ document.addEventListener('DOMContentLoaded',()=>{
   const s=document.getElementById('dayScroll');if(s)s.addEventListener('scroll',dayStripHints,{passive:true});
   addEventListener('resize',dayStripHints);
 });
+
+/* ---------- 入住／退房時間：訂好才填；換住宿那天提醒退房 ---------- */
+const stayTime=(key,f)=>currentFieldValue(key,f,null)||'';
+function stayInText(i){
+  const s=dayStays(i)[0];if(!s||dayStays(i-1).some(x=>x.name===s.name))return '';
+  const t=stayTime(s.key,'cin');return t?`<small class="stay-in">${escHtml(t)} 後入住</small>`:'';
+}
+function stayOutHTML(i){
+  const now=dayStays(i).map(s=>s.name);
+  return dayStays(i-1).filter(s=>!now.includes(s.name)&&stayTime(s.key,'cout')).map(s=>`<div class="pg-out">${ic('key')}<small>退房</small><b>${escHtml(stayTime(s.key,'cout'))} 前，${escHtml(s.name.replace('（待訂）',''))}</b></div>`).join('');
+}
+function editStayTimes(i,key){
+  const s=dayStays(i).find(x=>x.key===key);if(!s)return;
+  openFormModal({title:'入住／退房時間：'+s.name,fields:[{id:'cin',label:'最早入住（例 15:00）',value:stayTime(key,'cin')},{id:'cout',label:'最晚退房（例 10:00）',value:stayTime(key,'cout')}],onSave:v=>{
+    const fix=x=>{const m=/^(\d{1,2})[:：]?(\d{2})$/.exec(x.trim());return !x.trim()?'':m&&+m[1]<24&&+m[2]<60?m[1].padStart(2,'0')+':'+m[2]:null;},a=fix(v.cin||''),b=fix(v.cout||'');
+    if(a==null||b==null){alert('時間請寫成 15:00 這樣');return false;}
+    /* 連住的每一晚一起改 */
+    planDays().forEach(n=>dayStays(n).filter(o=>o.name===s.name).forEach(o=>[['cin',a],['cout',b]].forEach(([f,x])=>{const k=fieldOverrideKey(o.key,f);if(x)fieldOverrideStore[k]=x;else delete fieldOverrideStore[k];})));
+    persistFieldOverrides();renderDayContent();}});
+}
+
+/* ---------- 左右滑動換日期 ----------
+   地圖、輸入欄、可以橫向捲動的區塊、螢幕邊緣（手機的返回手勢）都不算 */
+document.addEventListener('DOMContentLoaded',()=>{
+  const box=document.getElementById('dayContent');if(!box)return;let st=null;
+  const skip=t=>{for(let e=t;e&&e!==box;e=e.parentElement){
+    if(/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(e.tagName)||e.isContentEditable||e.classList?.contains('dm-box'))return true;
+    if(e.scrollWidth>e.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowX))return true;}
+    return false;};
+  box.addEventListener('touchstart',e=>{
+    st=null;const t=e.touches[0];if(e.touches.length!==1||typeof activeDay!=='number'||t.clientX<24||t.clientX>innerWidth-24||skip(e.target))return;
+    st={x:t.clientX,y:t.clientY,at:Date.now()};
+  },{passive:true});
+  box.addEventListener('touchmove',e=>{if(!st)return;const t=e.touches[0],dx=Math.abs(t.clientX-st.x),dy=Math.abs(t.clientY-st.y);if(e.touches.length>1||(dy>14&&dy>dx))st=null;},{passive:true});
+  box.addEventListener('touchcancel',()=>{st=null;},{passive:true});
+  box.addEventListener('touchend',e=>{
+    if(!st)return;const t=e.changedTouches[0],dx=t.clientX-st.x,dy=t.clientY-st.y,ms=Date.now()-st.at;st=null;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*2||ms>800||String(getSelection()))return;
+    swipeDay(dx<0?1:-1);
+  },{passive:true});
+});
+function swipeDay(dir){
+  const l=planDays(),n=l[l.indexOf(activeDay)+dir];
+  if(n==null){showToast(dir<0?'已經是第一天':'已經是最後一天');return;}
+  /* 停在同一個分頁，例如連續看每天的路線圖 */
+  activeSubTabStore[n]=activeSubTabStore[activeDay];setActiveDay(n);
+  const b=document.getElementById('dayContent'),c=dir>0?'day-in-r':'day-in-l';b.classList.remove('day-in-l','day-in-r');void b.offsetWidth;b.classList.add(c);setTimeout(()=>b.classList.remove(c),320);
+}

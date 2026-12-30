@@ -17,8 +17,8 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz23">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz23">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz24">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz24">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -31,31 +31,32 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <meta property="og:description" content="三隻小羊的南島秋日漫遊">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz23">
-<link rel="stylesheet" href="book.css?v=nz23">
-<link rel="stylesheet" href="splash.css?v=nz23">
+<link rel="stylesheet" href="style.css?v=nz24">
+<link rel="stylesheet" href="book.css?v=nz24">
+<link rel="stylesheet" href="splash.css?v=nz24">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
   <button class="splash__skip" type="button">略過</button>
   <div class="splash__stage">
     <div class="splash__sun"></div>
-    <img class="splash__bird splash__bird--travel" src="images/gw/splash-car.webp" alt="載滿行李的小車">
+    <img class="splash__bird splash__bird--travel" loading="lazy" src="images/gw/splash-car.webp" alt="載滿行李的小車">
     <div class="splash__map-wrap">
-      <img class="splash__bird splash__bird--map" src="images/gw/logo.webp" alt="小羊看著湖">
+      <img class="splash__bird splash__bird--map" loading="lazy" src="images/gw/logo.webp" alt="小羊看著湖">
     </div>
-    <img class="splash__bird splash__bird--wakeup" src="images/gw/splash-leaf.webp" alt="拿著楓葉的小羊">
+    <img class="splash__bird splash__bird--wakeup" loading="lazy" src="images/gw/splash-leaf.webp" alt="拿著楓葉的小羊">
     <i class="flake flake--1"></i><i class="flake flake--2"></i><i class="flake flake--3"></i><i class="flake flake--4"></i><i class="flake flake--5"></i>
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz23"></script>
+<script src="splash.js?v=nz24"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
-    <img class="family-gate-img" src="images/gw/logo.webp" alt="沿著金色的風旅行" width="84" height="84">
+    <img class="family-gate-img" src="images/gw/logo-s.webp" alt="沿著金色的風旅行" width="84" height="84">
     <h2>紐西蘭南島 家庭行程</h2>
     <p>請輸入家人帳號的 Email 和密碼。<br>只要登入一次，這支手機之後打開就會自動進入，全家看到的是同一份行程。</p>
     <input id="familyGateEmail" type="email" inputmode="email" autocomplete="username" placeholder="Email（例：name@gmail.com）" aria-label="Email">
@@ -90,7 +91,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
   <!-- Header -->
   <div class="header ng-hero2" id="main-header">
     <img class="cv-img" src="images/gw/cover.webp" alt="" width="1300" height="503" decoding="async">
-    <button type="button" class="hd-home" onclick="setTab('cover')" aria-label="回封面"><img src="images/gw/logo.webp" alt="" width="64" height="42"></button>
+    <button type="button" class="hd-home" onclick="setTab('cover')" aria-label="回封面"><img src="images/gw/logo-s.webp" alt="" width="64" height="42"></button>
     <div class="header-top">
       <div class="header-status">
         <div class="net-status" id="netStatus"><span class="net-dot online"></span><span class="net-txt">線上</span></div>
@@ -342,13 +343,13 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz23"></script>
-<script src="storage.js?v=nz23"></script>
-<script src="story.js?v=nz23"></script>
-<script src="icons.js?v=nz23"></script>
-<script src="pages.js?v=nz23"></script>
-<script src="daymap.js?v=nz23"></script>
-<script src="app.js?v=nz23"></script>
+<script src="config.js?v=nz24"></script>
+<script src="storage.js?v=nz24"></script>
+<script src="story.js?v=nz24"></script>
+<script src="icons.js?v=nz24"></script>
+<script src="pages.js?v=nz24"></script>
+<script src="daymap.js?v=nz24"></script>
+<script src="app.js?v=nz24"></script>
 
 
 
