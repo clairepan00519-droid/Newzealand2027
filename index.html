@@ -17,8 +17,8 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz21">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz21">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz22">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz22">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -33,9 +33,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz21">
-<link rel="stylesheet" href="book.css?v=nz21">
-<link rel="stylesheet" href="splash.css?v=nz21">
+<link rel="stylesheet" href="style.css?v=nz22">
+<link rel="stylesheet" href="book.css?v=nz22">
+<link rel="stylesheet" href="splash.css?v=nz22">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -51,7 +51,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz21"></script>
+<script src="splash.js?v=nz22"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -169,11 +169,11 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
       </details>
       <div id="transportQuickNav" class="transport-quick-nav" aria-label="交通日期快速索引"></div>
       <div class="transport-grid" id="transportGrid">
-        <article class="transport-card"><div class="transport-day">D3</div><div><h4>基督城 → Akaroa</h4><p>約 1 小時 45 分，經 Little River、Hilltop，山路彎多。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D4</div><div><h4>Akaroa → Geraldine</h4><p>約 3 小時，全程最長；Ashburton 午餐、加油。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D5</div><div><h4>Geraldine → Twizel</h4><p>約 2 小時 30 分，經 Fairlie、Burkes Pass、Lake Alexandrina。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D6</div><div><h4>Twizel ↔ Kurow</h4><p>約 2 小時，沿 Waitaki 河谷；回程直開約 1 小時。</p></div></article>
-        <article class="transport-card"><div class="transport-day">D7</div><div><h4>Twizel 周邊</h4><p>約 1.5 小時，Lake Poaka 有 2.5 公里碎石路。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D3</div><div><h4>基督城市區</h4><p>取車後約 20 分鐘到植物園，其他地方用走的。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D4</div><div><h4>基督城 → Akaroa</h4><p>約 1.5 小時，經 Little River、Hilltop，山路彎多。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D5</div><div><h4>Akaroa → Geraldine</h4><p>約 3 小時，全程最長的一天；在 Ashburton 午餐、加油。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D6</div><div><h4>Geraldine → Twizel</h4><p>約 2.5 小時，經 Fairlie、Burkes Pass、Lake Alexandrina。</p></div></article>
+        <article class="transport-card"><div class="transport-day">D7</div><div><h4>Twizel 周邊</h4><p>約 1.5–2.5 小時，下午河谷或 Lake Ohau 選一條；Lake Poaka 有碎石路。</p></div></article>
         <article class="transport-card"><div class="transport-day">D8</div><div><h4>Twizel → Clyde</h4><p>約 2–2.5 小時，經 Clay Cliffs、Lindis Pass，先查路況。</p></div></article>
         <article class="transport-card"><div class="transport-day">D9</div><div><h4>Clyde ↔ St Bathans</h4><p>來回約 1 小時 30 分。</p></div></article>
         <article class="transport-card"><div class="transport-day">D11</div><div><h4>Clyde → Millbrook</h4><p>約 1 小時 15 分，經 Cromwell、Gibbston。</p></div></article>
@@ -342,12 +342,12 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz21"></script>
-<script src="storage.js?v=nz21"></script>
-<script src="story.js?v=nz21"></script>
-<script src="icons.js?v=nz21"></script>
-<script src="pages.js?v=nz21"></script>
-<script src="app.js?v=nz21"></script>
+<script src="config.js?v=nz22"></script>
+<script src="storage.js?v=nz22"></script>
+<script src="story.js?v=nz22"></script>
+<script src="icons.js?v=nz22"></script>
+<script src="pages.js?v=nz22"></script>
+<script src="app.js?v=nz22"></script>
 
 
 

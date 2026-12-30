@@ -16,41 +16,40 @@ const DAY_TIMELINE={
 19:00 fly 國內線起飛｜待訂，19:00 以後都可以
 20:30 fly 抵達基督城｜飛行約 1 小時 25 分
 21:00 in 入住機場旁｜車子明天早上再取`,
-'4/6':`08:30 at 機場取車｜檢查車況、拍照
-08:40 go 開往市區｜約 20 分鐘
-09:00 at 基督城植物園、Hagley Park
-10:45 go 開往 Little River｜約 45 分鐘
-11:30 at 抵達 Little River｜喝咖啡、上廁所
-12:10 at Hilltop Lookout 看海灣
-13:00 at 抵達 Akaroa，吃午餐、散步｜搭 13:30 遊船的話，早點出發
+'4/6':`09:00 at 機場取車｜檢查車況、拍照
+09:10 go 開往市區｜約 20 分鐘
+09:30 at 基督城植物園、Hagley Park
+12:00 at Riverside Market 午餐
+14:00 at Avon 河撐船｜選配，雨天跳過
+15:00 at 紙教堂｜選配
+15:45 at New Regent Street 電車老街｜選配
+17:00 in 回到住宿`,
+'4/7':`09:30 go 基督城出發
+10:15 at 抵達 Little River｜喝咖啡、上廁所
+10:45 at Hilltop Lookout 看海灣
+11:30 at 抵達 Akaroa，吃午餐、散步
+13:00 at 遊船報到｜選配，13:30 開船，要先訂
+15:30 at 喝咖啡、逛街
 17:30 in 入住 Akaroa`,
-'4/7':`09:00 at Akaroa 燈塔｜看外觀和海景
+'4/8':`09:00 at Akaroa 燈塔｜看外觀和海景
 09:45 go 離開 Akaroa｜最晚 11:00
 12:00 at Ashburton 吃午餐、加油
 13:30 go 開往 Geraldine
 14:30 at Barker’s Foodstore｜16:30 關門
 16:00 in 入住 Geraldine`,
-'4/8':`09:00 go Geraldine 出發
+'4/9':`09:00 go Geraldine 出發
 09:40 at 抵達 Fairlie Bakehouse｜11:00 前到比較不用排隊
 10:30 go 開往 Burkes Pass
 10:50 at 抵達 Burkes Pass｜拍照 20 分鐘
 11:45 at Tekapo 的 Four Square 買野餐
 12:15 at 抵達 Lake Alexandrina 野餐
 14:30 go 開往 Twizel
-15:30 in 入住 Twizel`,
-'4/9':`09:00 go Twizel 出發
-09:30 at 抵達 Sailors Cutting
-10:30 at 抵達 Benmore Dam
-11:30 at Lake Aviemore、濕地步道
-12:45 at 抵達 Kurow，吃午餐、加油｜14:00 前要吃到
-14:15 go 回程｜直開約 1 小時
-15:15 in 回到 Twizel`,
+15:30 in 入住 Twizel｜還有體力就去 Wairepo Arm 看夕陽`,
 '4/10':`07:15 go Twizel 出發｜早餐回來再吃
 07:30 at 抵達 Kellands Ponds｜清晨倒影最美
 09:00 at 抵達 Lake Poaka｜最後 2.5 公里碎石路
-10:30 at Glen Lyon Road、Loch Cameron
-12:00 at 抵達鮭魚場 High Country Salmon，吃午餐
-14:00 at 抵達 Lake Ohau、Lake Middleton｜單趟約 30 分鐘
+10:30 at 抵達鮭魚場 High Country Salmon，提早吃午餐
+12:30 at 下午二選一：Waitaki 河谷，或 Lake Ohau｜看天氣和體力決定
 16:30 at 抵達 Wairepo Arm｜看夕陽
 17:30 in 回到 Twizel`,
 '4/11':`08:15 go 退房出發｜先查 Lindis Pass 路況
@@ -136,8 +135,8 @@ function spotWhenHTML(spot){
 }
 /* ---------- 補充與避雷：想多玩一點，或要避開的事 ---------- [標題, 說明, 地圖搜尋字] */
 const DAY_EXTRA={
-'4/6':[['The Giant’s House 巨人之家','68 Rue Balguerie，滿園的馬賽克雕塑。風格強烈、門票不便宜，開放時間常變，想去先上網確認。','The Giants House Akaroa'],['Hilltop Tavern','Google 地圖顯示已經歇業，不要排在這裡吃午餐。','']],
-'4/8':[['Hayman Road','Lake Pukaki 東岸的碎石死路，秋色很美，但是顛簸又花時間。租車合約可以開碎石路、時間也夠，就開前面一小段拍照再折返；不然跳過。','Hayman Road Lake Pukaki']],
+'4/7':[['The Giant’s House 巨人之家','68 Rue Balguerie，滿園的馬賽克雕塑。風格強烈、門票不便宜，開放時間常變，想去先上網確認。','The Giants House Akaroa'],['Hilltop Tavern','Google 地圖顯示已經歇業，不要排在這裡吃午餐。','']],
+'4/9':[['Hayman Road','Lake Pukaki 東岸的碎石死路，秋色很美，但是顛簸又花時間。租車合約可以開碎石路、時間也夠，就開前面一小段拍照再折返；不然跳過。','Hayman Road Lake Pukaki']],
 '4/10':[['Lake Ruataniwha','備案。湖面大、步道平緩，只想散步放空就來這裡。','Lake Ruataniwha Twizel'],['Twizel 觀星團','天氣好又有體力，可以先預約當地導覽。','']],
 '4/12':[['Naseby','從 St Bathans 再往東約 45 分鐘的森林老鎮，秋色不錯，但來回多開約 1.5 小時。確定 17:30 前能回到 Clyde 再去。','Naseby Central Otago']],
 '4/17':[['箭鎮市集日與遊行','今天是週六，又遇上學校假期，鎮上停車和往機場的路很容易塞。真的想看，08:00 前去晃 20 分鐘就走，09:00 前一定要出發去機場。','Buckingham Street Arrowtown']]
