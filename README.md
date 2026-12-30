@@ -6,9 +6,13 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz22`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz23`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz23（今日路線圖）
+- `daymap.js` 畫地圖（Leaflet，開分頁才載入），`routes.js` 是事先算好的每日道路路線（OpenStreetMap 資料，ODbL）。
+- 時間讀自時間表；改行程的停靠點要重算 `routes.js`。
 
 ## nz22（定案 PDF 第二版）
 - 基督城 2、Akaroa 1、Geraldine 1、Twizel 2、Clyde 3、Millbrook 3，共 12 晚；4/10 下午二選一。

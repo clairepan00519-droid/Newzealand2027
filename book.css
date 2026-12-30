@@ -578,3 +578,40 @@ html body.large-text .spot-list .guide-card.open>.guide-header .gh-thumb{display
 .day-extra{background:var(--lake-soft);box-shadow:none;}
 .cands{margin:12px 0;}.cands-h{display:block;margin-bottom:8px;font-weight:400;font-size:15px;color:var(--brown);}
 .cand-acts{display:flex;flex-wrap:wrap;gap:0 20px;}
+
+/* nz23｜今日路線圖 */
+.dm-sum{margin:2px 0 12px;font-size:15.500px;line-height:1.5;color:var(--ink-soft);}
+.dm-box{position:relative;height:min(52vh,420px);min-height:300px;border-radius:14px;overflow:hidden;background:#E9EEDF;isolation:isolate;}
+.dm-wait{display:grid;place-items:center;font-size:16px;color:var(--ink-soft);}
+#dayMap{position:absolute;inset:0;background:#E9EEDF;font-family:inherit;}
+#dayMap .leaflet-tile{filter:saturate(.75) sepia(.12);}
+#dayMap .leaflet-control-attribution{font-size:12px;background:rgba(255,255,255,.85);color:var(--ink-soft);}
+#dayMap .leaflet-control-attribution a{color:var(--ink-soft);}
+.dm-bar{display:flex;gap:8px;margin:8px 0 0;}
+.dm-bar button{min-width:52px;min-height:46px;padding:0 14px;border:1.5px solid var(--rule);border-radius:12px;background:none;color:var(--lake);font:inherit;font-size:18px;cursor:pointer;}
+.dm-bar .dm-all{flex:1;font-size:16px;white-space:nowrap;}
+html body.large-text .dm-bar button{min-width:46px;padding:0 6px;}
+.dm-cap{position:absolute;left:10px;right:10px;top:10px;z-index:900;width:fit-content;max-width:calc(100% - 20px);box-sizing:border-box;margin:0;padding:7px 14px;border-radius:10px;background:#A3481A;color:#fff;font-size:16px;line-height:1.4;}
+.dm-pin{display:grid;place-items:center;}
+.dm-pin span{display:grid;place-items:center;min-width:30px;height:30px;padding:0 4px;box-sizing:border-box;border:2px solid #fff;border-radius:999px;background:var(--lake);color:#fff;font-size:16px;line-height:1;white-space:nowrap;box-shadow:0 2px 6px rgba(51,35,26,.35);}
+.dm-pin.two span{padding:0 8px;}
+.dm-pin.on span{background:#A3481A;transform:scale(1.15);}
+.dm-off{margin:8px 0 0;font-size:15px;color:var(--ink-soft);}
+.dm-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;}
+.dm-pick button{min-height:46px;padding:4px 8px;border:1.5px solid var(--rule);border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;}
+.dm-pick button[aria-pressed=true]{border-color:var(--lake);background:var(--lake);color:#fff;}
+.dm-list{list-style:none;margin:14px 0 0;padding:0;}
+.dm-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;}
+.dm-go{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;min-height:50px;padding:4px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}
+.dm-go i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lake);color:#fff;font-style:normal;font-size:16px;}
+.dm-go b{display:block;font-weight:400;font-size:17px;line-height:1.4;}
+.dm-go small{display:block;font-size:15px;color:var(--brown);font-variant-numeric:tabular-nums;}
+.dm-go[aria-pressed=true] i{background:#A3481A;}
+.dm-list .sp-nav{display:inline-flex;align-items:center;gap:5px;min-height:46px;color:var(--lake);font-size:16px;text-decoration:none;white-space:nowrap;}
+.dm-leg{display:flex;align-items:center;gap:6px;grid-column:1/-1;margin:0 0 0 14px;padding:6px 0 6px 28px;border-left:2px dashed #C9B79C;font-size:15px;color:var(--ink-soft);}
+.dm-leg svg{width:18px;height:18px;}
+html body .dm-g{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:14px 0 16px;border-radius:12px;background:var(--lake);color:#fff;font-size:17px;text-decoration:none;}
+html body.large-text :is(.dm-go b,.dm-g){font-size:19px;}html body.large-text :is(.dm-go small,.dm-leg,.dm-list .sp-nav,.dm-pick button,.dm-sum){font-size:17px;}
+html body.large-text .dm-list li{grid-template-columns:minmax(0,1fr);}html body.large-text .dm-list .sp-nav{margin-left:42px;justify-self:start;}
+@media(max-width:340px){.dm-list li{grid-template-columns:minmax(0,1fr);}.dm-list .sp-nav{margin-left:42px;justify-self:start;}}
+.dm-up{margin-top:14px;}
