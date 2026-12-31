@@ -1,7 +1,7 @@
 /* nz19：剛更新時，瀏覽器可能還拿著舊的 index.html 卻載到新的程式。版本對不上就自動重新載入一次（不清資料、不清離線快取）；
    同一版只試一次，離線時不試，避免一直重整。 */
 (function(){
-  const V='nz28',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
+  const V='nz29',page=(String(document.currentScript&&document.currentScript.src).match(/[?&]v=(\w+)/)||[])[1];
   if(page===V||!page||!navigator.onLine)return;
   try{if(sessionStorage.getItem('nzautumn_reload_for')===V)return;sessionStorage.setItem('nzautumn_reload_for',V);if(sessionStorage.getItem('nzautumn_reload_for')!==V)return;}catch(e){return;}
   window.__appReady=true;   /* 正在換版，不要跳出「沒有正常啟動」 */
@@ -266,7 +266,7 @@ const SUPABASE_ANON_KEY = ((window.NZAUTUMN_CONFIG||{}).SUPABASE_ANON_KEY||"").t
 const CLOUD_CONFIGURED = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 const SYNC_META_KEY = 'nzautumn_sync_meta_v3';
-const SYNC_KEYS = ['nzautumn_notes','nzautumn_info_overrides','nzautumn_field_overrides','nzautumn_photos','nzautumn_covers','nzautumn_custom_spots','nzautumn_order','nzautumn_block_order','nzautumn_route_maps','nzautumn_transport_extras','nzautumn_foliage_maps','nzautumn_pack','nzautumn_shop','nzautumn_rules','nzautumn_docs','nzautumn_hidden_fixed_spots','nzautumn_transport_cards','nzautumn_eatshop','nzautumn_photo_pos','nzautumn_marks','nzautumn_livelinks','nzautumn_mama','nzautumn_surprises','nzautumn_tips_seen','nzautumn_eat_area','nzautumn_eat_plan','nzautumn_detail_covers','nzautumn_hidden_orig','nzautumn_transport_custom','nzautumn_eat_area_custom','nzautumn_sub_spots','nzautumn_spot_day','nzautumn_eat_area_order','nzautumn_todos','nzautumn_reviews'];
+const SYNC_KEYS = ['nzautumn_notes','nzautumn_info_overrides','nzautumn_field_overrides','nzautumn_photos','nzautumn_covers','nzautumn_custom_spots','nzautumn_order','nzautumn_block_order','nzautumn_route_maps','nzautumn_transport_extras','nzautumn_foliage_maps','nzautumn_pack','nzautumn_shop','nzautumn_rules','nzautumn_docs','nzautumn_hidden_fixed_spots','nzautumn_transport_cards','nzautumn_eatshop','nzautumn_photo_pos','nzautumn_marks','nzautumn_livelinks','nzautumn_mama','nzautumn_surprises','nzautumn_tips_seen','nzautumn_eat_area','nzautumn_eat_plan','nzautumn_detail_covers','nzautumn_hidden_orig','nzautumn_transport_custom','nzautumn_eat_area_custom','nzautumn_sub_spots','nzautumn_spot_day','nzautumn_eat_area_order','nzautumn_todos','nzautumn_reviews','nzautumn_board'];
 const MEDIA_SYNC_KEYS = new Set(['nzautumn_photos','nzautumn_covers','nzautumn_route_maps','nzautumn_transport_extras','nzautumn_foliage_maps']);
 const STRUCTURED_LIST_KEYS = new Set(['nzautumn_shop','nzautumn_rules','nzautumn_todos','nzautumn_docs','nzautumn_transport_cards','nzautumn_eatshop','nzautumn_livelinks','nzautumn_surprises']);
 const cloudSync = {enabled:false, starting:false, applyingRemote:false, pending:{}, timer:null, pollTimer:null, lastError:null, ready:false};
@@ -752,7 +752,7 @@ function flushPendingDayRender(){
 }
 function applyStoreUpdate(key,jsonStr){
   let parsed;try{parsed=JSON.parse(jsonStr);}catch(e){return;}
-  switch(key){case'nzautumn_notes':notesStore=parsed;break;case'nzautumn_info_overrides':infoOverrideStore=parsed||{};break;case'nzautumn_field_overrides':fieldOverrideStore=parsed||{};break;case'nzautumn_photos':photoStore=parsed;break;case'nzautumn_covers':coverStore=parsed;break;case'nzautumn_custom_spots':customSpotsStore=parsed;break;case'nzautumn_order':orderStore=parsed;break;case'nzautumn_block_order':blockOrderStore=parsed;break;case'nzautumn_route_maps':routeMapStore=parsed;break;case'nzautumn_transport_extras':transportExtrasStore=parsed||{};break;case'nzautumn_foliage_maps':foliageMapStore=Array.isArray(parsed)?parsed:[];renderFoliageMaps();return;case'nzautumn_pack':packData=migratePackCategoryNames(parsed);window._packLive=packData;if(isPackComposerEditing()){window._packRemoteRenderPending=true;}else{renderPackList();}return;case'nzautumn_shop':shopData=normalizeStructuredList('nzautumn_shop',parsed);renderShopList();return;case'nzautumn_rules':rulesData=normalizeStructuredList('nzautumn_rules',parsed);renderRulesList();return;case'nzautumn_docs':docsData=mergeDocsWithDefaults(parsed);persistDocs();renderDocsList();return;case'nzautumn_transport_cards':transportCardsData=upgradeTransportCards(normalizeStructuredList('nzautumn_transport_cards',parsed));renderTransportCards();return;case'nzautumn_eatshop':eatShopStore=normalizeStructuredList('nzautumn_eatshop',parsed);if(typeof activeDay==='string')renderDayContent();return;case'nzautumn_photo_pos':photoPosStore=parsed||{};safeRenderDayContent();return;case'nzautumn_marks':marksStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};renderMarksBar();safeRenderDayContent();return;case'nzautumn_livelinks':liveData=normalizeStructuredList('nzautumn_livelinks',parsed);renderLive();return;case'nzautumn_surprises':surprisesData=normalizeStructuredList('nzautumn_surprises',parsed);renderSurpriseAdmin();return;case'nzautumn_tips_seen':tipsSeen=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};return;case'nzautumn_transport_custom':transportCustomStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_detail_covers':detailCoverStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_hidden_orig':hiddenOrigStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_plan':eatPlanStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_area':eatAreaStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};if(typeof activeDay==='string')safeRenderDayContent();return;case'nzautumn_mama':mamaStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};refreshMamaButtons(null);if(document.getElementById('mamaModal'))renderMamaList();return;case'nzautumn_hidden_fixed_spots':hiddenFixedSpotsStore=parsed||{};safeRenderDayContent();if(typeof updateSpotCount==='function')updateSpotCount();return;case'nzautumn_sub_spots':subSpotStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_area_custom':eatAreaCustom=Array.isArray(parsed)?parsed:[];safeRenderDayContent();return;case'nzautumn_spot_day':spotDayStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};renderDayChips();safeRenderDayContent();return;case'nzautumn_reviews':reviewStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_todos':todoData=normalizeStructuredList('nzautumn_todos',parsed);setTimeout(addNewTodos,0);renderTodos();return;case'nzautumn_eat_area_order':eatAreaOrder=Array.isArray(parsed)?parsed:[];safeRenderDayContent();return;default:return;}
+  switch(key){case'nzautumn_board':boardRemote(parsed);return;case'nzautumn_notes':notesStore=parsed;break;case'nzautumn_info_overrides':infoOverrideStore=parsed||{};break;case'nzautumn_field_overrides':fieldOverrideStore=parsed||{};break;case'nzautumn_photos':photoStore=parsed;break;case'nzautumn_covers':coverStore=parsed;break;case'nzautumn_custom_spots':customSpotsStore=parsed;break;case'nzautumn_order':orderStore=parsed;break;case'nzautumn_block_order':blockOrderStore=parsed;break;case'nzautumn_route_maps':routeMapStore=parsed;break;case'nzautumn_transport_extras':transportExtrasStore=parsed||{};break;case'nzautumn_foliage_maps':foliageMapStore=Array.isArray(parsed)?parsed:[];renderFoliageMaps();return;case'nzautumn_pack':packData=migratePackCategoryNames(parsed);window._packLive=packData;if(isPackComposerEditing()){window._packRemoteRenderPending=true;}else{renderPackList();}return;case'nzautumn_shop':shopData=normalizeStructuredList('nzautumn_shop',parsed);renderShopList();return;case'nzautumn_rules':rulesData=normalizeStructuredList('nzautumn_rules',parsed);renderRulesList();return;case'nzautumn_docs':docsData=mergeDocsWithDefaults(parsed);persistDocs();renderDocsList();return;case'nzautumn_transport_cards':transportCardsData=upgradeTransportCards(normalizeStructuredList('nzautumn_transport_cards',parsed));renderTransportCards();return;case'nzautumn_eatshop':eatShopStore=normalizeStructuredList('nzautumn_eatshop',parsed);if(typeof activeDay==='string')renderDayContent();return;case'nzautumn_photo_pos':photoPosStore=parsed||{};safeRenderDayContent();return;case'nzautumn_marks':marksStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};renderMarksBar();safeRenderDayContent();return;case'nzautumn_livelinks':liveData=normalizeStructuredList('nzautumn_livelinks',parsed);renderLive();return;case'nzautumn_surprises':surprisesData=normalizeStructuredList('nzautumn_surprises',parsed);renderSurpriseAdmin();return;case'nzautumn_tips_seen':tipsSeen=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};return;case'nzautumn_transport_custom':transportCustomStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_detail_covers':detailCoverStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_hidden_orig':hiddenOrigStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_plan':eatPlanStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_area':eatAreaStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};if(typeof activeDay==='string')safeRenderDayContent();return;case'nzautumn_mama':mamaStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};refreshMamaButtons(null);if(document.getElementById('mamaModal'))renderMamaList();return;case'nzautumn_hidden_fixed_spots':hiddenFixedSpotsStore=parsed||{};safeRenderDayContent();if(typeof updateSpotCount==='function')updateSpotCount();return;case'nzautumn_sub_spots':subSpotStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_eat_area_custom':eatAreaCustom=Array.isArray(parsed)?parsed:[];safeRenderDayContent();return;case'nzautumn_spot_day':spotDayStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};renderDayChips();safeRenderDayContent();return;case'nzautumn_reviews':reviewStore=(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))?parsed:{};safeRenderDayContent();return;case'nzautumn_todos':todoData=normalizeStructuredList('nzautumn_todos',parsed);setTimeout(addNewTodos,0);renderTodos();return;case'nzautumn_eat_area_order':eatAreaOrder=Array.isArray(parsed)?parsed:[];safeRenderDayContent();return;default:return;}
   safeRenderDayContent();if(typeof updateSpotCount==='function')updateSpotCount();
 }
 function scheduleCloudPush(key,valueObj){
@@ -2016,8 +2016,7 @@ function renderDayContent(){
   if(mainSpotsHTML) mainSpotsHTML=`<section class="spot-list"><h3 class="spot-list-h">${dayPlanList(activeDay).some(o=>o.extra||o.spot.flight||/休息$/.test(o.spot.name)&&!/午餐/.test(o.spot.name))?'今天的安排':'今天的景點'}</h3>${mainSpotsHTML}</section>`;
   else mainSpotsHTML = `<div class="empty">今天以移動為主，沒有排景點。<br>航班、取還車與路線都在「交通」分頁。<br><button type="button" class="dp-link" onclick="switchSubTab(${activeDay},'transport')">看今天的交通 ›</button></div>`;
 
-  let secondaryCardsHTML = !lifePane?'':lifeList.map(o=>spotCardHTML(o.spot, o.key, false, o.customMeta, {dayIdx:activeDay, listType:'life'}, o.fixedMeta)).join('');
-  if(!secondaryCardsHTML) secondaryCardsHTML = '<div class="empty">今天還沒有吃的、住的或要買的，歡迎在下方新增您的私房景點。</div>';
+  const secondaryCardsHTML=lifePane?lifePaneHTML(activeDay,lifeList):'';
 
   const addSpotFormHTML = `
     <div class="section-card edit-only" style="margin-top:4px;">
@@ -2780,7 +2779,7 @@ window.addEventListener('offline', updateNetStatus);
 /* ============ Service Worker（離線快取整個網頁） ============ */
 if (navigator.serviceWorker) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=nz28').then(()=>navigator.serviceWorker.ready).catch(()=>{});
+    navigator.serviceWorker.register('./sw.js?v=nz29').then(()=>navigator.serviceWorker.ready).catch(()=>{});
   });
 }
 document.addEventListener('error',e=>{if(e.target?.tagName==='IMG'&&!e.target.classList.contains('leaflet-tile'))imageErrorFallback(e.target);},true);
@@ -3355,7 +3354,7 @@ const TENKI_LINKS={Christchurch:YR('Christchurch'),Akaroa:YR('Akaroa'),Geraldine
 /* =====================================================================
    v48：收藏／預約狀態／提醒、自駕即時路況、版本與同步比對
    ===================================================================== */
-const APP_VERSION='nz28-2026-12-30';
+const APP_VERSION='nz29-2026-12-30';
 
 /* ---------- 收藏 ★／預約狀態／提醒 ---------- */
 let marksStore=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_marks'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(e){return {};}})();
@@ -4262,7 +4261,7 @@ function collectAllImageUrls(){
   shopData.forEach(it=>walk([it.img,it.imgs]));
   rulesData.forEach(r=>walk([r.img,r.imgs]));
   if(typeof subSpotStore==='object')walk(subSpotStore);docsData.forEach(d=>walk(d.img));
-  surprisesData.forEach(x=>walk(x.img));
+  surprisesData.forEach(x=>walk(x.img));walk(boardStore);
   return [...set];
 }
 const precacheState={done:0,failed:0,total:0,running:false};
@@ -5029,7 +5028,7 @@ const TODO_SEED=[
   {id:'todo-nz-lindis',text:'4/11 早上：查 Lindis Pass 路況再出發',due:'2027-04-11'}
 ].map(t=>({...t,done:false,note:''}));
 let todoData=(()=>{try{const v=JSON.parse(localStorage.getItem('nzautumn_todos'));return Array.isArray(v)?normalizeStructuredList('nzautumn_todos',v):structuredClone(TODO_SEED);}catch(e){return structuredClone(TODO_SEED);}})();
-/* nz28 新加的四項：舊清單沒有就補一次，刪掉後不會再跑出來 */
+/* nz29 新加的四項：舊清單沒有就補一次，刪掉後不會再跑出來 */
 function addNewTodos(){
   try{if(!localStorage.getItem('nzautumn_todos')||localStorage.getItem('nzautumn_todo27'))return;localStorage.setItem('nzautumn_todo27','1');}catch(e){return;}
   const add=TODO_SEED.filter(t=>/offimg|offmap|shots|dinner/.test(t.id)&&!todoData.some(x=>x.id===t.id));

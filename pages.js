@@ -139,6 +139,29 @@ const DAY_TIMELINE={
 const MEAL_MAP={'4/6':'Little High Eatery Christchurch','4/7':'Ma Maison Akaroa','4/8':'Royal India Geraldine','4/9':'Ministry of Works Bar & Eatery Twizel','4/10':'Fishtail Restaurant Twizel','4/11':'Olivers Restaurant Clyde','4/12':"Paulina's Clyde",'4/13':'Post Office Cafe & Bar Clyde','4/14':'Hole In One Cafe Millbrook','4/15':'The Fork and Tap Arrowtown','4/16':'Kobe Cuisine Millbrook'};
 const isMeal=r=>/早餐|午餐|晚餐|野餐｜|野餐$/.test(r.x);
 const isDinner=r=>/晚餐/.test(r.x);
+/* ---------- 吃住買：三餐照時間排，備案直接寫出來；店家和住宿點開才看細節 ---------- */
+const MEAL_TOWN={'4/6':'Christchurch','4/7':'Akaroa','4/8':'Geraldine','4/9':'Twizel','4/10':'Twizel','4/11':'Clyde','4/12':'Clyde','4/13':'Clyde','4/14':'Millbrook Arrowtown','4/15':'Arrowtown','4/16':'Millbrook Arrowtown'};
+const mapFind=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const latName=t=>(String(t).match(/[A-Z][A-Za-zÀ-ž’'& ]{3,}/g)||[]).map(x=>x.trim()).sort((a,b)=>b.length-a.length)[0]||'';
+function mealAltHTML(i,r){
+  const m=r.n.match(/(?:^|。)備案：(.+)$/);if(!m)return '';
+  const n=latName(m[1]),town=MEAL_TOWN[days[i].date];
+  return `<p class="ml-alt"><em>備案</em><span>${escHtml(m[1])}</span>${n&&town?`<a href="${escAttr(mapFind(n+' '+town))}" target="_blank" rel="noopener" aria-label="在地圖看 ${escAttr(n)}">看地圖</a>`:''}</p>`;
+}
+function mealRowHTML(i,r){
+  const m=r.x.match(/^(早餐|午餐|晚餐)：(.+)$/),d=days[i].date,what=m?m[1]:/早餐/.test(r.x)?'早餐':/晚餐/.test(r.x)?'晚餐':'午餐',name=m?m[2]:r.x.replace(/^抵達\s*/,'');
+  const note=r.n.replace(/(^|。)備案：.+$/,''),q=what==='晚餐'?MEAL_MAP[d]:/Merchant of Clyde/.test(name)?'The Merchant of Clyde':'';
+  const hit=q&&q.split(' ').some(w=>w.length>3&&!/^(Clyde|Akaroa|Twizel|Geraldine|Millbrook|Arrowtown|Christchurch|Cafe)$/.test(w)&&(name+note).includes(w.replace("'",'’')));
+  return `<div class="ml"><p class="ml-t"><b>${r.t}</b>${what}</p><div><h4>${escHtml(name)}</h4>${note?`<p>${escHtml(note)}</p>`:''}${hit?`<a class="sp-nav" href="${escAttr(mapFind(q))}" target="_blank" rel="noopener">${ic('pin')}看地圖和營業時間</a>`:''}${mealAltHTML(i,r)}</div></div>`;
+}
+function lifePaneHTML(i,list){
+  const card=o=>spotCardHTML(o.spot,o.key,true,o.customMeta,{dayIdx:i,listType:'life'},o.fixedMeta),used=new Set();
+  const isFood=o=>o.spot.cat==='food',isStay=o=>o.spot.cat==='hotel';
+  const meals=timelineRows(i).filter(isMeal).map(r=>{const k=tlTarget(i,r),it=list.find(x=>x.key===k),o=it&&isFood(it)&&!used.has(k)?it:null;if(it&&!isFood(it))return '';if(!o)return mealRowHTML(i,r);used.add(k);return card(o)+mealAltHTML(i,r);});
+  const shop=list.filter(o=>!isStay(o)&&!used.has(o.key)).map(card),stay=list.filter(isStay).map(card);
+  const sec=(t,h,n)=>h.length?`<section class="spot-list life"><h3 class="spot-list-h">${t}</h3>${n||''}${h.join('')}</section>`:'';
+  return sec('今天吃什麼',meals.filter(Boolean),MEAL_MAP[days[i].date]?'<p class="ml-tip">店家時間是查來的，去之前再看一次有沒有開。</p>':'')+sec('順便逛、順便買',shop)+sec('今晚住',stay)||'<div class="empty">今天回家，沒有排吃的和住的。</div>';
+}
 /* 選配、二選一：不是一定要走的，時間表上另外標 */
 function rowOption(r){return /二選一/.test(r.x)?'二選一':/^(選配|備案)([，、]|$)/.test(r.n)?r.n.slice(0,2):'';}
 function timelineText(i){return currentFieldValue('day'+i+'-tl','list',null)||timelineWithFlights(DAY_TIMELINE[days[i].date]||'',days[i].date);}
@@ -216,6 +239,7 @@ function tlMark(){
 setInterval(()=>{if(!document.hidden)tlMark();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tlMark();});
 function spotWhenHTML(spot){
+  if(spot.cat==='hotel')return '';
   const t=spotTime(activeDay,spot),d=String(spot.dur||'').replace(/^約(?=\d)/,'約 ').replace(/(\d)(?=[小分])/g,'$1 ');
   const o=(spot.tags||[]).find(x=>/^(選配|二選一)$/.test(x));
   return t||d||o?`<p class="sp-when">${o?`<em class="tl-op">${o}</em>`:''}${t?`<b>${t}</b>`:''}${d?`<span>${escHtml(d)}</span>`:''}</p>`:'';
@@ -295,6 +319,7 @@ function routeSearch(st){
 function routeScroll(y){const go=()=>window.scrollTo({top:y||0,behavior:'instant'});requestAnimationFrame(()=>requestAnimationFrame(go));if(y)setTimeout(()=>{if(Math.abs(scrollY-y)>40)go();},350);}
 /* 有視窗開著時，按上一頁先關視窗 */
 function routeCloseSheet(){
+  if(document.getElementById('boardPage')&&!document.getElementById('formModal')&&!document.getElementById('attachModal').classList.contains('active')){closeBoard();return true;}
   if(document.getElementById('toolsSheet')){closeToolsSheet();return true;}
   if(document.getElementById('searchSheet')){closeSearchSheet();return true;}
   if(document.getElementById('attachModal').classList.contains('active')){closeAttachModal();return true;}

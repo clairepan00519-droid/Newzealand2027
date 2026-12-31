@@ -17,8 +17,8 @@ window.__repairApp=function(){var done=function(){var u=location.pathname+'?fres
 window.addEventListener('load',function(){setTimeout(function(){if(window.__appReady)return;var b=box();if(!b)return;b.innerHTML='<b>網站程式沒有正常啟動</b><div style="margin:6px 0;font-size:13px;word-break:break-all">'+(window.__appReady?'':'主程式 app.js 沒有跑完。<br>')+errs.slice(0,5).map(function(x){return x.replace(/</g,'&lt;');}).join('<br>')+'<br><small>'+navigator.userAgent.replace(/</g,'')+'</small></div><button type="button" onclick="__repairApp()" style="width:100%;min-height:48px;border:0;border-radius:12px;background:#465A3C;color:#fff;font:inherit;font-weight:700">清除舊版快取並重新載入（資料不會刪除）</button><div style="margin-top:6px;font-size:13px">如果還是不行，請把這個畫面截圖傳給我。</div>';},2500);});
 })();</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz28">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz28">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon.png?v=nz29">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=nz29">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="金色的風">
@@ -34,9 +34,9 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="preload" href="fonts/ChenYuluoyan-core.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=nz28">
-<link rel="stylesheet" href="book.css?v=nz28">
-<link rel="stylesheet" href="splash.css?v=nz28">
+<link rel="stylesheet" href="style.css?v=nz29">
+<link rel="stylesheet" href="book.css?v=nz29">
+<link rel="stylesheet" href="splash.css?v=nz29">
 </head>
 <body class="family-locked at-cover">
 <div id="nzSplash" class="splash" hidden aria-label="沿著金色的風旅行 載入中">
@@ -52,7 +52,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
     <div class="splash__title"><strong>沿著金色的風旅行</strong><span>三隻小羊的南島秋日漫遊</span></div>
   </div>
 </div>
-<script src="splash.js?v=nz28"></script>
+<script src="splash.js?v=nz29"></script>
 
 <div id="familyGate" class="family-gate" aria-hidden="false">
   <div class="family-gate-card">
@@ -100,6 +100,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
         <button type="button" class="ht-btn ht-today" onclick="setTab('itinerary');goToToday()"><i data-ic="calendar"></i><span class="ht-lb">今天</span></button>
         <button type="button" class="ht-btn ht-search" onclick="openSearch()" aria-label="搜尋行程與景點"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="ht-lb">搜尋</span></button>
         <button type="button" class="ht-btn ht-fav" id="favCorner" onclick="openMarksPanel('fav')" aria-label="收藏與預約"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.6l5.8-.8z"/></svg><span class="ht-lb">收藏</span><span class="ht-badge" id="favBadge" style="display:none"></span></button>
+        <button type="button" class="ht-btn" id="boardBtn" onclick="openBoard()" aria-label="留言板"><i data-ic="chat"></i><span class="ht-lb">留言</span><em class="board-badge" hidden></em></button>
         <button type="button" class="ht-btn" id="sizeBtn" onclick="toggleTextSize()" aria-label="把字放大"><b>Aa</b><span class="ht-lb">大字</span></button>
         <button type="button" class="ht-btn" onclick="openToolsSheet()" aria-label="工具與設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span class="ht-lb">設定</span></button>
       </div>
@@ -347,14 +348,15 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.__appR
 
 <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreBackupFile(event)">
 
-<script src="config.js?v=nz28"></script>
-<script src="storage.js?v=nz28"></script>
-<script src="story.js?v=nz28"></script>
-<script src="icons.js?v=nz28"></script>
-<script src="pages.js?v=nz28"></script>
-<script src="photos.js?v=nz28"></script><script src="plan.js?v=nz28"></script>
-<script src="daymap.js?v=nz28"></script>
-<script src="app.js?v=nz28"></script>
+<script src="config.js?v=nz29"></script>
+<script src="storage.js?v=nz29"></script>
+<script src="story.js?v=nz29"></script>
+<script src="icons.js?v=nz29"></script>
+<script src="pages.js?v=nz29"></script>
+<script src="photos.js?v=nz29"></script><script src="plan.js?v=nz29"></script>
+<script src="board.js?v=nz29"></script>
+<script src="daymap.js?v=nz29"></script>
+<script src="app.js?v=nz29"></script>
 
 
 

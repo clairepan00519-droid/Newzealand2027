@@ -6,9 +6,14 @@
 - `SUPABASE_SETUP.sql`：家人同步第一次使用前，到 Supabase → SQL Editor 執行一次（建立 `nzautumn_sync` 資料表）。
 - `images/gw/dayNN.webp`：每日插畫（`-s` 是縮圖）；`images/gw/` 其他檔案是圖包裡的小圖。換圖時請用新檔名，手機才不會一直顯示舊圖。
 - `book.css`：nz08 的繪本版面（封面小路、每日頁、書籤分頁），疊在 `style.css` 之後。
-- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz28`（`app.js` 最上面的 `V` 也要改） 一起往上加。
+- 每次更新程式，請把 `index.html`、`app.js`、`sw.js` 裡的版本號 `nz29`（`app.js` 最上面的 `V` 也要改） 一起往上加。
 - 手寫字型：辰宇落雁體（SIL OFL，見 `fonts/LICENSE-ChenYuluoyan.txt`）。
 - 字型分兩份：`ChenYuluoyan-core.woff2` 只含目前標題用到的字（先載入），其他字在 `ChenYuluoyan-Thin-sub.woff2`（用到才載入）。
+
+## nz29（2026-12-31）吃住買改版、家庭留言板
+
+- 「吃住買」由 `lifePaneHTML`（`pages.js`）畫：三餐照時間表排，備案直接寫出來；再來是順便買、今晚住。每天只有兩三家可選，所以不做篩選。
+- `board.js`（新）：家庭留言板，資料 `nzautumn_board`，每則一筆逐項合併。「我寫的」用這支手機的代號判斷，不用帳號。
 
 ## nz28（2026-12-30）換分頁籤不跳回頂端
 
